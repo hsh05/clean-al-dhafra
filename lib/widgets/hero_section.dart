@@ -8,7 +8,7 @@ class HeroSection extends StatelessWidget {
 
   static const _photo = PhotoOrArt(
     asset: 'assets/images/hero.jpg',
-    alignment: Alignment(0.2, 0),
+    alignment: Alignment(0.35, 0),
     fallback: UnderwaterArt(turtleScale: 0.36, turtleAlign: Alignment(0.62, -0.05)),
   );
 
@@ -27,28 +27,26 @@ class HeroSection extends StatelessWidget {
           child: ClipPath(
             clipper: const WaveClipper(depth: 60),
             child: LayoutBuilder(builder: (context, c) {
-              // The photo takes the right part only, so the whole subject
-              // stays visible instead of being cropped to the full width.
-              final photoWidth = c.maxWidth * (desktop ? 0.62 : 0.7);
+              // Full-width photo, like the mockup. A soft wash sized to the
+              // text column keeps the headline readable without leaving an
+              // empty white half on wide screens.
+              final w = c.maxWidth;
+              final contentLeft = (w - Breakpoints.maxContentWidth).clamp(0.0, w) / 2 +
+                  Breakpoints.hPad(context);
+              final textEnd = ((contentLeft + 540) / w).clamp(0.3, 0.85);
               return Stack(children: [
-                const Positioned.fill(child: ColoredBox(color: AppColors.background)),
-                Positioned(top: 0, bottom: 0, right: 0, width: photoWidth, child: _photo),
-                // Fades the photo's left edge into the page behind the headline.
-                Positioned(
-                  top: 0,
-                  bottom: 0,
-                  right: 0,
-                  width: photoWidth + 4, // overlap hides the photo's edge seam
-                  child: const DecoratedBox(
+                const Positioned.fill(child: _photo),
+                Positioned.fill(
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [
-                          Color(0xFFF5FAFD),
-                          Color(0xFFF5FAFD),
-                          Color(0x99F5FAFD),
+                        colors: const [
+                          Color(0xF2F5FAFD),
+                          Color(0xE0F5FAFD),
+                          Color(0x80F5FAFD),
                           Color(0x00F5FAFD),
                         ],
-                        stops: [0, 0.01, 0.12, 0.3],
+                        stops: [0, textEnd * 0.75, textEnd, (textEnd + 0.2).clamp(0.0, 1.0)],
                       ),
                     ),
                   ),
@@ -133,8 +131,13 @@ class _HeroText extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           'Report pollution, protect marine life, and help keep '
-          'Al Dhafra’s natural beauty alive.',
-          style: TextStyle(fontSize: mobile ? 15 : 16, height: 1.6, color: AppColors.text),
+          'Al\u00a0Dhafra’s natural beauty alive.',
+          style: TextStyle(
+            fontSize: mobile ? 15 : 16.5,
+            height: 1.6,
+            fontWeight: FontWeight.w600,
+            color: AppColors.navy,
+          ),
         ),
         SizedBox(height: mobile ? 22 : 30),
         FilledButton.icon(

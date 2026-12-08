@@ -8,3 +8,12 @@ homepage shows drawn ocean/beach artwork in their place.
 | `hero.jpg`      | Hero banner (right side)         | Mangroves + sea turtle / clear water |
 | `pollution.jpg` | "Pollution Detection" card       | Plastic bottle on the sand           |
 | `wildlife.jpg`  | "Marine Life Watch" card         | Sea turtle underwater                |
+
+## Photo credits
+
+All photos come from Wikimedia Commons and are free to use.
+
+| File           | Source | Author | Licence |
+|----------------|--------|--------|---------|
+| `hero.jpg`     | [Baby Green Sea Turtle (11180225963)](https://commons.wikimedia.org/wiki/File:Baby_Green_Sea_Turtle._(11180225963).jpg) | Bernard Spragg. NZ | CC0 |
+| `wildlife.jpg` | [Chelonia mydas near Naha in Japan](https://commons.wikimedia.org/wiki/File:Chelonia_mydas_near_Naha_in_Japan.jpg) | kfa | CC0 |

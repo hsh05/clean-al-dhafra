@@ -5,7 +5,11 @@ import 'decorations.dart';
 
 const _cards = [
   FeatureCard(
-    image: PhotoOrArt(asset: 'assets/images/pollution.jpg', fallback: BeachArt()),
+    image: PhotoOrArt(
+      asset: 'assets/images/pollution.jpg',
+      alignment: Alignment(0, 0.55),
+      fallback: BeachArt(),
+    ),
     icon: Icons.delete_outline_rounded,
     accent: AppColors.leaf,
     title: 'Pollution Detection & Reporting',

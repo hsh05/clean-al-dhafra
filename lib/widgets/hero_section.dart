@@ -52,7 +52,7 @@ class HeroSection extends StatelessWidget {
                           Color(0xF2F5FAFD),
                           Color(0xE0F5FAFD),
                           Color(0x80F5FAFD),
-                          Color(0x00F5FAFD),
+                          Color(0x40F5FAFD), // stops at 25%, never fully clear
                         ],
                         stops: [0, textEnd * 0.75, textEnd, (textEnd + 0.2).clamp(0.0, 1.0)],
                       ),

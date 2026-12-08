@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import 'decorations.dart';
 
@@ -8,7 +9,10 @@ class HeroSection extends StatelessWidget {
 
   static const _photo = PhotoOrArt(
     asset: 'assets/images/hero.jpg',
-    alignment: Alignment(0.35, 0),
+    alignment: AlignmentDirectional(0.35, 0),
+    // In Arabic the text sits on the right, so the photo is mirrored to keep
+    // the mangroves on the open side.
+    mirrorInRtl: true,
     fallback: UnderwaterArt(turtleScale: 0.36, turtleAlign: Alignment(0.62, -0.05)),
   );
 
@@ -40,6 +44,10 @@ class HeroSection extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
+                        // Directional, so the wash follows the text to the
+                        // right-hand side in Arabic.
+                        begin: AlignmentDirectional.centerStart,
+                        end: AlignmentDirectional.centerEnd,
                         colors: const [
                           Color(0xF2F5FAFD),
                           Color(0xE0F5FAFD),
@@ -71,7 +79,7 @@ class HeroSection extends StatelessWidget {
         Positioned.fill(
           child: ContentWidth(
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
                 child: const _HeroText(),
@@ -104,23 +112,26 @@ class _HeroText extends StatelessWidget {
   Widget build(BuildContext context) {
     final mobile = Breakpoints.isMobile(context);
     final desktop = Breakpoints.isDesktop(context);
+    final s = S.of(context);
     final titleSize = mobile ? 52.0 : (desktop ? 84.0 : 68.0);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'Clean\nAl Dhafra',
+          s.brandTwoLines,
           style: TextStyle(
             fontFamily: AppTheme.serif,
+            fontFamilyFallback: AppTheme.serifFallback,
             fontSize: titleSize,
-            height: 1.0,
+            // Arabic letters need more room above and below.
+            height: s.isArabic ? 1.3 : 1.0,
             color: AppColors.navy,
           ),
         ),
         SizedBox(height: mobile ? 16 : 22),
         Text(
-          'Together for a Cleaner,\nGreener Tomorrow',
+          s.heroTagline,
           style: TextStyle(
             fontSize: mobile ? 21 : 26,
             height: 1.25,
@@ -130,8 +141,7 @@ class _HeroText extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'Report pollution, protect marine life, and help keep '
-          'Al\u00a0Dhafra’s natural beauty alive.',
+          s.heroBody,
           style: TextStyle(
             fontSize: mobile ? 15 : 16.5,
             height: 1.6,
@@ -141,14 +151,14 @@ class _HeroText extends StatelessWidget {
         ),
         SizedBox(height: mobile ? 22 : 30),
         FilledButton.icon(
-          onPressed: () => showComingSoon(context, 'Reporting'),
+          onPressed: () => showComingSoon(context, s.reporting),
           iconAlignment: IconAlignment.end,
           icon: const Icon(Icons.arrow_forward_rounded, size: 20),
-          label: const Text('Report an Issue'),
+          label: Text(s.reportIssue),
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.primary,
             padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
-            textStyle: const TextStyle(fontFamily: AppTheme.sans, fontSize: 16, fontWeight: FontWeight.w600),
+            textStyle: const TextStyle(fontFamily: AppTheme.sans, fontFamilyFallback: AppTheme.sansFallback, fontSize: 16, fontWeight: FontWeight.w600),
             shape: const StadiumBorder(),
             elevation: 4,
             shadowColor: AppColors.primary.withValues(alpha: 0.4),

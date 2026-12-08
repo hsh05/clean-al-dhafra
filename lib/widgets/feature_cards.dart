@@ -1,55 +1,55 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import 'decorations.dart';
 
-const _cards = [
-  FeatureCard(
-    image: PhotoOrArt(
-      asset: 'assets/images/pollution.jpg',
-      alignment: Alignment(0, 0.55),
-      fallback: BeachArt(),
-    ),
-    icon: Icons.delete_outline_rounded,
-    accent: AppColors.leaf,
-    title: 'Pollution Detection & Reporting',
-    body: 'Find and report waste or pollution across Al Dhafra \u2014 '
-        'beaches, deserts, and public areas.',
-    action: 'Report Now',
-  ),
-  FeatureCard(
-    image: PhotoOrArt(
-      asset: 'assets/images/wildlife.jpg',
-      fallback: UnderwaterArt(turtleScale: 0.7, turtleAlign: Alignment(0.2, -0.1)),
-    ),
-    icon: Icons.water_rounded,
-    accent: AppColors.ocean,
-    title: 'Marine Life Watch',
-    body: 'Spot and report marine wildlife, such as sea turtles, '
-        'and help protect our ocean ecosystem.',
-    action: 'Share a Sighting',
-  ),
-];
+List<FeatureCard> _cards(S s) => [
+      FeatureCard(
+        image: const PhotoOrArt(
+          asset: 'assets/images/pollution.jpg',
+          alignment: Alignment(0, 0.55),
+          fallback: BeachArt(),
+        ),
+        icon: Icons.delete_outline_rounded,
+        accent: AppColors.leaf,
+        title: s.pollutionTitle,
+        body: s.pollutionBody,
+        action: s.reportNow,
+      ),
+      FeatureCard(
+        image: const PhotoOrArt(
+          asset: 'assets/images/wildlife.jpg',
+          fallback: UnderwaterArt(turtleScale: 0.7, turtleAlign: Alignment(0.2, -0.1)),
+        ),
+        icon: Icons.water_rounded,
+        accent: AppColors.ocean,
+        title: s.wildlifeTitle,
+        body: s.wildlifeBody,
+        action: s.shareSighting,
+      ),
+    ];
 
 class FeatureCardsSection extends StatelessWidget {
   const FeatureCardsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final cards = _cards(S.of(context));
     return ContentWidth(
       child: LayoutBuilder(builder: (context, c) {
         if (c.maxWidth < 640) {
           return Column(children: [
-            _cards[0],
+            cards[0],
             const SizedBox(height: 24),
-            _cards[1],
+            cards[1],
           ]);
         }
         return IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Expanded(child: _cards[0]),
+            Expanded(child: cards[0]),
             const SizedBox(width: 28),
-            Expanded(child: _cards[1]),
+            Expanded(child: cards[1]),
           ]),
         );
       }),
@@ -113,8 +113,8 @@ class _FeatureCardState extends State<FeatureCard> {
                 width: double.infinity,
                 child: ClipPath(clipper: const WaveClipper(depth: 22), child: widget.image),
               ),
-              Positioned(
-                left: 18,
+              PositionedDirectional(
+                start: 18,
                 bottom: 0,
                 child: Container(
                   width: badge,
@@ -130,7 +130,7 @@ class _FeatureCardState extends State<FeatureCard> {
             ]),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(22, 14, 22, 22),
+            padding: const EdgeInsetsDirectional.fromSTEB(22, 14, 22, 22),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(widget.title,
                   style: const TextStyle(
@@ -155,7 +155,7 @@ class _FeatureCardState extends State<FeatureCard> {
                       width: 1.5),
                   shape: const StadiumBorder(),
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                  textStyle: const TextStyle(fontFamily: AppTheme.sans, fontWeight: FontWeight.w600),
+                  textStyle: const TextStyle(fontFamily: AppTheme.sans, fontFamilyFallback: AppTheme.sansFallback, fontWeight: FontWeight.w600),
                 ),
               ),
             ]),

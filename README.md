@@ -5,7 +5,9 @@ An AI-powered environmental protection platform for Al Dhafra's coastline
 sightings, and connect residents with conservation teams.
 
 This repo currently holds the **homepage** (Flutter, responsive for web,
-tablet and phone).
+tablet and phone), in **English and Arabic**. It opens in the device's
+language (English if that is neither) and the language button in the top
+bar switches between them, flipping the layout right-to-left for Arabic.
 
 ## Run
 
@@ -18,7 +20,8 @@ flutter run -d chrome
 
 ```
 lib/
-  main.dart                    App entry + theme
+  main.dart                    App entry, theme, language switching
+  l10n/strings.dart            All homepage text in English and Arabic
   theme/app_theme.dart         Colours, fonts, breakpoints, helpers
   screens/home_page.dart       Homepage layout
   widgets/nav_bar.dart         Logo, top navigation, mobile drawer
@@ -27,7 +30,7 @@ lib/
   widgets/community_sections.dart  Sustainability banner, values strip, footer
   widgets/decorations.dart     Waves, turtle, coral, fish painters, photo fallback
 assets/
-  fonts/                       DM Serif Display + Poppins (bundled, works offline)
+  fonts/                       DM Serif Display + Poppins, Amiri + Tajawal for Arabic (bundled)
   images/                      Homepage photos - see assets/images/README.md
 ```
 

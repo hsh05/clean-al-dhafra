@@ -179,11 +179,15 @@ class PhotoOrArt extends StatelessWidget {
     required this.asset,
     required this.fallback,
     this.alignment = Alignment.center,
+    this.mirrorInRtl = false,
   });
 
   final String asset;
   final Widget fallback;
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
+
+  /// Flip the photo horizontally when the page is right-to-left (Arabic).
+  final bool mirrorInRtl;
 
   @override
   Widget build(BuildContext context) {
@@ -191,6 +195,7 @@ class PhotoOrArt extends StatelessWidget {
       asset,
       fit: BoxFit.cover,
       alignment: alignment,
+      matchTextDirection: mirrorInRtl,
       width: double.infinity,
       height: double.infinity,
       errorBuilder: (_, _, _) => fallback,

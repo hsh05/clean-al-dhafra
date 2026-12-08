@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import 'decorations.dart';
 
@@ -9,6 +10,7 @@ class SustainabilityBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     final mobile = Breakpoints.isMobile(context);
     return ContentWidth(
       child: Container(
@@ -16,6 +18,8 @@ class SustainabilityBanner extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
           gradient: const LinearGradient(
+            begin: AlignmentDirectional.centerStart,
+            end: AlignmentDirectional.centerEnd,
             colors: [Color(0xFFE6F2FA), Color(0xFFD3EAF7), Color(0xFFBFE0F2)],
           ),
         ),
@@ -30,32 +34,32 @@ class SustainabilityBanner extends StatelessWidget {
               painter: WavesPainter(colors: [Color(0x33FFFFFF), Color(0x553FB8D6)]),
             ),
           ),
-          if (!mobile) const Positioned(right: 24, top: 0, bottom: 0, width: 340, child: _ReefArt()),
+          if (!mobile)
+            const PositionedDirectional(end: 24, top: 0, bottom: 0, width: 340, child: _ReefArt()),
           Padding(
-            padding: EdgeInsets.fromLTRB(mobile ? 22 : 36, 28, mobile ? 22 : 380, 32),
+            padding: EdgeInsetsDirectional.fromSTEB(mobile ? 22 : 36, 28, mobile ? 22 : 380, 32),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Together for a Sustainable Al Dhafra',
+              Text(s.bannerTitle,
                   style: TextStyle(
                       fontSize: mobile ? 20 : 24,
                       fontWeight: FontWeight.w600,
                       color: AppColors.navy)),
               const SizedBox(height: 10),
-              const Text(
-                'Let’s keep our beaches, marine life and natural spaces '
-                'clean and healthy for future generations.',
-                style: TextStyle(fontSize: 15, height: 1.6, color: AppColors.text),
+              Text(
+                s.bannerBody,
+                style: const TextStyle(fontSize: 15, height: 1.6, color: AppColors.text),
               ),
               const SizedBox(height: 20),
               FilledButton.icon(
-                onPressed: () => showComingSoon(context, 'About Clean Al Dhafra'),
+                onPressed: () => showComingSoon(context, s.aboutPage),
                 iconAlignment: IconAlignment.end,
                 icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                label: const Text('Learn More'),
+                label: Text(s.learnMore),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.navy,
                   shape: const StadiumBorder(),
                   padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-                  textStyle: const TextStyle(fontFamily: AppTheme.sans, fontWeight: FontWeight.w600),
+                  textStyle: const TextStyle(fontFamily: AppTheme.sans, fontFamilyFallback: AppTheme.sansFallback, fontWeight: FontWeight.w600),
                 ),
               ),
             ]),
@@ -71,7 +75,16 @@ class _ReefArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const ink = Color(0xFF1D5F99);
+    // Mirrored in Arabic so the turtle swims toward the text.
+    return Transform.flip(
+      flipX: Directionality.of(context) == TextDirection.rtl,
+      child: _art(),
+    );
+  }
+
+  static const ink = Color(0xFF1D5F99);
+
+  Widget _art() {
     return Stack(children: [
       const Positioned(
         left: 10,
@@ -100,17 +113,17 @@ class _ReefArt extends StatelessWidget {
 class ValuesStrip extends StatelessWidget {
   const ValuesStrip({super.key});
 
-  static const _items = [
-    (Icons.eco_rounded, AppColors.leaf, 'Cleaner Environment'),
-    (Icons.pets_rounded, AppColors.navy, 'Protected Wildlife'),
-    (Icons.public_rounded, AppColors.primary, 'A Greener Al Dhafra'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     final mobile = Breakpoints.isMobile(context);
+    final items = [
+      (Icons.eco_rounded, AppColors.leaf, s.valueEnvironment),
+      (Icons.pets_rounded, AppColors.navy, s.valueWildlife),
+      (Icons.public_rounded, AppColors.primary, s.valueGreener),
+    ];
     final tiles = [
-      for (final (icon, color, label) in _items)
+      for (final (icon, color, label) in items)
         Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(icon, color: color, size: 34),
           const SizedBox(width: 12),
@@ -152,7 +165,7 @@ class OceanFooter extends StatelessWidget {
         color: AppColors.primary,
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
         child: Text(
-          '© ${DateTime.now().year} Clean Al Dhafra · Protecting Al Mirfa’s coast together',
+          S.of(context).footer(DateTime.now().year),
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13),
         ),

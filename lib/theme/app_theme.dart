@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
+
 /// Brand colours taken from the Clean Al Dhafra mockup.
 class AppColors {
   static const navy = Color(0xFF0D2B4E); // headings
@@ -19,10 +21,16 @@ class AppTheme {
   static const serif = 'DMSerifDisplay';
   static const sans = 'Poppins';
 
+  /// Poppins and DM Serif Display have no Arabic letters, so Arabic text
+  /// falls back to these bundled fonts.
+  static const sansFallback = ['Tajawal'];
+  static const serifFallback = ['AmiriBold'];
+
   static ThemeData get light {
     final base = ThemeData(
       useMaterial3: true,
       fontFamily: sans,
+      fontFamilyFallback: sansFallback,
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
@@ -48,9 +56,14 @@ class AppTheme {
 class Breakpoints {
   static const mobile = 700.0;
   static const desktop = 1100.0;
+
+  /// Below this width the nav links move into the slide-out menu, so the
+  /// top bar never overflows (Arabic labels are wider than English ones).
+  static const navCollapse = 960.0;
   static const maxContentWidth = 1200.0;
 
   static bool isMobile(BuildContext c) => MediaQuery.sizeOf(c).width < mobile;
+  static bool navCollapsed(BuildContext c) => MediaQuery.sizeOf(c).width < navCollapse;
   static bool isDesktop(BuildContext c) => MediaQuery.sizeOf(c).width >= desktop;
 
   static double hPad(BuildContext c) {
@@ -87,5 +100,5 @@ class ContentWidth extends StatelessWidget {
 void showComingSoon(BuildContext context, String feature) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text('$feature is coming soon.')));
+    ..showSnackBar(SnackBar(content: Text(S.of(context).comingSoon(feature))));
 }

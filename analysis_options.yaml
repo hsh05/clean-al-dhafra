@@ -1,15 +1,13 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
-  exclude:
-    - build/**
-    - android/**
-    - ios/**
-    - web/**
-
-analyzer:
   errors:
     # We import package:flutter/material.dart (not the newer material_ui
     # package) so the app builds on Flutter versions older than 3.47 too.
     # Flutter 3.47+ marks that import as deprecated; silence just that notice.
     deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**

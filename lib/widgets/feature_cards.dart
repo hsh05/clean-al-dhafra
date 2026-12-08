@@ -132,9 +132,7 @@ class _FeatureCardState extends State<FeatureCard> {
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(22, 14, 22, 22),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(widget.title,
-                  style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.navy)),
+              Text(widget.title, style: AppTheme.heading(22)),
               const SizedBox(height: 8),
               Text(widget.body,
                   style: const TextStyle(fontSize: 14.5, height: 1.6, color: AppColors.text)),

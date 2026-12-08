@@ -41,6 +41,7 @@ class S {
   String get menu => _t('Menu', 'القائمة');
 
   /// Label of the language button: the language it switches *to*.
+  /// (Same filled pill as the Discover Al Dhafra app.)
   String get otherLanguage => _t('العربية', 'English');
   String get languageTooltip =>
       _t('Switch to Arabic', 'التبديل إلى الإنجليزية');
@@ -78,6 +79,33 @@ class S {
       );
   String get shareSighting => _t('Share a Sighting', 'شارك مشاهدة');
 
+  // How it works.
+  String get stepsTitle => _t(
+        'Snap, detect, protect: a photo becomes a report',
+        'التقط، اكتشف، احمِ: صورة تتحول إلى بلاغ',
+      );
+  String get stepsSubtitle => _t(
+        'How a report reaches the right team in under a minute.',
+        'كيف يصل البلاغ إلى الفريق المختص في أقل من دقيقة.',
+      );
+  String get step1Title => _t('Snap', 'التقط');
+  String get step1Body => _t(
+        'Take a photo of litter, pollution or a stranded sea animal.',
+        'صوّر النفايات أو التلوث أو حيواناً بحرياً عالقاً.',
+      );
+  String get step2Title => _t('Detect', 'اكتشف');
+  String get step2Body => _t(
+        'AI identifies the issue, rates how serious it is and pins it on the map.',
+        'يتعرّف الذكاء الاصطناعي على المشكلة ويقدّر خطورتها ويضعها على الخريطة.',
+      );
+  String get step3Title => _t('Respond', 'استجب');
+  String get step3Body => _t(
+        'The right team (waste, wildlife rescue or the authority) gets it, '
+            'and you can follow its progress.',
+        'يصل البلاغ إلى الفريق المختص (النفايات أو إنقاذ الحياة البحرية أو الجهة '
+            'المعنية) وتتابع تقدّمه.',
+      );
+
   // Banner, values and footer.
   String get bannerTitle =>
       _t('Together for a Sustainable Al Dhafra', 'معاً من أجل ظفرة مستدامة');
@@ -90,11 +118,20 @@ class S {
   String get learnMore => _t('Learn More', 'اعرف المزيد');
   String get aboutPage => _t('About Clean Al Dhafra', 'عن الظفرة النظيفة');
   String get valueEnvironment => _t('Cleaner Environment', 'بيئة أنظف');
+  String get valueEnvironmentBody =>
+      _t('Less plastic on our beaches and seas', 'بلاستيك أقل على شواطئنا وفي بحارنا');
   String get valueWildlife => _t('Protected Wildlife', 'حياة برية محمية');
+  String get valueWildlifeBody =>
+      _t('Faster help for turtles, dugongs and birds', 'مساعدة أسرع للسلاحف وأبقار البحر والطيور');
+  String get valueCommunity => _t('Community Action', 'عمل مجتمعي');
+  String get valueCommunityBody =>
+      _t('Clean-ups and volunteers across Al Mirfa', 'حملات تنظيف ومتطوعون في أنحاء المرفأ');
   String get valueGreener => _t('A Greener Al Dhafra', 'ظفرة أكثر اخضراراً');
-  String footer(int year) => _t(
-        '© $year Clean Al Dhafra · Protecting Al Mirfa’s coast together',
-        '© $year الظفرة النظيفة · معاً لحماية ساحل المرفأ',
+  String get valueGreenerBody =>
+      _t('Healthy mangroves and coastlines for the future', 'أشجار قرم وسواحل صحية للمستقبل');
+  String get teamCredit => _t(
+        'Built by Team Beyond Binary for Tatweer Hackathon',
+        'من تطوير فريق Beyond Binary لهاكاثون تطوير',
       );
 
   // Placeholder message for buttons whose pages do not exist yet.

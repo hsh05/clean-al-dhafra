@@ -18,14 +18,12 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Phones use the same layout as wider screens, text over the photo, as
+    // in the Discover Al Dhafra app; only the size and the wash change.
     final mobile = Breakpoints.isMobile(context);
-    return mobile ? _mobile(context) : _wide(context);
-  }
-
-  Widget _wide(BuildContext context) {
     final desktop = Breakpoints.isDesktop(context);
     return SizedBox(
-      height: desktop ? 560 : 500,
+      height: mobile ? 600 : (desktop ? 560 : 500),
       child: Stack(children: [
         Positioned.fill(
           child: ClipPath(
@@ -43,21 +41,30 @@ class HeroSection extends StatelessWidget {
                 Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        // Directional, so the wash follows the text to the
-                        // right-hand side in Arabic.
-                        begin: AlignmentDirectional.centerStart,
-                        end: AlignmentDirectional.centerEnd,
-                        colors: const [
-                          // Lighter at the outer edge so the photo still
-                          // shows behind the text; clear on the far side.
-                          Color(0xB8F5FAFD),
-                          Color(0xA6F5FAFD),
-                          Color(0x59F5FAFD),
-                          Color(0x00F5FAFD),
-                        ],
-                        stops: [0, textEnd * 0.75, textEnd, (textEnd + 0.2).clamp(0.0, 1.0)],
-                      ),
+                      gradient: mobile
+                          // On phones the text covers the whole width, so
+                          // the wash is even, a little lighter lower down.
+                          ? const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [Color(0xD9F5FAFD), Color(0xC7F5FAFD), Color(0x99F5FAFD)],
+                            )
+                          : LinearGradient(
+                              // Directional, so the wash follows the text to
+                              // the right-hand side in Arabic.
+                              begin: AlignmentDirectional.centerStart,
+                              end: AlignmentDirectional.centerEnd,
+                              colors: const [
+                                // Lighter at the outer edge so the photo
+                                // still shows behind the text; clear on the
+                                // far side.
+                                Color(0xB8F5FAFD),
+                                Color(0xA6F5FAFD),
+                                Color(0x59F5FAFD),
+                                Color(0x00F5FAFD),
+                              ],
+                              stops: [0, textEnd * 0.75, textEnd, (textEnd + 0.2).clamp(0.0, 1.0)],
+                            ),
                     ),
                   ),
                 ),
@@ -92,19 +99,6 @@ class HeroSection extends StatelessWidget {
       ]),
     );
   }
-
-  Widget _mobile(BuildContext context) {
-    return Column(children: [
-      SizedBox(
-        height: 240,
-        child: ClipPath(clipper: const WaveClipper(depth: 36), child: _photo),
-      ),
-      const ContentWidth(
-        padding: EdgeInsets.fromLTRB(20, 12, 20, 8),
-        child: _HeroText(),
-      ),
-    ]);
-  }
 }
 
 class _HeroText extends StatelessWidget {
@@ -125,6 +119,7 @@ class _HeroText extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppTheme.serif,
             fontFamilyFallback: AppTheme.serifFallback,
+            fontWeight: FontWeight.w800,
             fontSize: titleSize,
             // Arabic letters need more room above and below.
             height: s.isArabic ? 1.3 : 1.0,
@@ -134,12 +129,7 @@ class _HeroText extends StatelessWidget {
         SizedBox(height: mobile ? 16 : 22),
         Text(
           s.heroTagline,
-          style: TextStyle(
-            fontSize: mobile ? 21 : 26,
-            height: 1.25,
-            fontWeight: FontWeight.w600,
-            color: AppColors.navy,
-          ),
+          style: AppTheme.heading(mobile ? 21 : 26, height: 1.25),
         ),
         const SizedBox(height: 14),
         Text(

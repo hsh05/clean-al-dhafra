@@ -24,13 +24,14 @@ lib/
   l10n/strings.dart            All homepage text in English and Arabic
   theme/app_theme.dart         Colours, fonts, breakpoints, helpers
   screens/home_page.dart       Homepage layout
-  widgets/nav_bar.dart         Logo, top navigation, mobile drawer
+  widgets/nav_bar.dart         Logo, top navigation, phone bottom tab bar
   widgets/hero_section.dart    "Clean Al Dhafra" hero with wave edge
   widgets/feature_cards.dart   Pollution reporting + Marine Life Watch cards
+  widgets/how_it_works.dart    Snap -> Detect -> Respond steps
   widgets/community_sections.dart  Sustainability banner, values strip, footer
   widgets/decorations.dart     Waves, turtle, coral, fish painters, photo fallback
 assets/
-  fonts/                       DM Serif Display + Poppins, Amiri + Tajawal for Arabic (bundled)
+  fonts/                       Fraunces + DM Sans, Amiri + Tajawal for Arabic (bundled)
   images/                      Homepage photos - see assets/images/README.md
 ```
 

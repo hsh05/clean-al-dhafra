@@ -39,11 +39,7 @@ class SustainabilityBanner extends StatelessWidget {
           Padding(
             padding: EdgeInsetsDirectional.fromSTEB(mobile ? 22 : 36, 28, mobile ? 22 : 380, 32),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(s.bannerTitle,
-                  style: TextStyle(
-                      fontSize: mobile ? 20 : 24,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.navy)),
+              Text(s.bannerTitle, style: AppTheme.heading(mobile ? 24 : 28, weight: FontWeight.w800)),
               const SizedBox(height: 10),
               Text(
                 s.bannerBody,
@@ -62,6 +58,9 @@ class SustainabilityBanner extends StatelessWidget {
                   textStyle: const TextStyle(fontFamily: AppTheme.sans, fontFamilyFallback: AppTheme.sansFallback, fontWeight: FontWeight.w600),
                 ),
               ),
+              // On phones the illustration sits under the text, as in the
+              // Discover app's community banner.
+              if (mobile) const SizedBox(height: 170, width: 340, child: _ReefArt()),
             ]),
           ),
         ]),
@@ -109,50 +108,65 @@ class _ReefArt extends StatelessWidget {
   }
 }
 
-/// Row of three values, separated by thin dividers.
+/// Four values with a one-line description each: a 2×2 grid with thin
+/// dividers on phones, one row on wider screens (like the Discover app).
 class ValuesStrip extends StatelessWidget {
   const ValuesStrip({super.key});
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final mobile = Breakpoints.isMobile(context);
     final items = [
-      (Icons.eco_rounded, AppColors.leaf, s.valueEnvironment),
-      (Icons.pets_rounded, AppColors.navy, s.valueWildlife),
-      (Icons.public_rounded, AppColors.primary, s.valueGreener),
+      (Icons.eco_outlined, s.valueEnvironment, s.valueEnvironmentBody),
+      (Icons.pets_outlined, s.valueWildlife, s.valueWildlifeBody),
+      (Icons.groups_outlined, s.valueCommunity, s.valueCommunityBody),
+      (Icons.public_outlined, s.valueGreener, s.valueGreenerBody),
     ];
     final tiles = [
-      for (final (icon, color, label) in items)
-        Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, color: color, size: 34),
-          const SizedBox(width: 12),
-          Text(label,
-              style: const TextStyle(
-                  fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.navy)),
-        ]),
+      for (final (icon, title, body) in items)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          child: Column(children: [
+            Icon(icon, color: AppColors.primary, size: 32),
+            const SizedBox(height: 10),
+            Text(title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.navy)),
+            const SizedBox(height: 4),
+            Text(body,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 14, height: 1.45, color: AppColors.muted)),
+          ]),
+        ),
     ];
+    const divider = VerticalDivider(width: 1, thickness: 1, color: Color(0xFFD5E2EC));
+
+    Widget row(List<Widget> cells) => IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var i = 0; i < cells.length; i++) ...[
+              if (i > 0) divider,
+              Expanded(child: cells[i]),
+            ],
+          ]),
+        );
+
     return ContentWidth(
-      child: mobile
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final t in tiles)
-                  Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: t),
-              ],
-            )
-          : Row(children: [
-              for (var i = 0; i < tiles.length; i++) ...[
-                if (i > 0)
-                  Container(width: 1, height: 44, color: const Color(0xFFC9D8E5)),
-                Expanded(child: Center(child: tiles[i])),
-              ],
-            ]),
+      child: LayoutBuilder(builder: (context, c) {
+        if (c.maxWidth < 760) {
+          return Column(children: [
+            row(tiles.sublist(0, 2)),
+            const SizedBox(height: 8),
+            row(tiles.sublist(2)),
+          ]);
+        }
+        return row(tiles);
+      }),
     );
   }
 }
 
-/// Layered ocean waves closing the page.
+/// Layered ocean waves closing the page, with the team credit (same line
+/// as the Discover Al Dhafra app).
 class OceanFooter extends StatelessWidget {
   const OceanFooter({super.key});
 
@@ -163,11 +177,16 @@ class OceanFooter extends StatelessWidget {
       Container(
         width: double.infinity,
         color: AppColors.primary,
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-        child: Text(
-          S.of(context).footer(DateTime.now().year),
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13),
+        padding: const EdgeInsets.only(top: 6, bottom: 28),
+        child: ContentWidth(
+          child: SizedBox(
+            width: double.infinity,
+            child: Text(
+            S.of(context).teamCredit,
+            textAlign: TextAlign.start,
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.9), fontSize: 14),
+            ),
+          ),
         ),
       ),
     ]);

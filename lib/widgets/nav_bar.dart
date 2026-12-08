@@ -46,33 +46,31 @@ class BrandLogo extends StatelessWidget {
 }
 
 /// Switches the whole app between English and Arabic. The label names the
-/// language it switches to, written in that language.
+/// language it switches to, written in that language. Same filled pill as
+/// the Discover Al Dhafra app.
 class LanguageButton extends StatelessWidget {
-  const LanguageButton({super.key, this.compact = false});
-
-  final bool compact;
+  const LanguageButton({super.key});
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     return Tooltip(
       message: s.languageTooltip,
-      child: OutlinedButton.icon(
+      child: FilledButton(
         onPressed: () => toggleLanguage(context),
-        icon: const Icon(Icons.translate_rounded, size: 18),
-        label: Text(compact ? (s.isArabic ? 'EN' : 'ع') : s.otherLanguage),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.navy,
-          side: const BorderSide(color: Color(0xFFC9D8E5), width: 1.2),
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.navy,
+          foregroundColor: Colors.white,
           shape: const StadiumBorder(),
-          padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 18, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: const TextStyle(
             fontFamily: AppTheme.sans,
             fontFamilyFallback: AppTheme.sansFallback,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
             fontSize: 15,
           ),
         ),
+        child: Text(s.otherLanguage),
       ),
     );
   }
@@ -101,15 +99,17 @@ class NavBar extends StatelessWidget {
                 _NavLink(label: items[i], icon: i == 0 ? Icons.home_rounded : null, active: i == 0),
               const SizedBox(width: 12),
             ],
-            IconButton(
-              tooltip: s.search,
-              onPressed: () => showComingSoon(context, s.search),
-              icon: const Icon(Icons.search, color: AppColors.navy),
-            ),
-            const SizedBox(width: 6),
-            LanguageButton(compact: mobile),
-            const SizedBox(width: 8),
-            if (!collapsed)
+            if (!collapsed) ...[
+              IconButton(
+                tooltip: s.search,
+                onPressed: () => showComingSoon(context, s.search),
+                icon: const Icon(Icons.search, color: AppColors.navy),
+              ),
+              const SizedBox(width: 6),
+            ],
+            const LanguageButton(),
+            if (!collapsed) ...[
+              const SizedBox(width: 8),
               FilledButton(
                 onPressed: () => showComingSoon(context, s.login),
                 style: FilledButton.styleFrom(
@@ -122,13 +122,8 @@ class NavBar extends StatelessWidget {
                   ),
                 ),
                 child: Text(s.login),
-              )
-            else
-              IconButton(
-                tooltip: s.menu,
-                onPressed: () => Scaffold.of(context).openEndDrawer(),
-                icon: const Icon(Icons.menu_rounded, color: AppColors.navy),
               ),
+            ],
           ]),
         ),
       ),
@@ -180,44 +175,57 @@ class _NavLink extends StatelessWidget {
   }
 }
 
-/// Slide-out menu for phones.
-class MobileMenu extends StatelessWidget {
-  const MobileMenu({super.key});
+/// App-style bottom tab bar for phones and small tablets, like the
+/// Discover Al Dhafra app. Only Home exists so far; the other tabs show the
+/// "coming soon" message.
+class BottomTabBar extends StatelessWidget {
+  const BottomTabBar({super.key});
+
+  static const _icons = [
+    (Icons.home_outlined, Icons.home_rounded),
+    (Icons.report_outlined, Icons.report_rounded),
+    (Icons.pets_outlined, Icons.pets_rounded),
+    (Icons.map_outlined, Icons.map_rounded),
+    (Icons.info_outline_rounded, Icons.info_rounded),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    void tap(String label) {
-      Navigator.of(context).pop();
-      if (label != s.navHome) showComingSoon(context, label);
-    }
-
-    return Drawer(
+    final labels = s.navItems;
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: Color(0xFFE3ECF3))),
+      ),
       child: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(20), children: [
-          const BrandLogo(),
-          const SizedBox(height: 24),
-          for (final item in s.navItems)
-            ListTile(
-              title: Text(item,
-                  style: TextStyle(
-                      fontWeight: item == s.navHome ? FontWeight.w700 : FontWeight.w500,
-                      color: AppColors.navy)),
-              selected: item == s.navHome,
-              onTap: () => tap(item),
-            ),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: () => tap(s.login),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-            ),
-            child: Text(s.login),
-          ),
-          const SizedBox(height: 12),
-          const Align(alignment: AlignmentDirectional.centerStart, child: LanguageButton()),
-        ]),
+        top: false,
+        child: SizedBox(
+          height: 64,
+          child: Row(children: [
+            for (var i = 0; i < labels.length; i++)
+              Expanded(
+                child: InkWell(
+                  onTap: i == 0 ? null : () => showComingSoon(context, labels[i]),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Icon(i == 0 ? _icons[i].$2 : _icons[i].$1,
+                        size: 24, color: i == 0 ? AppColors.navy : AppColors.muted),
+                    const SizedBox(height: 4),
+                    Text(
+                      labels[i],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: i == 0 ? FontWeight.w700 : FontWeight.w500,
+                        color: i == 0 ? AppColors.navy : AppColors.muted,
+                      ),
+                    ),
+                  ]),
+                ),
+              ),
+          ]),
+        ),
       ),
     );
   }

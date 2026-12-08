@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 import '../widgets/community_sections.dart';
 import '../widgets/feature_cards.dart';
 import '../widgets/hero_section.dart';
+import '../widgets/how_it_works.dart';
 import '../widgets/nav_bar.dart';
 
 class HomePage extends StatelessWidget {
@@ -14,7 +15,7 @@ class HomePage extends StatelessWidget {
     final mobile = Breakpoints.isMobile(context);
     final gap = SizedBox(height: mobile ? 36 : 56);
     return Scaffold(
-      endDrawer: const MobileMenu(),
+      bottomNavigationBar: Breakpoints.navCollapsed(context) ? const BottomTabBar() : null,
       body: Column(children: [
         const NavBar(),
         Expanded(
@@ -31,6 +32,8 @@ class HomePage extends StatelessWidget {
                 const HeroSection(),
                 SizedBox(height: mobile ? 28 : 40),
                 const FeatureCardsSection(),
+                gap,
+                const HowItWorksSection(),
                 gap,
                 const SustainabilityBanner(),
                 gap,

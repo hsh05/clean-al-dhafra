@@ -18,13 +18,27 @@ class AppColors {
 }
 
 class AppTheme {
-  static const serif = 'DMSerifDisplay';
-  static const sans = 'Poppins';
+  // Same pairing as the Discover Al Dhafra app, so both tracks feel like
+  // one product: Fraunces for headings, DM Sans for everything else.
+  static const serif = 'Fraunces';
+  static const sans = 'DMSans';
 
-  /// Poppins and DM Serif Display have no Arabic letters, so Arabic text
+  /// Fraunces and DM Sans have no Arabic letters, so Arabic text
   /// falls back to these bundled fonts.
   static const sansFallback = ['Tajawal'];
   static const serifFallback = ['AmiriBold'];
+
+  /// Serif heading style used for section, card and step titles.
+  static TextStyle heading(double size,
+          {FontWeight weight = FontWeight.w700, double height = 1.2, Color color = AppColors.navy}) =>
+      TextStyle(
+        fontFamily: serif,
+        fontFamilyFallback: serifFallback,
+        fontSize: size,
+        fontWeight: weight,
+        height: height,
+        color: color,
+      );
 
   static ThemeData get light {
     final base = ThemeData(

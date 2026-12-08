@@ -49,10 +49,12 @@ class HeroSection extends StatelessWidget {
                         begin: AlignmentDirectional.centerStart,
                         end: AlignmentDirectional.centerEnd,
                         colors: const [
-                          Color(0xF2F5FAFD),
-                          Color(0xE0F5FAFD),
-                          Color(0x80F5FAFD),
-                          Color(0x40F5FAFD), // stops at 25%, never fully clear
+                          // Lighter at the outer edge so the photo still
+                          // shows behind the text; clear on the far side.
+                          Color(0xB8F5FAFD),
+                          Color(0xA6F5FAFD),
+                          Color(0x59F5FAFD),
+                          Color(0x00F5FAFD),
                         ],
                         stops: [0, textEnd * 0.75, textEnd, (textEnd + 0.2).clamp(0.0, 1.0)],
                       ),

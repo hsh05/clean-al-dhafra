@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Brand colours taken from the Clean Al Dhafra mockup.
 class AppColors {

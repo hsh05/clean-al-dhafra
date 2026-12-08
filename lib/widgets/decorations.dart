@@ -279,28 +279,151 @@ class _RaysPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Drawn beach scene with a bottle; used when the pollution photo is absent.
+/// Drawn beach scene with a washed-up plastic bottle; used when the
+/// pollution photo is absent.
 class BeachArt extends StatelessWidget {
   const BeachArt({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: [0, 0.45, 0.46, 1],
-          colors: [Color(0xFFBFE6F5), Color(0xFFE9F6FB), Color(0xFFE8D3AE), Color(0xFFD9B98A)],
-        ),
-      ),
-      child: Center(
-        child: Transform.rotate(
-          angle: -0.25,
-          child: Icon(Icons.local_drink_rounded,
-              size: 72, color: Colors.white.withValues(alpha: 0.85)),
-        ),
-      ),
-    );
+    return const CustomPaint(painter: _BeachPainter(), size: Size.infinite);
   }
+}
+
+class _BeachPainter extends CustomPainter {
+  const _BeachPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final rect = Offset.zero & size;
+
+    // Sky.
+    canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFCDEBF7), Color(0xFFF1F9FC)],
+          ).createShader(rect));
+
+    // Sea band with a foam line.
+    final seaTop = h * 0.30, shore = h * 0.50;
+    final sea = Path()
+      ..moveTo(0, seaTop)
+      ..lineTo(w, seaTop)
+      ..lineTo(w, shore - h * 0.04)
+      ..quadraticBezierTo(w * 0.7, shore + h * 0.03, w * 0.4, shore - h * 0.01)
+      ..quadraticBezierTo(w * 0.15, shore - h * 0.04, 0, shore)
+      ..close();
+    canvas.drawPath(
+        sea,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF2E9FC8), Color(0xFF7FD0E6)],
+          ).createShader(Rect.fromLTRB(0, seaTop, w, shore)));
+
+    // Sand.
+    final sand = Path()
+      ..moveTo(0, shore)
+      ..quadraticBezierTo(w * 0.15, shore - h * 0.04, w * 0.4, shore - h * 0.01)
+      ..quadraticBezierTo(w * 0.7, shore + h * 0.03, w, shore - h * 0.04)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(
+        sand,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFF0DFC0), Color(0xFFD8B583)],
+          ).createShader(Rect.fromLTRB(0, shore, w, h)));
+    canvas.drawPath(
+        sand,
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.7)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3);
+
+    // Sand speckles (fixed pattern so it does not flicker on rebuild).
+    final speck = Paint()..color = const Color(0x339C7A4A);
+    for (var i = 0; i < 70; i++) {
+      final x = (i * 97.3) % w;
+      final y = shore + h * 0.06 + ((i * 53.7) % (h * 0.44));
+      canvas.drawCircle(Offset(x, y), 1.2 + (i % 3) * 0.5, speck);
+    }
+
+    // Plastic bottle lying on the sand.
+    final s = math.min(w * 0.42, h * 0.75);
+    canvas.save();
+    canvas.translate(w * 0.5, h * 0.7);
+    canvas.rotate(-0.22);
+    // Shadow.
+    canvas.drawOval(
+        Rect.fromCenter(center: Offset(0, s * 0.16), width: s * 1.05, height: s * 0.12),
+        Paint()
+          ..color = const Color(0x40654A25)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
+    final body = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset(-s * 0.08, 0), width: s * 0.72, height: s * 0.26),
+        Radius.circular(s * 0.1));
+    final neck = Path()
+      ..moveTo(s * 0.27, -s * 0.13)
+      ..quadraticBezierTo(s * 0.38, -s * 0.06, s * 0.4, -s * 0.05)
+      ..lineTo(s * 0.4, s * 0.05)
+      ..quadraticBezierTo(s * 0.38, s * 0.06, s * 0.27, s * 0.13)
+      ..close();
+    final plastic = Paint()..color = const Color(0xCCE6F4FA);
+    canvas.drawRRect(body, plastic);
+    canvas.drawPath(neck, plastic);
+    final outline = Paint()
+      ..color = const Color(0x99A9CBDA)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    canvas.drawRRect(body, outline);
+    // Ridges.
+    for (final dx in [-0.3, -0.2, 0.12]) {
+      canvas.drawLine(Offset(s * dx, -s * 0.12), Offset(s * dx, s * 0.12), outline);
+    }
+    // Label band.
+    canvas.drawRect(
+        Rect.fromLTWH(-s * 0.14, -s * 0.13, s * 0.22, s * 0.26), Paint()..color = const Color(0xCC3F9BD1));
+    // Cap.
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromLTWH(s * 0.4, -s * 0.06, s * 0.08, s * 0.12), Radius.circular(s * 0.02)),
+        Paint()..color = const Color(0xFF1C7FC4));
+    // Highlight.
+    canvas.drawLine(Offset(-s * 0.38, -s * 0.07), Offset(s * 0.2, -s * 0.07),
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.9)
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round);
+    canvas.restore();
+
+    // A few scattered bits of debris.
+    final debris = [
+      (0.16, 0.78, const Color(0xFFE76F51)),
+      (0.84, 0.66, const Color(0xFF4CB87A)),
+      (0.78, 0.9, const Color(0xFFF4A261)),
+    ];
+    for (final (dx, dy, c) in debris) {
+      canvas.save();
+      canvas.translate(w * dx, h * dy);
+      canvas.rotate(dx * 3);
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(
+              Rect.fromCenter(center: Offset.zero, width: s * 0.12, height: s * 0.05),
+              const Radius.circular(2)),
+          Paint()..color = c.withValues(alpha: 0.85));
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

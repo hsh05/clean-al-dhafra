@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import 'decorations.dart';
+import 'reveal.dart';
 
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key});
@@ -114,46 +115,57 @@ class _HeroText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          s.brandTwoLines,
-          style: TextStyle(
-            fontFamily: AppTheme.serif,
-            fontFamilyFallback: AppTheme.serifFallback,
-            fontWeight: FontWeight.w800,
-            fontSize: titleSize,
-            // Arabic letters need more room above and below.
-            height: s.isArabic ? 1.3 : 1.0,
-            color: AppColors.navy,
+        EnterUp(
+          child: Text(
+            s.brandTwoLines,
+            style: TextStyle(
+              fontFamily: AppTheme.serif,
+              fontFamilyFallback: AppTheme.serifFallback,
+              fontWeight: FontWeight.w800,
+              fontSize: titleSize,
+              // Arabic letters need more room above and below.
+              height: s.isArabic ? 1.3 : 1.0,
+              color: AppColors.navy,
+            ),
           ),
         ),
         SizedBox(height: mobile ? 16 : 22),
-        Text(
-          s.heroTagline,
-          style: AppTheme.heading(mobile ? 21 : 26, height: 1.25),
+        EnterUp(
+          delay: const Duration(milliseconds: 100),
+          child: Text(
+            s.heroTagline,
+            style: AppTheme.heading(mobile ? 21 : 26, height: 1.25),
+          ),
         ),
         const SizedBox(height: 14),
-        Text(
-          s.heroBody,
-          style: TextStyle(
-            fontSize: mobile ? 15 : 16.5,
-            height: 1.6,
-            fontWeight: FontWeight.w600,
-            color: AppColors.navy,
+        EnterUp(
+          delay: const Duration(milliseconds: 200),
+          child: Text(
+            s.heroBody,
+            style: TextStyle(
+              fontSize: mobile ? 15 : 16.5,
+              height: 1.6,
+              fontWeight: FontWeight.w600,
+              color: AppColors.navy,
+            ),
           ),
         ),
         SizedBox(height: mobile ? 22 : 30),
-        FilledButton.icon(
-          onPressed: () => showComingSoon(context, s.reporting),
-          iconAlignment: IconAlignment.end,
-          icon: const Icon(Icons.arrow_forward_rounded, size: 20),
-          label: Text(s.reportIssue),
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.primary,
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
-            textStyle: const TextStyle(fontFamily: AppTheme.sans, fontFamilyFallback: AppTheme.sansFallback, fontSize: 16, fontWeight: FontWeight.w600),
-            shape: const StadiumBorder(),
-            elevation: 4,
-            shadowColor: AppColors.primary.withValues(alpha: 0.4),
+        EnterUp(
+          delay: const Duration(milliseconds: 300),
+          child: FilledButton.icon(
+            onPressed: () => showComingSoon(context, s.reporting),
+            iconAlignment: IconAlignment.end,
+            icon: const Icon(Icons.arrow_forward_rounded, size: 20),
+            label: Text(s.reportIssue),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+              textStyle: const TextStyle(fontFamily: AppTheme.sans, fontFamilyFallback: AppTheme.sansFallback, fontSize: 16, fontWeight: FontWeight.w600),
+              shape: const StadiumBorder(),
+              elevation: 4,
+              shadowColor: AppColors.primary.withValues(alpha: 0.4),
+            ),
           ),
         ),
       ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
+import 'reveal.dart';
 
 /// "Snap, detect, protect": three numbered steps showing how a report
 /// travels, laid out like the steps section of the Discover Al Dhafra app.
@@ -29,7 +30,7 @@ class HowItWorksSection extends StatelessWidget {
             return Column(children: [
               for (var i = 0; i < steps.length; i++) ...[
                 if (i > 0) const SizedBox(height: 16),
-                steps[i],
+                Reveal(index: i, child: steps[i]),
               ],
             ]);
           }
@@ -37,7 +38,7 @@ class HowItWorksSection extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               for (var i = 0; i < steps.length; i++) ...[
                 if (i > 0) const SizedBox(width: 20),
-                Expanded(child: steps[i]),
+                Expanded(child: Reveal(index: i, child: steps[i])),
               ],
             ]),
           );

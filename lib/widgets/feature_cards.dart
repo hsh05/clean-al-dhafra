@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/strings.dart';
 import '../theme/app_theme.dart';
 import 'decorations.dart';
+import 'reveal.dart';
 
 List<FeatureCard> _cards(S s) => [
       FeatureCard(
@@ -40,16 +41,16 @@ class FeatureCardsSection extends StatelessWidget {
       child: LayoutBuilder(builder: (context, c) {
         if (c.maxWidth < 640) {
           return Column(children: [
-            cards[0],
+            Reveal(child: cards[0]),
             const SizedBox(height: 24),
-            cards[1],
+            Reveal(index: 1, child: cards[1]),
           ]);
         }
         return IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Expanded(child: cards[0]),
+            Expanded(child: Reveal(child: cards[0])),
             const SizedBox(width: 28),
-            Expanded(child: cards[1]),
+            Expanded(child: Reveal(index: 1, child: cards[1])),
           ]),
         );
       }),

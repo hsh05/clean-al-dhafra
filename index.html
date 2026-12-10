@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clean Al Dhafra</title>
+<meta name="description" content="Report pollution, protect marine life, and help keep Al Dhafra’s natural beauty alive. An AI-powered environmental protection platform for Al Dhafra’s coast.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Fraunces-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/images/hero.jpg" as="image" fetchpriority="high">
+<style>
+/* Fonts: Fraunces for headings and DM Sans for text, as in the Discover
+   Al Dhafra app. They have no Arabic letters, so Arabic falls back to
+   Amiri (headings) and Tajawal (text), loaded only when Arabic is shown. */
+@font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(assets/fonts/Fraunces-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(assets/fonts/Fraunces-Bold.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:800;font-display:swap;src:url(assets/fonts/Fraunces-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(assets/fonts/DMSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url(assets/fonts/DMSans-Medium.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(assets/fonts/DMSans-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(assets/fonts/DMSans-Bold.woff2) format("woff2")}
+@font-face{font-family:"Tajawal";font-weight:400;font-display:swap;src:url(assets/fonts/Tajawal-Regular.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Tajawal";font-weight:500;font-display:swap;src:url(assets/fonts/Tajawal-Medium.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Tajawal";font-weight:600 800;font-display:swap;src:url(assets/fonts/Tajawal-Bold.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Amiri";font-weight:600 800;font-display:swap;src:url(assets/fonts/Amiri-Bold.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+
+:root{
+  --navy:#0D2B4E;--primary:#0B4A8B;--ocean:#1C7FC4;--leaf:#1E8E5A;
+  --sky:#EAF5FC;--bg:#F5FAFD;--text:#2B3A4A;--muted:#5B6B7B;--line:#E3ECF3;
+  --serif:"Fraunces","Amiri",Georgia,serif;
+  --sans:"DM Sans","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:64px;--nav:84px;--gap:56px;
+  color-scheme:light;
+}
+/* Breakpoints as in the Flutter app: phone < 700, tablet < 1100. */
+@media (max-width:1099px){:root{--pad:40px}}
+@media (max-width:699px){:root{--pad:20px;--nav:68px;--gap:36px}}
+/* Tajawal runs small, so Arabic is set 8% larger. */
+html[lang=ar]{font-size:108%}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.5 var(--sans);color:var(--text);background:linear-gradient(var(--bg),var(--sky)) var(--sky);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ocean);outline-offset:3px}
+.ic{width:24px;height:24px;fill:currentColor;flex:none}
+/* Arrows and similar icons point the other way in Arabic. */
+[dir=rtl] .flip{transform:scaleX(-1)}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:600;line-height:1.2;transition:filter .15s,background-color .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:scale(.98)}
+.btn .ic{width:20px;height:20px}
+.btn-primary{background:var(--primary);color:#fff;padding:20px 26px;font-size:1rem;box-shadow:0 4px 10px rgba(11,74,139,.35)}
+.btn-navy{background:var(--navy);color:#fff;padding:16px 22px;font-size:.875rem}
+.btn-navy .ic{width:18px;height:18px}
+.btn-line{border:1.5px solid currentColor;padding:12.5px 20px;font-size:.875rem}
+.btn-line .ic{width:18px;height:18px}
+.btn-line:hover{filter:none;background:color-mix(in srgb,currentColor 8%,transparent)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;height:var(--nav)}
+.logo{display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:700;font-size:1.3125rem;line-height:1.05}
+[lang=ar] .logo{line-height:1.2}
+.mark{position:relative;width:52px;height:52px;flex:none}
+.mark .leaf{position:absolute;top:0;left:50%;width:32px;height:32px;margin-left:-16px;color:var(--leaf)}
+.mark .sea{position:absolute;bottom:1px;left:50%;width:30px;height:30px;margin-left:-15px;color:var(--ocean)}
+.links{display:flex;align-items:center;gap:4px;margin-inline-start:auto;margin-inline-end:12px}
+.nl{display:inline-flex;padding:14px 12px 8px;border-radius:999px;color:var(--navy);font-size:.9375rem;font-weight:500;transition:background-color .15s}
+.nl:hover{background:rgba(13,43,78,.08)}
+.nl>span{display:inline-flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:2.5px solid transparent}
+.nl[aria-current=page]>span{border-color:var(--primary)}
+.nl .ic{width:20px;height:20px}
+.iconbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--navy);margin-inline-end:6px;transition:background-color .15s}
+.iconbtn:hover{background:rgba(13,43,78,.08)}
+.lang{background:var(--navy);color:#fff;padding:12px 20px;font-size:.9375rem;font-weight:700}
+.login{background:var(--primary);color:#fff;padding:13px 26px;font-size:.875rem;margin-inline-start:8px}
+@media (max-width:959px){
+  .links,.iconbtn,.login{display:none}
+  .lang{margin-inline-start:auto}
+}
+@media (max-width:699px){
+  .mark{width:40px;height:40px}
+  .mark .leaf{width:25px;height:25px;margin-left:-12.5px}
+  .mark .sea{width:23px;height:23px;margin-left:-11.5px}
+  .logo{font-size:1.0625rem}
+}
+
+/* Hero: full-width photo, a soft wash behind the text, wavy bottom edge */
+.hero{position:relative;height:560px;overflow:hidden;display:flex;align-items:center}
+@media (max-width:1099px){.hero{height:500px}}
+@media (max-width:699px){.hero{height:600px}}
+.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:67.5% 50%}
+/* In Arabic the text sits on the right, so the photo is mirrored to keep
+   the mangroves on the open side. */
+[dir=rtl] .hero .photo{transform:scaleX(-1)}
+.hero .wash{
+  --te:clamp(30%, max(0px, (100% - 1200px) / 2) + var(--pad) + 540px, 85%);
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(245,250,253,.72) 0,rgba(245,250,253,.65) calc(var(--te) * .75),rgba(245,250,253,.35) var(--te),rgba(245,250,253,0) calc(var(--te) + 20%))}
+[dir=rtl] .hero .wash{background:linear-gradient(to left,rgba(245,250,253,.72) 0,rgba(245,250,253,.65) calc(var(--te) * .75),rgba(245,250,253,.35) var(--te),rgba(245,250,253,0) calc(var(--te) + 20%))}
+@media (max-width:699px){.hero .wash,[dir=rtl] .hero .wash{background:linear-gradient(rgba(245,250,253,.85),rgba(245,250,253,.78),rgba(245,250,253,.6))}}
+.hero .band{position:absolute;left:0;right:0;bottom:0;width:100%;height:70px}
+.hero .wrap{position:relative;width:100%}
+.hero-text{max-width:520px}
+.hero h1{font:800 5.25rem/1 var(--serif);color:var(--navy)}
+[lang=ar] .hero h1{line-height:1.3}
+.tagline{margin-top:22px;font:700 1.625rem/1.25 var(--serif);color:var(--navy)}
+.lead{margin-top:14px;font-size:1.03125rem;line-height:1.6;font-weight:600;color:var(--navy)}
+.hero .btn{margin-top:30px}
+@media (max-width:1099px){.hero h1{font-size:4.25rem}}
+@media (max-width:699px){
+  .hero h1{font-size:3.25rem}
+  .tagline{margin-top:16px;font-size:1.3125rem}
+  .lead{font-size:.9375rem}
+  .hero .btn{margin-top:22px}
+}
+
+main>*+*{margin-top:var(--gap)}
+.features{margin-top:40px}
+@media (max-width:699px){.features{margin-top:28px}}
+
+/* Feature cards */
+.features,.steps-wrap,.values-wrap{container-type:inline-size}
+.cards{display:grid;gap:24px}
+@container (min-width:640px){.cards{grid-template-columns:1fr 1fr;gap:28px}}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 22px rgba(13,43,78,.08);transition:transform .2s,box-shadow .2s}
+@media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(13,43,78,.14)}}
+.media{position:relative;height:215px}
+.media img{width:100%;height:190px;object-fit:cover}
+.media .cut{position:absolute;left:0;top:160px;width:100%;height:30px}
+.badge{position:absolute;top:165px;inset-inline-start:18px;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:4px solid #fff;color:#fff}
+.card-body{padding:14px 22px 22px}
+.card h3,.step h3{font:700 1.375rem/1.2 var(--serif);color:var(--navy)}
+.card p{margin:8px 0 18px;font-size:.90625rem;line-height:1.6}
+.leaf-c{color:var(--leaf)}.leaf-bg{background:var(--leaf)}
+.blue-c{color:var(--primary)}.ocean-bg{background:var(--ocean)}
+
+/* How it works */
+.section-title{font:800 2rem/1.2 var(--serif);color:var(--navy)}
+.section-sub{margin-top:8px;font-size:1rem;color:var(--muted)}
+.steps{display:grid;gap:16px;margin:28px 0 0;padding:0;list-style:none}
+@container (min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media (max-width:699px){.section-title{font-size:1.625rem}.steps{margin-top:20px}}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(13,43,78,.05)}
+.step-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.9375rem}
+.step-head .ic{width:26px;height:26px;color:var(--ocean)}
+.step p{margin-top:6px;font-size:.9375rem;line-height:1.55;color:var(--muted)}
+
+/* Sustainability banner */
+.banner{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(to right,#E6F2FA,#D3EAF7,#BFE0F2)}
+[dir=rtl] .banner{background:linear-gradient(to left,#E6F2FA,#D3EAF7,#BFE0F2)}
+.banner .floor{position:absolute;left:0;right:0;bottom:0;width:100%;height:40px}
+.banner-body{position:relative;padding-block:28px 32px;padding-inline:36px 380px}
+.banner h2{font:800 1.75rem/1.2 var(--serif);color:var(--navy)}
+.banner p{margin:10px 0 20px;font-size:.9375rem;line-height:1.6}
+/* The reef is drawn left to right and mirrored in Arabic, so the turtle
+   swims towards the text. */
+.reef{position:absolute;top:0;bottom:0;inset-inline-end:24px;width:340px}
+[dir=rtl] .reef{transform:scaleX(-1)}
+.reef-top{position:absolute;left:0;top:0}
+.reef-bot{position:absolute;right:0;bottom:0}
+@media (max-width:699px){
+  .banner-body{padding:28px 22px 32px}
+  .banner h2{font-size:1.5rem}
+  .reef{position:relative;inset:auto;height:170px;max-width:100%}
+}
+
+/* Values */
+.values{display:grid;grid-template-columns:1fr 1fr;row-gap:8px}
+.value{padding:14px 12px;text-align:center}
+.value:nth-child(even){border-inline-start:1px solid #D5E2EC}
+@container (min-width:760px){
+  .values{grid-template-columns:repeat(4,1fr)}
+  .value:not(:first-child){border-inline-start:1px solid #D5E2EC}
+}
+.value .ic{width:32px;height:32px;color:var(--primary);margin:0 auto 10px}
+.value h3{font-size:1rem;font-weight:700;color:var(--navy);line-height:1.4}
+.value p{margin-top:4px;font-size:.875rem;line-height:1.45;color:var(--muted)}
+
+/* Footer */
+footer{margin-top:32px}
+@media (max-width:699px){footer{margin-top:24px}}
+.fwaves{display:block;width:100%;height:90px}
+.credit{background:var(--primary);padding:6px 0 28px;color:rgba(255,255,255,.9);font-size:.875rem}
+
+/* Bottom tab bar on phones and small tablets, like the Discover app */
+.tabs{display:none}
+@media (max-width:959px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .tabs{position:fixed;inset:auto 0 0;z-index:10;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tab{flex:1;min-width:0;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:.75rem;font-weight:500}
+  .tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tab[aria-current=page]{color:var(--navy);font-weight:700}
+  .tab .on{display:none}
+  .tab[aria-current=page] .on{display:block}
+  .tab[aria-current=page] .off{display:none}
+}
+
+/* "Coming soon" message */
+.toast{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;padding:14px 16px;border-radius:4px;background:var(--navy);color:#fff;font-size:.875rem;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:none}
+@media (max-width:959px){.toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+
+/* Motion, as in the Discover app: the hero lines rise in on load, and
+   cards, steps, the banner and values rise in as they scroll into view.
+   Skipped when the system asks for reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @keyframes up{from{opacity:0;transform:translateY(16px)}}
+  .hero-text>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-text>:nth-child(2){animation-delay:.1s}
+  .hero-text>:nth-child(3){animation-delay:.2s}
+  .hero-text>:nth-child(4){animation-delay:.3s}
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="./" aria-label="Clean Al Dhafra" data-t-label="appTitle">
+      <span class="mark" aria-hidden="true"><svg class="ic leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.04 8.06C3.32 10.78 3.32 15.18 6.04 17.95C7.5 14.53 10.12 11.67 13.40 9.98C10.64 12.32 8.67 15.60 8.01 19.31C10.59 20.53 13.78 20.10 15.93 17.95C19.45 14.48 20.01 3.98 20.01 3.98C20.01 3.98 9.51 4.54 6.04 8.06Z"/></svg><svg class="ic sea" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.01 16.96C15.65 16.96 14.81 17.39 14.06 17.81C13.40 18.14 12.89 18.37 12.0 18.37C11.10 18.37 10.59 18.14 9.93 17.81C9.18 17.39 8.39 16.96 6.98 16.96C5.62 16.96 4.78 17.39 4.03 17.81C3.42 18.14 2.85 18.37 2.01 18.37V20.34C3.32 20.34 4.21 19.92 4.96 19.54C5.57 19.21 6.14 18.93 6.98 18.93C7.87 18.93 8.39 19.17 9.04 19.54C9.79 19.92 10.64 20.34 12.0 20.34C13.35 20.34 14.20 19.92 14.95 19.54C15.60 19.21 16.12 18.93 17.01 18.93C17.90 18.93 18.42 19.17 19.03 19.54C19.78 19.92 20.62 20.34 21.98 20.34V18.37C21.09 18.37 20.57 18.14 19.96 17.81C19.21 17.39 18.32 16.96 17.01 16.96ZM17.01 12.56C15.65 12.56 14.81 12.98 14.06 13.35C13.40 13.64 12.89 13.92 12.0 13.92C11.10 13.92 10.59 13.68 9.93 13.35C9.18 12.93 8.39 12.56 6.98 12.56C5.62 12.56 4.78 12.98 4.03 13.35C3.42 13.64 2.85 13.92 2.01 13.92V15.89C3.32 15.89 4.21 15.46 4.96 15.09C5.57 14.71 6.09 14.48 6.98 14.48C7.92 14.48 8.39 14.71 9.04 15.09C9.79 15.46 10.64 15.89 12.0 15.89C13.35 15.89 14.20 15.46 14.95 15.09C15.60 14.71 16.07 14.48 17.01 14.48C17.90 14.48 18.42 14.71 19.03 15.09C19.78 15.46 20.62 15.89 21.98 15.89V13.92C21.09 13.92 20.57 13.68 19.96 13.35C19.21 12.93 18.32 12.56 17.01 12.56ZM19.96 4.45C19.21 4.07 18.37 3.65 17.01 3.65C15.60 3.65 14.81 4.07 14.06 4.45C13.40 4.78 12.89 5.06 12.0 5.06C11.10 5.06 10.59 4.82 9.93 4.45C9.18 4.07 8.39 3.65 6.98 3.65C5.62 3.65 4.78 4.07 4.03 4.45C3.42 4.78 2.85 5.06 2.01 5.06V6.98C3.32 6.98 4.21 6.56 4.96 6.18C5.57 5.85 6.14 5.57 6.98 5.57C7.87 5.57 8.39 5.85 9.04 6.18C9.79 6.56 10.64 6.98 12.0 6.98C13.35 6.98 14.20 6.56 14.95 6.18C15.60 5.85 16.12 5.57 17.01 5.57C17.90 5.57 18.42 5.85 19.03 6.18C19.78 6.56 20.62 6.98 21.98 6.98V5.06C21.09 5.06 20.57 4.78 19.96 4.45ZM17.01 8.10C15.65 8.10 14.81 8.53 14.06 8.90C13.40 9.23 12.89 9.46 12.0 9.46C11.10 9.46 10.59 9.23 9.93 8.90C9.18 8.53 8.39 8.10 6.98 8.10C5.62 8.10 4.78 8.53 4.03 8.90C3.42 9.23 2.90 9.46 2.01 9.46V11.43C3.32 11.43 4.21 11.01 4.96 10.64C5.57 10.31 6.14 10.03 6.98 10.03C7.87 10.03 8.39 10.31 9.04 10.64C9.79 11.01 10.64 11.43 12.0 11.43C13.35 11.43 14.20 11.01 14.95 10.64C15.60 10.31 16.12 10.03 17.01 10.03C17.90 10.03 18.42 10.31 19.03 10.64C19.78 11.01 20.62 11.43 21.98 11.43V9.46C21.09 9.46 20.57 9.23 19.96 8.90C19.21 8.53 18.32 8.10 17.01 8.10Z"/></svg></span>
+      <span data-t="brandTwoLines">Clean<br>Al Dhafra</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="nl" href="./" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.98 18.98V14.01H14.01V18.98C14.01 19.54 14.43 20.01 15.0 20.01H18.0C18.56 20.01 18.98 19.54 18.98 18.98V12.0H20.71C21.14 12.0 21.37 11.43 21.04 11.10L12.65 3.60C12.28 3.28 11.71 3.28 11.34 3.60L2.95 11.10C2.62 11.43 2.85 12.0 3.28 12.0H5.01V18.98C5.01 19.54 5.43 20.01 6.0 20.01H9.0C9.56 20.01 9.98 19.54 9.98 18.98Z"/></svg><span data-t="navHome">Home</span></span></a>
+      <button class="nl" data-soon="navReport"><span data-t="navReport">Report</span></button>
+      <button class="nl" data-soon="navWildlife"><span data-t="navWildlife">Wildlife</span></button>
+      <button class="nl" data-soon="navMap"><span data-t="navMap">Map</span></button>
+      <button class="nl" data-soon="navAbout"><span data-t="navAbout">About</span></button>
+    </nav>
+    <button class="iconbtn" data-soon="search" aria-label="Search" title="Search" data-t-label="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.51 14.01H14.71L14.43 13.73C15.42 12.60 15.98 11.10 15.98 9.51C15.98 5.90 13.07 3.0 9.51 3.0C5.90 3.0 3.0 5.90 3.0 9.51C3.0 13.07 5.90 15.98 9.51 15.98C11.10 15.98 12.60 15.42 13.73 14.43L14.01 14.71V15.51L18.98 20.48L20.48 18.98L15.51 14.01ZM9.51 14.01C7.03 14.01 5.01 12.0 5.01 9.51C5.01 7.03 7.03 5.01 9.51 5.01C12.0 5.01 14.01 7.03 14.01 9.51C14.01 12.0 12.0 14.01 9.51 14.01Z"/></svg></button>
+    <button class="btn lang" id="lang" lang="ar" title="Switch to Arabic">العربية</button>
+    <button class="btn login" data-soon="login" data-t="login">Login</button>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="photo" src="assets/images/hero.jpg" alt="" width="1280" height="853" fetchpriority="high">
+  <div class="wash"></div>
+  <svg class="band" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="bandclip"><path d="M0 46 C250 82 450 -8 700 28 C850 49 950 10 1000 4 L1000 70 L0 70Z"/></clipPath></defs><g clip-path="url(#bandclip)"><rect width="1000" height="70" fill="#F5FAFD"/><path fill="rgba(63,184,214,0.33)" d="M0 10.5 L10 11.4 L20 12.4 L30 13.3 L40 14.2 L50 15.1 L60 16 L70 16.8 L80 17.6 L90 18.4 L100 19.1 L110 19.8 L120 20.4 L130 21 L140 21.5 L150 21.9 L160 22.3 L170 22.6 L180 22.8 L190 23 L200 23.1 L210 23.1 L220 23.1 L230 22.9 L240 22.7 L250 22.5 L260 22.2 L270 21.8 L280 21.3 L290 20.8 L300 20.2 L310 19.6 L320 18.9 L330 18.2 L340 17.4 L350 16.6 L360 15.7 L370 14.8 L380 13.9 L390 13 L400 12.1 L410 11.1 L420 10.2 L430 9.2 L440 8.3 L450 7.4 L460 6.5 L470 5.6 L480 4.7 L490 3.9 L500 3.1 L510 2.3 L520 1.6 L530 1 L540 0.4 L550 -0.1 L560 -0.6 L570 -1 L580 -1.4 L590 -1.7 L600 -1.9 L610 -2 L620 -2.1 L630 -2.1 L640 -2 L650 -1.9 L660 -1.7 L670 -1.4 L680 -1 L690 -0.6 L700 -0.1 L710 0.4 L720 1 L730 1.6 L740 2.3 L750 3.1 L760 3.9 L770 4.7 L780 5.6 L790 6.5 L800 7.4 L810 8.3 L820 9.2 L830 10.2 L840 11.1 L850 12.1 L860 13 L870 13.9 L880 14.8 L890 15.7 L900 16.6 L910 17.4 L920 18.2 L930 18.9 L940 19.6 L950 20.2 L960 20.8 L970 21.3 L980 21.8 L990 22.2 L1000 22.5 L1000 70 L0 70Z"/><path fill="rgba(28,127,196,0.67)" d="M0 42.2 L10 42.5 L20 42.6 L30 42.7 L40 42.7 L50 42.6 L60 42.5 L70 42.3 L80 42 L90 41.7 L100 41.3 L110 40.8 L120 40.3 L130 39.7 L140 39 L150 38.3 L160 37.6 L170 36.8 L180 36 L190 35.1 L200 34.2 L210 33.3 L220 32.4 L230 31.5 L240 30.5 L250 29.6 L260 28.6 L270 27.7 L280 26.7 L290 25.8 L300 25 L310 24.1 L320 23.3 L330 22.5 L340 21.8 L350 21.1 L360 20.4 L370 19.9 L380 19.3 L390 18.9 L400 18.5 L410 18.1 L420 17.9 L430 17.7 L440 17.6 L450 17.5 L460 17.5 L470 17.6 L480 17.8 L490 18 L500 18.3 L510 18.7 L520 19.1 L530 19.6 L540 20.1 L550 20.7 L560 21.4 L570 22.1 L580 22.9 L590 23.7 L600 24.5 L610 25.4 L620 26.3 L630 27.2 L640 28.1 L650 29.1 L660 30 L670 31 L680 31.9 L690 32.8 L700 33.8 L710 34.7 L720 35.5 L730 36.4 L740 37.2 L750 37.9 L760 38.7 L770 39.3 L780 40 L790 40.5 L800 41 L810 41.5 L820 41.8 L830 42.2 L840 42.4 L850 42.6 L860 42.7 L870 42.7 L880 42.7 L890 42.5 L900 42.4 L910 42.1 L920 41.8 L930 41.4 L940 40.9 L950 40.4 L960 39.9 L970 39.2 L980 38.6 L990 37.8 L1000 37.1 L1000 70 L0 70Z"/><path fill="#0B4A8B" d="M0 56.2 L10 55.4 L20 54.5 L30 53.6 L40 52.7 L50 51.8 L60 50.8 L70 49.9 L80 48.9 L90 48 L100 47 L110 46.1 L120 45.2 L130 44.3 L140 43.5 L150 42.7 L160 41.9 L170 41.2 L180 40.5 L190 39.9 L200 39.3 L210 38.8 L220 38.4 L230 38 L240 37.7 L250 37.4 L260 37.2 L270 37.1 L280 37.1 L290 37.1 L300 37.2 L310 37.4 L320 37.7 L330 38 L340 38.4 L350 38.8 L360 39.3 L370 39.9 L380 40.5 L390 41.2 L400 41.9 L410 42.7 L420 43.5 L430 44.3 L440 45.2 L450 46.1 L460 47 L470 47.9 L480 48.9 L490 49.8 L500 50.8 L510 51.7 L520 52.7 L530 53.6 L540 54.5 L550 55.3 L560 56.2 L570 57 L580 57.7 L590 58.4 L600 59.1 L610 59.7 L620 60.2 L630 60.7 L640 61.2 L650 61.5 L660 61.8 L670 62 L680 62.2 L690 62.3 L700 62.3 L710 62.2 L720 62.1 L730 61.9 L740 61.6 L750 61.3 L760 60.9 L770 60.4 L780 59.9 L790 59.3 L800 58.7 L810 58 L820 57.2 L830 56.5 L840 55.6 L850 54.8 L860 53.9 L870 53 L880 52.1 L890 51.1 L900 50.2 L910 49.2 L920 48.3 L930 47.4 L940 46.4 L950 45.5 L960 44.6 L970 43.8 L980 43 L990 42.2 L1000 41.4 L1000 70 L0 70Z"/></g></svg>
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 data-t="brandTwoLines">Clean<br>Al Dhafra</h1>
+      <p class="tagline" data-t="heroTagline">Together for a Cleaner,<br>Greener Tomorrow</p>
+      <p class="lead" data-t="heroBody">Report pollution, protect marine life, and help keep Al Dhafra’s natural beauty alive.</p>
+      <div><button class="btn btn-primary" data-soon="reporting"><span data-t="reportIssue">Report an Issue</span><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.01 12.98H16.17L11.29 17.85C10.92 18.28 10.92 18.89 11.29 19.31C11.67 19.68 12.32 19.68 12.70 19.31L19.31 12.70C19.68 12.32 19.68 11.67 19.31 11.29L12.70 4.68C12.32 4.31 11.67 4.31 11.29 4.68C10.92 5.10 10.92 5.71 11.29 6.09L16.17 11.01H5.01C4.45 11.01 3.98 11.43 3.98 12.0C3.98 12.56 4.45 12.98 5.01 12.98Z"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="wrap features" aria-label="Features">
+    <div class="cards" data-rv-group>
+      <article class="card" data-rv>
+        <div class="media">
+          <img src="assets/images/pollution.jpg" alt="" loading="lazy" style="object-position:50% 77.5%">
+          <svg class="cut" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 21.2 C250 34.4 450 1.4 700 14.6 C850 22.3 950 8 1000 5.8 L1000 30 L0 30Z"/></svg>
+          <span class="badge leaf-bg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.0 18.98C6.0 20.10 6.89 21.0 8.01 21.0H15.98C17.10 21.0 18.0 20.10 18.0 18.98V9.0C18.0 7.92 17.10 6.98 15.98 6.98H8.01C6.89 6.98 6.0 7.92 6.0 9.0V18.98ZM9.0 9.0H15.0C15.56 9.0 15.98 9.46 15.98 9.98V18.0C15.98 18.56 15.56 18.98 15.0 18.98H9.0C8.43 18.98 8.01 18.56 8.01 18.0V9.98C8.01 9.46 8.43 9.0 9.0 9.0ZM15.51 3.98 14.81 3.28C14.62 3.09 14.34 3.0 14.10 3.0H9.89C9.65 3.0 9.37 3.09 9.18 3.28L8.48 3.98H6.0C5.43 3.98 5.01 4.45 5.01 5.01C5.01 5.53 5.43 6.0 6.0 6.0H18.0C18.56 6.0 18.98 5.53 18.98 5.01C18.98 4.45 18.56 3.98 18.0 3.98H15.51Z"/></svg></span>
+        </div>
+        <div class="card-body">
+          <h3 data-t="pollutionTitle">Pollution Detection &amp; Reporting</h3>
+          <p data-t="pollutionBody">Find and report waste or pollution across Al Dhafra — beaches, deserts, and public areas.</p>
+          <button class="btn btn-line leaf-c" data-soon="reportNow"><span data-t="reportNow">Report Now</span><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.01 12.98H16.17L11.29 17.85C10.92 18.28 10.92 18.89 11.29 19.31C11.67 19.68 12.32 19.68 12.70 19.31L19.31 12.70C19.68 12.32 19.68 11.67 19.31 11.29L12.70 4.68C12.32 4.31 11.67 4.31 11.29 4.68C10.92 5.10 10.92 5.71 11.29 6.09L16.17 11.01H5.01C4.45 11.01 3.98 11.43 3.98 12.0C3.98 12.56 4.45 12.98 5.01 12.98Z"/></svg></button>
+        </div>
+      </article>
+      <article class="card" data-rv>
+        <div class="media">
+          <img src="assets/images/wildlife.jpg" alt="" loading="lazy">
+          <svg class="cut" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 21.2 C250 34.4 450 1.4 700 14.6 C850 22.3 950 8 1000 5.8 L1000 30 L0 30Z"/></svg>
+          <span class="badge ocean-bg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.98 14.01ZM5.34 12.98C6.56 12.98 6.75 14.01 8.67 14.01C10.64 14.01 10.78 12.98 12.0 12.98C13.21 12.98 13.45 14.01 15.32 14.01C17.29 14.01 17.43 12.98 18.65 12.98C19.59 12.98 19.73 13.45 20.67 13.78C21.32 14.01 21.98 13.54 21.98 12.89C21.98 12.37 21.75 12.04 21.32 11.90C20.71 11.67 20.20 11.01 18.65 11.01C16.68 11.01 16.54 12.0 15.32 12.0C14.10 12.0 13.92 11.01 12.0 11.01C10.03 11.01 9.89 12.0 8.67 12.0C7.45 12.0 7.21 11.01 5.34 11.01C3.79 11.01 3.18 11.71 2.67 11.90C2.25 12.04 2.01 12.32 2.01 12.89C2.01 13.54 2.67 14.01 3.28 13.78C4.35 13.45 4.40 12.98 5.34 12.98ZM18.65 15.0C16.73 15.0 16.59 15.98 15.32 15.98C14.15 15.98 13.92 15.0 12.0 15.0C10.07 15.0 9.89 15.98 8.67 15.98C7.45 15.98 7.31 15.0 5.34 15.0C3.79 15.0 3.18 15.70 2.67 15.89C2.25 16.03 2.01 16.35 2.01 16.87C2.01 17.57 2.67 18.0 3.28 17.81C4.31 17.43 4.35 17.01 5.34 17.01C6.56 17.01 6.70 18.0 8.67 18.0C10.64 18.0 10.78 17.01 12.0 17.01C13.21 17.01 13.45 18.0 15.32 18.0C17.29 18.0 17.43 17.01 18.65 17.01C19.59 17.01 19.73 17.43 20.71 17.81C21.32 18.0 21.98 17.57 21.98 16.87C21.98 16.35 21.75 16.07 21.32 15.89C20.81 15.70 20.20 15.0 18.65 15.0ZM5.34 9.0C6.56 9.0 6.75 9.98 8.67 9.98C10.64 9.98 10.78 9.0 12.0 9.0C13.21 9.0 13.45 9.98 15.32 9.98C17.29 9.98 17.43 9.0 18.65 9.0C19.59 9.0 19.73 9.46 20.67 9.79C21.32 10.03 21.98 9.56 21.98 8.85C21.98 8.34 21.75 8.06 21.32 7.92C20.71 7.68 20.20 6.98 18.65 6.98C16.68 6.98 16.54 8.01 15.32 8.01C14.10 8.01 13.92 6.98 12.0 6.98C10.03 6.98 9.89 8.01 8.67 8.01C7.45 8.01 7.21 6.98 5.34 6.98C3.79 6.98 3.18 7.68 2.67 7.92C2.25 8.06 2.01 8.34 2.01 8.90C2.01 9.56 2.67 10.03 3.28 9.79C4.35 9.42 4.40 9.0 5.34 9.0Z"/></svg></span>
+        </div>
+        <div class="card-body">
+          <h3 data-t="wildlifeTitle">Marine Life Watch</h3>
+          <p data-t="wildlifeBody">Spot and report marine wildlife, such as sea turtles, and help protect our ocean ecosystem.</p>
+          <button class="btn btn-line blue-c" data-soon="shareSighting"><span data-t="shareSighting">Share a Sighting</span><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.01 12.98H16.17L11.29 17.85C10.92 18.28 10.92 18.89 11.29 19.31C11.67 19.68 12.32 19.68 12.70 19.31L19.31 12.70C19.68 12.32 19.68 11.67 19.31 11.29L12.70 4.68C12.32 4.31 11.67 4.31 11.29 4.68C10.92 5.10 10.92 5.71 11.29 6.09L16.17 11.01H5.01C4.45 11.01 3.98 11.43 3.98 12.0C3.98 12.56 4.45 12.98 5.01 12.98Z"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap steps-wrap" aria-labelledby="steps-title">
+    <h2 class="section-title" id="steps-title" data-t="stepsTitle">Snap, detect, protect: a photo becomes a report</h2>
+    <p class="section-sub" data-t="stepsSubtitle">How a report reaches the right team in under a minute.</p>
+    <ol class="steps" data-rv-group>
+      <li class="step" data-rv><div class="step-head"><span class="num">1</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.10 3.98 15.93 6.0H20.01V18.0H3.98V6.0H8.06L9.89 3.98H14.10ZM15.0 2.01H9.0L7.17 3.98H3.98C2.90 3.98 2.01 4.92 2.01 6.0V18.0C2.01 19.07 2.90 20.01 3.98 20.01H20.01C21.09 20.01 21.98 19.07 21.98 18.0V6.0C21.98 4.92 21.09 3.98 20.01 3.98H16.82L15.0 2.01ZM12.0 9.0C13.64 9.0 15.0 10.35 15.0 12.0C15.0 13.64 13.64 15.0 12.0 15.0C10.35 15.0 9.0 13.64 9.0 12.0C9.0 10.35 10.35 9.0 12.0 9.0ZM12.0 6.98C9.23 6.98 6.98 9.23 6.98 12.0C6.98 14.76 9.23 17.01 12.0 17.01C14.76 17.01 17.01 14.76 17.01 12.0C17.01 9.23 14.76 6.98 12.0 6.98Z"/></svg></div><h3 data-t="step1Title">Snap</h3><p data-t="step1Body">Take a photo of litter, pollution or a stranded sea animal.</p></li>
+      <li class="step" data-rv><div class="step-head"><span class="num">2</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.98 9.0 20.25 6.23 23.01 5.01 20.25 3.75 18.98 0.98 17.76 3.75 15.0 5.01 17.76 6.23 18.98 9.0ZM18.98 15.0 17.76 17.76 15.0 18.98 17.76 20.25 18.98 23.01 20.25 20.25 23.01 18.98 20.25 17.76 18.98 15.0ZM11.48 9.51 9.0 3.98 6.51 9.51 0.98 12.0 6.51 14.48 9.0 20.01 11.48 14.48 17.01 12.0 11.48 9.51ZM9.98 12.98 9.0 15.18 8.01 12.98 5.81 12.0 8.01 11.01 9.0 8.81 9.98 11.01 12.18 12.0 9.98 12.98Z"/></svg></div><h3 data-t="step2Title">Detect</h3><p data-t="step2Body">AI identifies the issue, rates how serious it is and pins it on the map.</p></li>
+      <li class="step" data-rv><div class="step-head"><span class="num">3</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.98 12.98C5.10 12.98 6.0 12.09 6.0 11.01C6.0 9.89 5.10 9.0 3.98 9.0C2.90 9.0 2.01 9.89 2.01 11.01C2.01 12.09 2.90 12.98 3.98 12.98ZM5.10 14.10C4.78 14.06 4.40 14.01 3.98 14.01C3.0 14.01 2.06 14.20 1.21 14.57C0.46 14.90 0.0 15.60 0.0 16.45V18.0H4.5V16.40C4.5 15.56 4.73 14.76 5.10 14.10ZM20.01 12.98C21.09 12.98 21.98 12.09 21.98 11.01C21.98 9.89 21.09 9.0 20.01 9.0C18.89 9.0 18.0 9.89 18.0 11.01C18.0 12.09 18.89 12.98 20.01 12.98ZM24.0 16.45C24.0 15.60 23.53 14.90 22.78 14.57C21.93 14.20 21.0 14.01 20.01 14.01C19.59 14.01 19.21 14.06 18.89 14.10C19.26 14.76 19.5 15.56 19.5 16.40V18.0H24.0V16.45ZM16.21 13.64C15.04 13.12 13.64 12.75 12.0 12.75C10.35 12.75 8.95 13.12 7.78 13.64C6.70 14.10 6.0 15.18 6.0 16.40V18.0H18.0V16.40C18.0 15.18 17.29 14.10 16.21 13.64ZM8.06 15.98C8.15 15.75 8.20 15.60 9.0 15.32C9.93 14.95 10.96 14.76 12.0 14.76C13.03 14.76 14.06 14.95 15.0 15.32C15.79 15.60 15.84 15.75 15.93 15.98H8.06ZM12.0 8.01C12.56 8.01 12.98 8.43 12.98 9.0C12.98 9.56 12.56 9.98 12.0 9.98C11.43 9.98 11.01 9.56 11.01 9.0C11.01 8.43 11.43 8.01 12.0 8.01ZM12.0 6.0C10.35 6.0 9.0 7.35 9.0 9.0C9.0 10.64 10.35 12.0 12.0 12.0C13.64 12.0 15.0 10.64 15.0 9.0C15.0 7.35 13.64 6.0 12.0 6.0Z"/></svg></div><h3 data-t="step3Title">Respond</h3><p data-t="step3Body">The right team (waste, wildlife rescue or the authority) gets it, and you can follow its progress.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <div class="banner" data-rv>
+      <svg class="floor" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path fill="rgba(255,255,255,0.20)" d="M0 6 L10 6.5 L20 7.1 L30 7.6 L40 8.1 L50 8.7 L60 9.1 L70 9.6 L80 10.1 L90 10.5 L100 10.9 L110 11.3 L120 11.7 L130 12 L140 12.3 L150 12.5 L160 12.7 L170 12.9 L180 13 L190 13.1 L200 13.2 L210 13.2 L220 13.2 L230 13.1 L240 13 L250 12.8 L260 12.7 L270 12.4 L280 12.2 L290 11.9 L300 11.5 L310 11.2 L320 10.8 L330 10.4 L340 9.9 L350 9.5 L360 9 L370 8.5 L380 8 L390 7.4 L400 6.9 L410 6.4 L420 5.8 L430 5.3 L440 4.7 L450 4.2 L460 3.7 L470 3.2 L480 2.7 L490 2.2 L500 1.8 L510 1.3 L520 0.9 L530 0.6 L540 0.2 L550 -0.1 L560 -0.4 L570 -0.6 L580 -0.8 L590 -1 L600 -1.1 L610 -1.2 L620 -1.2 L630 -1.2 L640 -1.2 L650 -1.1 L660 -1 L670 -0.8 L680 -0.6 L690 -0.4 L700 -0.1 L710 0.2 L720 0.6 L730 0.9 L740 1.3 L750 1.8 L760 2.2 L770 2.7 L780 3.2 L790 3.7 L800 4.2 L810 4.7 L820 5.3 L830 5.8 L840 6.4 L850 6.9 L860 7.4 L870 8 L880 8.5 L890 9 L900 9.5 L910 9.9 L920 10.4 L930 10.8 L940 11.2 L950 11.5 L960 11.9 L970 12.2 L980 12.4 L990 12.7 L1000 12.8 L1000 40 L0 40Z"/><path fill="rgba(63,184,214,0.33)" d="M0 24.1 L10 24.3 L20 24.3 L30 24.4 L40 24.4 L50 24.4 L60 24.3 L70 24.2 L80 24 L90 23.8 L100 23.6 L110 23.3 L120 23 L130 22.7 L140 22.3 L150 21.9 L160 21.5 L170 21 L180 20.6 L190 20.1 L200 19.6 L210 19 L220 18.5 L230 18 L240 17.4 L250 16.9 L260 16.3 L270 15.8 L280 15.3 L290 14.8 L300 14.3 L310 13.8 L320 13.3 L330 12.9 L340 12.4 L350 12 L360 11.7 L370 11.4 L380 11.1 L390 10.8 L400 10.6 L410 10.4 L420 10.2 L430 10.1 L440 10 L450 10 L460 10 L470 10.1 L480 10.2 L490 10.3 L500 10.5 L510 10.7 L520 10.9 L530 11.2 L540 11.5 L550 11.9 L560 12.2 L570 12.6 L580 13.1 L590 13.5 L600 14 L610 14.5 L620 15 L630 15.5 L640 16.1 L650 16.6 L660 17.2 L670 17.7 L680 18.2 L690 18.8 L700 19.3 L710 19.8 L720 20.3 L730 20.8 L740 21.2 L750 21.7 L760 22.1 L770 22.5 L780 22.8 L790 23.2 L800 23.4 L810 23.7 L820 23.9 L830 24.1 L840 24.2 L850 24.3 L860 24.4 L870 24.4 L880 24.4 L890 24.3 L900 24.2 L910 24.1 L920 23.9 L930 23.7 L940 23.4 L950 23.1 L960 22.8 L970 22.4 L980 22 L990 21.6 L1000 21.2 L1000 40 L0 40Z"/></svg>
+      <div class="banner-body">
+        <h2 data-t="bannerTitle">Together for a Sustainable Al Dhafra</h2>
+        <p data-t="bannerBody">Let’s keep our beaches, marine life and natural spaces clean and healthy for future generations.</p>
+        <button class="btn btn-navy" data-soon="aboutPage"><span data-t="learnMore">Learn More</span><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.01 12.98H16.17L11.29 17.85C10.92 18.28 10.92 18.89 11.29 19.31C11.67 19.68 12.32 19.68 12.70 19.31L19.31 12.70C19.68 12.32 19.68 11.67 19.31 11.29L12.70 4.68C12.32 4.31 11.67 4.31 11.29 4.68C10.92 5.10 10.92 5.71 11.29 6.09L16.17 11.01H5.01C4.45 11.01 3.98 11.43 3.98 12.0C3.98 12.56 4.45 12.98 5.01 12.98Z"/></svg></button>
+        <div class="reef" aria-hidden="true"><svg class="reef-top" viewBox="0 0 262 150" width="262" height="150" aria-hidden="true"><g transform="translate(95 90)"><g fill="#1D5F99"><ellipse transform="translate(14.4 -14.4) rotate(-43)" cx="25.2" cy="0" rx="25.2" ry="7.8"/><ellipse transform="translate(14.4 14.4) rotate(43)" cx="25.2" cy="0" rx="25.2" ry="7.8"/><ellipse transform="translate(-26.4 -14.4) rotate(-137.5)" cx="12" cy="0" rx="12" ry="7.8"/><ellipse transform="translate(-26.4 14.4) rotate(137.5)" cx="12" cy="0" rx="12" ry="7.8"/><ellipse cx="40.8" cy="0" rx="12" ry="9"/><ellipse cx="0" cy="0" rx="34.8" ry="25.2"/></g><g fill="none" stroke="#6FA8D6" stroke-width="1.4"><ellipse cx="0" cy="0" rx="28.8" ry="19.2"/><ellipse cx="-14.4" cy="0" rx="6" ry="7.2"/><ellipse cx="0" cy="0" rx="6" ry="7.2"/><ellipse cx="14.4" cy="0" rx="6" ry="7.2"/></g></g><g transform="translate(200 26)"><g fill="#1D5F99"><ellipse cx="12" cy="10" rx="12" ry="7"/><path d="M20.8 10 L32 0 L32 20Z"/></g></g><g transform="translate(230 52)"><g fill="#1D5F99"><ellipse cx="8.4" cy="7" rx="8.4" ry="4.9"/><path d="M14.6 7 L22.4 0 L22.4 14Z"/></g></g><g transform="translate(180 70)"><g fill="#1D5F99"><ellipse cx="7.2" cy="6" rx="7.2" ry="4.2"/><path d="M12.5 6 L19.2 0 L19.2 12Z"/></g></g></svg><svg class="reef-bot" viewBox="0 0 180 150" width="180" height="150" aria-hidden="true"><g transform="translate(70 0)"><g stroke="#1D5F99" stroke-linecap="round"><line x1="55" y1="150" x2="55" y2="99" stroke-width="5.9"/><line x1="55" y1="99" x2="39" y2="65.9" stroke-width="4.6"/><line x1="39" y1="65.9" x2="18.3" y2="49.5" stroke-width="3.3"/><line x1="18.3" y1="49.5" x2="-0.3" y2="45.3" stroke-width="2"/><circle cx="-0.3" cy="45.3" r="2.8" fill="#1D5F99" stroke="none"/><line x1="18.3" y1="49.5" x2="9.4" y2="33.3" stroke-width="2"/><circle cx="9.4" cy="33.3" r="2.8" fill="#1D5F99" stroke="none"/><line x1="39" y1="65.9" x2="37.7" y2="40.3" stroke-width="3.3"/><line x1="37.7" y1="40.3" x2="28.9" y2="24" stroke-width="2"/><circle cx="28.9" cy="24" r="2.8" fill="#1D5F99" stroke="none"/><line x1="37.7" y1="40.3" x2="43.9" y2="23.4" stroke-width="2"/><circle cx="43.9" cy="23.4" r="2.8" fill="#1D5F99" stroke="none"/><line x1="55" y1="99" x2="68.9" y2="66.1" stroke-width="4.6"/><line x1="68.9" y1="66.1" x2="67.6" y2="40.4" stroke-width="3.3"/><line x1="67.6" y1="40.4" x2="58.7" y2="24.2" stroke-width="2"/><circle cx="58.7" cy="24.2" r="2.8" fill="#1D5F99" stroke="none"/><line x1="67.6" y1="40.4" x2="73.8" y2="23.5" stroke-width="2"/><circle cx="73.8" cy="23.5" r="2.8" fill="#1D5F99" stroke="none"/><line x1="68.9" y1="66.1" x2="86.8" y2="48.7" stroke-width="3.3"/><line x1="86.8" y1="48.7" x2="93" y2="31.8" stroke-width="2"/><circle cx="93" cy="31.8" r="2.8" fill="#1D5F99" stroke="none"/><line x1="86.8" y1="48.7" x2="103.1" y2="42.4" stroke-width="2"/><circle cx="103.1" cy="42.4" r="2.8" fill="#1D5F99" stroke="none"/></g></g><g transform="translate(0 80)"><g stroke="#3F86C2" stroke-linecap="round"><line x1="30" y1="70" x2="30" y2="46.2" stroke-width="3.2"/><line x1="30" y1="46.2" x2="22.5" y2="30.8" stroke-width="2.5"/><line x1="22.5" y1="30.8" x2="12.9" y2="23.1" stroke-width="1.8"/><line x1="12.9" y1="23.1" x2="4.2" y2="21.2" stroke-width="1.1"/><circle cx="4.2" cy="21.2" r="1.5" fill="#3F86C2" stroke="none"/><line x1="12.9" y1="23.1" x2="8.7" y2="15.5" stroke-width="1.1"/><circle cx="8.7" cy="15.5" r="1.5" fill="#3F86C2" stroke="none"/><line x1="22.5" y1="30.8" x2="21.9" y2="18.8" stroke-width="1.8"/><line x1="21.9" y1="18.8" x2="17.8" y2="11.2" stroke-width="1.1"/><circle cx="17.8" cy="11.2" r="1.5" fill="#3F86C2" stroke="none"/><line x1="21.9" y1="18.8" x2="24.8" y2="10.9" stroke-width="1.1"/><circle cx="24.8" cy="10.9" r="1.5" fill="#3F86C2" stroke="none"/><line x1="30" y1="46.2" x2="36.5" y2="30.9" stroke-width="2.5"/><line x1="36.5" y1="30.9" x2="35.9" y2="18.9" stroke-width="1.8"/><line x1="35.9" y1="18.9" x2="31.7" y2="11.3" stroke-width="1.1"/><circle cx="31.7" cy="11.3" r="1.5" fill="#3F86C2" stroke="none"/><line x1="35.9" y1="18.9" x2="38.8" y2="11" stroke-width="1.1"/><circle cx="38.8" cy="11" r="1.5" fill="#3F86C2" stroke="none"/><line x1="36.5" y1="30.9" x2="44.9" y2="22.7" stroke-width="1.8"/><line x1="44.9" y1="22.7" x2="47.7" y2="14.8" stroke-width="1.1"/><circle cx="47.7" cy="14.8" r="1.5" fill="#3F86C2" stroke="none"/><line x1="44.9" y1="22.7" x2="52.5" y2="19.8" stroke-width="1.1"/><circle cx="52.5" cy="19.8" r="1.5" fill="#3F86C2" stroke="none"/></g></g></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap values-wrap" aria-label="Our values">
+    <div class="values" data-rv-group>
+      <div class="value" data-rv><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.04 8.06C3.32 10.78 3.32 15.23 6.04 17.95C7.40 19.31 9.18 20.01 11.01 20.01C12.79 20.01 14.57 19.31 15.93 17.95C19.45 14.48 20.01 3.98 20.01 3.98C20.01 3.98 9.51 4.54 6.04 8.06ZM14.53 16.54C13.59 17.48 12.32 18.0 11.01 18.0C10.12 18.0 9.28 17.76 8.53 17.29C9.42 14.43 11.15 11.90 13.40 9.98C10.78 11.34 8.57 13.45 7.03 15.98C5.53 14.06 5.67 11.25 7.45 9.46C9.18 7.73 14.06 6.65 17.81 6.18C17.34 9.93 16.26 14.81 14.53 16.54Z"/></svg><h3 data-t="valueEnvironment">Cleaner Environment</h3><p data-t="valueEnvironmentBody">Less plastic on our beaches and seas</p></div>
+      <div class="value" data-rv><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 9.51C2.01 8.10 3.14 6.98 4.5 6.98C5.85 6.98 6.98 8.10 6.98 9.51C6.98 10.87 5.85 12.0 4.5 12.0C3.14 12.0 2.01 10.87 2.01 9.51ZM6.51 5.48C6.51 4.12 7.64 3.0 9.0 3.0C10.35 3.0 11.48 4.12 11.48 5.48C11.48 6.89 10.35 8.01 9.0 8.01C7.64 8.01 6.51 6.89 6.51 5.48ZM12.51 5.48C12.51 4.12 13.64 3.0 15.0 3.0C16.35 3.0 17.48 4.12 17.48 5.48C17.48 6.89 16.35 8.01 15.0 8.01C13.64 8.01 12.51 6.89 12.51 5.48ZM17.01 9.51C17.01 8.10 18.14 6.98 19.5 6.98C20.85 6.98 21.98 8.10 21.98 9.51C21.98 10.87 20.85 12.0 19.5 12.0C18.14 12.0 17.01 10.87 17.01 9.51ZM17.34 14.85C16.45 13.82 15.75 12.98 14.85 11.95C14.39 11.39 13.82 10.87 13.12 10.64C12.98 10.59 12.89 10.54 12.79 10.54C12.51 10.5 12.28 10.5 12.0 10.5C11.71 10.5 11.48 10.5 11.20 10.54C11.10 10.54 10.96 10.59 10.87 10.64C10.17 10.87 9.60 11.43 9.14 11.95C8.25 12.98 7.54 13.82 6.65 14.85C5.34 16.17 3.75 17.62 4.03 19.64C4.31 20.67 5.06 21.70 6.37 21.98C7.07 22.12 9.42 21.56 11.90 21.56H12.09C14.57 21.56 16.87 22.12 17.62 21.98C18.93 21.70 19.64 20.67 19.96 19.64C20.25 17.62 18.65 16.17 17.34 14.85Z"/></svg><h3 data-t="valueWildlife">Protected Wildlife</h3><p data-t="valueWildlifeBody">Faster help for turtles, dugongs and birds</p></div>
+      <div class="value" data-rv><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.98 12.98C5.10 12.98 6.0 12.09 6.0 11.01C6.0 9.89 5.10 9.0 3.98 9.0C2.90 9.0 2.01 9.89 2.01 11.01C2.01 12.09 2.90 12.98 3.98 12.98ZM5.10 14.10C4.78 14.06 4.40 14.01 3.98 14.01C3.0 14.01 2.06 14.20 1.21 14.57C0.46 14.90 0.0 15.60 0.0 16.45V18.0H4.5V16.40C4.5 15.56 4.73 14.76 5.10 14.10ZM20.01 12.98C21.09 12.98 21.98 12.09 21.98 11.01C21.98 9.89 21.09 9.0 20.01 9.0C18.89 9.0 18.0 9.89 18.0 11.01C18.0 12.09 18.89 12.98 20.01 12.98ZM24.0 16.45C24.0 15.60 23.53 14.90 22.78 14.57C21.93 14.20 21.0 14.01 20.01 14.01C19.59 14.01 19.21 14.06 18.89 14.10C19.26 14.76 19.5 15.56 19.5 16.40V18.0H24.0V16.45ZM16.21 13.64C15.04 13.12 13.64 12.75 12.0 12.75C10.35 12.75 8.95 13.12 7.78 13.64C6.70 14.10 6.0 15.18 6.0 16.40V18.0H18.0V16.40C18.0 15.18 17.29 14.10 16.21 13.64ZM8.06 15.98C8.15 15.75 8.20 15.60 9.0 15.32C9.93 14.95 10.96 14.76 12.0 14.76C13.03 14.76 14.06 14.95 15.0 15.32C15.79 15.60 15.84 15.75 15.93 15.98H8.06ZM12.0 8.01C12.56 8.01 12.98 8.43 12.98 9.0C12.98 9.56 12.56 9.98 12.0 9.98C11.43 9.98 11.01 9.56 11.01 9.0C11.01 8.43 11.43 8.01 12.0 8.01ZM12.0 6.0C10.35 6.0 9.0 7.35 9.0 9.0C9.0 10.64 10.35 12.0 12.0 12.0C13.64 12.0 15.0 10.64 15.0 9.0C15.0 7.35 13.64 6.0 12.0 6.0Z"/></svg><h3 data-t="valueCommunity">Community Action</h3><p data-t="valueCommunityBody">Clean-ups and volunteers across Al Mirfa</p></div>
+      <div class="value" data-rv><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 2.01C6.46 2.01 2.01 6.46 2.01 12.0C2.01 17.53 6.46 21.98 12.0 21.98C17.53 21.98 21.98 17.53 21.98 12.0C21.98 6.46 17.53 2.01 12.0 2.01ZM3.98 12.0C3.98 11.39 4.07 10.78 4.21 10.21L9.0 15.0V15.98C9.0 17.10 9.89 18.0 10.96 18.0V19.92C7.07 19.45 3.98 16.07 3.98 12.0ZM17.90 17.39C17.62 16.59 16.87 15.98 15.98 15.98H15.0V12.98C15.0 12.46 14.53 12.0 13.96 12.0H7.96V9.98H9.98C10.54 9.98 10.96 9.56 10.96 9.0V6.98H12.98C14.10 6.98 15.0 6.09 15.0 5.01V4.59C17.90 5.76 20.01 8.67 20.01 12.0C20.01 14.06 19.17 15.98 17.90 17.39Z"/></svg><h3 data-t="valueGreener">A Greener Al Dhafra</h3><p data-t="valueGreenerBody">Healthy mangroves and coastlines for the future</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="fwaves" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path fill="rgba(63,184,214,0.33)" d="M0 13.5 L10 14.7 L20 15.9 L30 17.1 L40 18.3 L50 19.5 L60 20.6 L70 21.7 L80 22.7 L90 23.7 L100 24.6 L110 25.4 L120 26.2 L130 27 L140 27.6 L150 28.2 L160 28.6 L170 29 L180 29.3 L190 29.5 L200 29.7 L210 29.7 L220 29.6 L230 29.5 L240 29.2 L250 28.9 L260 28.5 L270 28 L280 27.4 L290 26.7 L300 26 L310 25.2 L320 24.3 L330 23.3 L340 22.4 L350 21.3 L360 20.2 L370 19.1 L380 17.9 L390 16.7 L400 15.5 L410 14.3 L420 13.1 L430 11.9 L440 10.7 L450 9.5 L460 8.3 L470 7.2 L480 6.1 L490 5 L500 4 L510 3 L520 2.1 L530 1.3 L540 0.5 L550 -0.2 L560 -0.8 L570 -1.3 L580 -1.8 L590 -2.1 L600 -2.4 L610 -2.6 L620 -2.7 L630 -2.7 L640 -2.6 L650 -2.4 L660 -2.1 L670 -1.8 L680 -1.3 L690 -0.8 L700 -0.2 L710 0.5 L720 1.3 L730 2.1 L740 3 L750 4 L760 5 L770 6.1 L780 7.2 L790 8.3 L800 9.5 L810 10.7 L820 11.9 L830 13.1 L840 14.3 L850 15.5 L860 16.7 L870 17.9 L880 19.1 L890 20.2 L900 21.3 L910 22.4 L920 23.3 L930 24.3 L940 25.2 L950 26 L960 26.7 L970 27.4 L980 28 L990 28.5 L1000 28.9 L1000 90 L0 90Z"/><path fill="rgba(28,127,196,0.53)" d="M0 54.3 L10 54.6 L20 54.8 L30 54.9 L40 54.9 L50 54.8 L60 54.6 L70 54.4 L80 54 L90 53.6 L100 53 L110 52.4 L120 51.8 L130 51 L140 50.2 L150 49.3 L160 48.3 L170 47.3 L180 46.2 L190 45.1 L200 44 L210 42.8 L220 41.6 L230 40.4 L240 39.2 L250 38 L260 36.8 L270 35.6 L280 34.4 L290 33.2 L300 32.1 L310 31 L320 29.9 L330 28.9 L340 28 L350 27.1 L360 26.3 L370 25.5 L380 24.9 L390 24.3 L400 23.8 L410 23.3 L420 23 L430 22.7 L440 22.6 L450 22.5 L460 22.5 L470 22.6 L480 22.8 L490 23.1 L500 23.5 L510 24 L520 24.5 L530 25.2 L540 25.9 L550 26.7 L560 27.5 L570 28.4 L580 29.4 L590 30.4 L600 31.5 L610 32.6 L620 33.8 L630 35 L640 36.2 L650 37.4 L660 38.6 L670 39.8 L680 41 L690 42.2 L700 43.4 L710 44.6 L720 45.7 L730 46.8 L740 47.8 L750 48.8 L760 49.7 L770 50.6 L780 51.4 L790 52.1 L800 52.7 L810 53.3 L820 53.8 L830 54.2 L840 54.5 L850 54.7 L860 54.9 L870 54.9 L880 54.8 L890 54.7 L900 54.5 L910 54.1 L920 53.7 L930 53.2 L940 52.6 L950 52 L960 51.3 L970 50.4 L980 49.6 L990 48.6 L1000 47.6 L1000 90 L0 90Z"/><path fill="#0B4A8B" d="M0 72.3 L10 71.2 L20 70.1 L30 68.9 L40 67.8 L50 66.6 L60 65.3 L70 64.1 L80 62.9 L90 61.7 L100 60.5 L110 59.3 L120 58.1 L130 57 L140 55.9 L150 54.9 L160 53.9 L170 53 L180 52.1 L190 51.3 L200 50.6 L210 49.9 L220 49.3 L230 48.8 L240 48.4 L250 48.1 L260 47.9 L270 47.7 L280 47.7 L290 47.7 L300 47.9 L310 48.1 L320 48.4 L330 48.8 L340 49.3 L350 49.9 L360 50.5 L370 51.3 L380 52.1 L390 52.9 L400 53.9 L410 54.9 L420 55.9 L430 57 L440 58.1 L450 59.3 L460 60.4 L470 61.6 L480 62.9 L490 64.1 L500 65.3 L510 66.5 L520 67.7 L530 68.9 L540 70 L550 71.1 L560 72.2 L570 73.2 L580 74.2 L590 75.1 L600 76 L610 76.8 L620 77.5 L630 78.1 L640 78.6 L650 79.1 L660 79.5 L670 79.8 L680 80 L690 80.1 L700 80.1 L710 80 L720 79.9 L730 79.6 L740 79.2 L750 78.8 L760 78.3 L770 77.7 L780 77 L790 76.3 L800 75.4 L810 74.6 L820 73.6 L830 72.6 L840 71.5 L850 70.4 L860 69.3 L870 68.1 L880 67 L890 65.7 L900 64.5 L910 63.3 L920 62.1 L930 60.9 L940 59.7 L950 58.5 L960 57.4 L970 56.3 L980 55.2 L990 54.2 L1000 53.3 L1000 90 L0 90Z"/></svg>
+  <div class="credit"><div class="wrap" data-t="teamCredit">Built by Team Beyond Binary for Tatweer Hackathon</div></div>
+</footer>
+
+<nav class="tabs" aria-label="Main">
+  <a class="tab" href="./" aria-current="page"><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.0 5.67 17.01 10.17V18.0H15.0V12.0H9.0V18.0H6.98V10.17L12.0 5.67ZM12.0 3.0 2.01 12.0H5.01V20.01H11.01V14.01H12.98V20.01H18.98V12.0H21.98L12.0 3.0Z"/></svg><svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.98 18.98V14.01H14.01V18.98C14.01 19.54 14.43 20.01 15.0 20.01H18.0C18.56 20.01 18.98 19.54 18.98 18.98V12.0H20.71C21.14 12.0 21.37 11.43 21.04 11.10L12.65 3.60C12.28 3.28 11.71 3.28 11.34 3.60L2.95 11.10C2.62 11.43 2.85 12.0 3.28 12.0H5.01V18.98C5.01 19.54 5.43 20.01 6.0 20.01H9.0C9.56 20.01 9.98 19.54 9.98 18.98Z"/></svg><span data-t="navHome">Home</span></a>
+  <button class="tab" data-soon="navReport"><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.75 3.0H8.25L3.0 8.25V15.75L8.25 21.0H15.75L21.0 15.75V8.25L15.75 3.0ZM18.98 14.90 14.90 18.98H9.09L5.01 14.90V9.09L9.09 5.01H14.90L18.98 9.09V14.90ZM11.01 15.98C11.01 15.46 11.43 15.0 12.0 15.0C12.56 15.0 12.98 15.46 12.98 15.98C12.98 16.54 12.56 17.01 12.0 17.01C11.43 17.01 11.01 16.54 11.01 15.98ZM11.01 6.98H12.98V14.01H11.01V6.98Z"/></svg><span data-t="navReport">Report</span></button>
+  <button class="tab" data-soon="navWildlife"><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 9.51C2.01 8.10 3.14 6.98 4.5 6.98C5.85 6.98 6.98 8.10 6.98 9.51C6.98 10.87 5.85 12.0 4.5 12.0C3.14 12.0 2.01 10.87 2.01 9.51ZM6.51 5.48C6.51 4.12 7.64 3.0 9.0 3.0C10.35 3.0 11.48 4.12 11.48 5.48C11.48 6.89 10.35 8.01 9.0 8.01C7.64 8.01 6.51 6.89 6.51 5.48ZM12.51 5.48C12.51 4.12 13.64 3.0 15.0 3.0C16.35 3.0 17.48 4.12 17.48 5.48C17.48 6.89 16.35 8.01 15.0 8.01C13.64 8.01 12.51 6.89 12.51 5.48ZM17.01 9.51C17.01 8.10 18.14 6.98 19.5 6.98C20.85 6.98 21.98 8.10 21.98 9.51C21.98 10.87 20.85 12.0 19.5 12.0C18.14 12.0 17.01 10.87 17.01 9.51ZM17.34 14.85C16.45 13.82 15.75 12.98 14.85 11.95C14.39 11.39 13.82 10.87 13.12 10.64C12.98 10.59 12.89 10.54 12.79 10.54C12.51 10.5 12.28 10.5 12.0 10.5C11.71 10.5 11.48 10.5 11.20 10.54C11.10 10.54 10.96 10.59 10.87 10.64C10.17 10.87 9.60 11.43 9.14 11.95C8.25 12.98 7.54 13.82 6.65 14.85C5.34 16.17 3.75 17.62 4.03 19.64C4.31 20.67 5.06 21.70 6.37 21.98C7.07 22.12 9.42 21.56 11.90 21.56H12.09C14.57 21.56 16.87 22.12 17.62 21.98C18.93 21.70 19.64 20.67 19.96 19.64C20.25 17.62 18.65 16.17 17.34 14.85Z"/></svg><span data-t="navWildlife">Wildlife</span></button>
+  <button class="tab" data-soon="navMap"><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.48 3.0 20.34 3.04 15.0 5.10 9.0 3.0 3.37 4.92C3.14 4.96 3.0 5.15 3.0 5.39V20.48C3.0 20.76 3.23 21.0 3.51 21.0L3.65 20.95L9.0 18.89L15.0 21.0L20.62 19.07C20.85 19.03 21.0 18.84 21.0 18.60V3.51C21.0 3.23 20.76 3.0 20.48 3.0ZM9.98 5.48 14.01 6.89V18.51L9.98 17.10V5.48ZM5.01 6.46 8.01 5.43V17.15L5.01 18.32V6.46ZM18.98 17.53 15.98 18.56V6.84L18.98 5.71V17.53Z"/></svg><span data-t="navMap">Map</span></button>
+  <button class="tab" data-soon="navAbout"><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.01 6.98H12.98V9.0H11.01V6.98ZM12.0 17.01C12.56 17.01 12.98 16.54 12.98 15.98V12.0C12.98 11.43 12.56 11.01 12.0 11.01C11.43 11.01 11.01 11.43 11.01 12.0V15.98C11.01 16.54 11.43 17.01 12.0 17.01ZM12.0 2.01C6.46 2.01 2.01 6.46 2.01 12.0C2.01 17.53 6.46 21.98 12.0 21.98C17.53 21.98 21.98 17.53 21.98 12.0C21.98 6.46 17.53 2.01 12.0 2.01ZM12.0 20.01C7.59 20.01 3.98 16.40 3.98 12.0C3.98 7.59 7.59 3.98 12.0 3.98C16.40 3.98 20.01 7.59 20.01 12.0C20.01 16.40 16.40 20.01 12.0 20.01Z"/></svg><span data-t="navAbout">About</span></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// All text on the page, in English and Arabic.
+const STRINGS = {
+  en: {
+    appTitle: "Clean Al Dhafra",
+    brandTwoLines: "Clean\nAl Dhafra",
+    navHome: "Home", navReport: "Report", navWildlife: "Wildlife", navMap: "Map", navAbout: "About",
+    search: "Search", login: "Login",
+    otherLanguage: "العربية", languageTooltip: "Switch to Arabic",
+    heroTagline: "Together for a Cleaner,\nGreener Tomorrow",
+    heroBody: "Report pollution, protect marine life, and help keep Al Dhafra’s natural beauty alive.",
+    reportIssue: "Report an Issue", reporting: "Reporting",
+    pollutionTitle: "Pollution Detection & Reporting",
+    pollutionBody: "Find and report waste or pollution across Al Dhafra — beaches, deserts, and public areas.",
+    reportNow: "Report Now",
+    wildlifeTitle: "Marine Life Watch",
+    wildlifeBody: "Spot and report marine wildlife, such as sea turtles, and help protect our ocean ecosystem.",
+    shareSighting: "Share a Sighting",
+    stepsTitle: "Snap, detect, protect: a photo becomes a report",
+    stepsSubtitle: "How a report reaches the right team in under a minute.",
+    step1Title: "Snap", step1Body: "Take a photo of litter, pollution or a stranded sea animal.",
+    step2Title: "Detect", step2Body: "AI identifies the issue, rates how serious it is and pins it on the map.",
+    step3Title: "Respond", step3Body: "The right team (waste, wildlife rescue or the authority) gets it, and you can follow its progress.",
+    bannerTitle: "Together for a Sustainable Al Dhafra",
+    bannerBody: "Let’s keep our beaches, marine life and natural spaces clean and healthy for future generations.",
+    learnMore: "Learn More", aboutPage: "About Clean Al Dhafra",
+    valueEnvironment: "Cleaner Environment", valueEnvironmentBody: "Less plastic on our beaches and seas",
+    valueWildlife: "Protected Wildlife", valueWildlifeBody: "Faster help for turtles, dugongs and birds",
+    valueCommunity: "Community Action", valueCommunityBody: "Clean-ups and volunteers across Al Mirfa",
+    valueGreener: "A Greener Al Dhafra", valueGreenerBody: "Healthy mangroves and coastlines for the future",
+    teamCredit: "Built by Team Beyond Binary for Tatweer Hackathon",
+    comingSoon: f => `${f} is coming soon.`,
+  },
+  ar: {
+    appTitle: "الظفرة النظيفة",
+    brandTwoLines: "الظفرة\nالنظيفة",
+    navHome: "الرئيسية", navReport: "الإبلاغ", navWildlife: "الحياة البرية", navMap: "الخريطة", navAbout: "من نحن",
+    search: "البحث", login: "تسجيل الدخول",
+    otherLanguage: "English", languageTooltip: "التبديل إلى الإنجليزية",
+    heroTagline: "معاً من أجل غدٍ أنظف\nوأكثر اخضراراً",
+    heroBody: "أبلغ عن التلوث، واحمِ الحياة البحرية، وساعد في الحفاظ على جمال الظفرة الطبيعي.",
+    reportIssue: "أبلغ عن مشكلة", reporting: "الإبلاغ",
+    pollutionTitle: "رصد التلوث والإبلاغ عنه",
+    pollutionBody: "اكتشف النفايات أو التلوث في أنحاء الظفرة وأبلغ عنها — على الشواطئ وفي الصحراء والأماكن العامة.",
+    reportNow: "أبلغ الآن",
+    wildlifeTitle: "رصد الحياة البحرية",
+    wildlifeBody: "شاهد الكائنات البحرية مثل السلاحف وأبلغ عنها، وساعد في حماية نظامنا البيئي البحري.",
+    shareSighting: "شارك مشاهدة",
+    stepsTitle: "التقط، اكتشف، احمِ: صورة تتحول إلى بلاغ",
+    stepsSubtitle: "كيف يصل البلاغ إلى الفريق المختص في أقل من دقيقة.",
+    step1Title: "التقط", step1Body: "صوّر النفايات أو التلوث أو حيواناً بحرياً عالقاً.",
+    step2Title: "اكتشف", step2Body: "يتعرّف الذكاء الاصطناعي على المشكلة ويقدّر خطورتها ويضعها على الخريطة.",
+    step3Title: "استجب", step3Body: "يصل البلاغ إلى الفريق المختص (النفايات أو إنقاذ الحياة البحرية أو الجهة المعنية) وتتابع تقدّمه.",
+    bannerTitle: "معاً من أجل ظفرة مستدامة",
+    bannerBody: "لنحافظ على شواطئنا وحياتنا البحرية ومساحاتنا الطبيعية نظيفة وصحية للأجيال القادمة.",
+    learnMore: "اعرف المزيد", aboutPage: "عن الظفرة النظيفة",
+    valueEnvironment: "بيئة أنظف", valueEnvironmentBody: "بلاستيك أقل على شواطئنا وفي بحارنا",
+    valueWildlife: "حياة برية محمية", valueWildlifeBody: "مساعدة أسرع للسلاحف وأبقار البحر والطيور",
+    valueCommunity: "عمل مجتمعي", valueCommunityBody: "حملات تنظيف ومتطوعون في أنحاء المرفأ",
+    valueGreener: "ظفرة أكثر اخضراراً", valueGreenerBody: "أشجار قرم وسواحل صحية للمستقبل",
+    teamCredit: "من تطوير فريق Beyond Binary لهاكاثون تطوير",
+    comingSoon: f => `${f}: قريباً.`,
+  },
+};
+
+// The page opens in the language chosen last time, else the browser's
+// language if it is Arabic, else English.
+let lang = localStorage.getItem("lang") ||
+  ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en");
+
+function applyLanguage() {
+  const t = STRINGS[lang];
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = t.appTitle;
+  for (const el of document.querySelectorAll("[data-t]")) {
+    const lines = t[el.dataset.t].split("\n");
+    el.replaceChildren(...lines.flatMap((line, i) => i ? [document.createElement("br"), line] : [line]));
+  }
+  for (const el of document.querySelectorAll("[data-t-label]")) {
+    el.setAttribute("aria-label", t[el.dataset.tLabel]);
+    if (el.title) el.title = t[el.dataset.tLabel];
+  }
+  const button = document.getElementById("lang");
+  button.textContent = t.otherLanguage;
+  button.lang = lang === "ar" ? "en" : "ar";
+  button.title = t.languageTooltip;
+}
+
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("lang", lang);
+  applyLanguage();
+});
+
+// Buttons whose pages do not exist yet show a short message instead.
+const toast = document.getElementById("toast");
+let toastTimer;
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-soon]");
+  if (!el) return;
+  const t = STRINGS[lang];
+  toast.textContent = t.comingSoon(t[el.dataset.soon]);
+  toast.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("on"), 4000);
+});
+
+// Reveal on scroll, as in the Discover app: each box fades in and rises
+// once 15% of it is on screen; neighbours start 90ms apart.
+function reveal() {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      el.classList.add("in");
+      observer.unobserve(el);
+      // Hand the box back to its own styles (e.g. the card hover lift)
+      // once the reveal has played.
+      setTimeout(() => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, 1200);
+    }
+  }, { threshold: 0.15 });
+  // The hidden starting state is added here, so the page still shows
+  // everything if this script does not run.
+  for (const el of document.querySelectorAll("[data-rv]")) {
+    const group = el.closest("[data-rv-group]");
+    const i = group ? [...group.querySelectorAll("[data-rv]")].indexOf(el) : 0;
+    el.classList.add("rv");
+    el.style.transitionDelay = (i % 3) * 90 + "ms";
+    io.observe(el);
+  }
+}
+
+applyLanguage();
+reveal();
+</script>
+</body>
+</html>

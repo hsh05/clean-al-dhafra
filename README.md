@@ -35,7 +35,7 @@ Report forms do not send anything yet; on submit they say so and clear.
 ## Deploy
 
 The site is the repository root as it is: the HTML pages plus `assets/`,
-`favicon.svg` and `flutter_service_worker.js`. On Vercel, use no framework
+and `favicon.svg`. On Vercel, use no framework
 preset, no build command and the root as the output directory.
 
 ## Structure
@@ -45,10 +45,6 @@ index.html        Main page
 pollution.html    Pollution section: Home, Report and Map views
 wildlife.html     Wildlife section: Home, Report and Map views
 favicon.svg       Tab icon (the logo mark)
-flutter_service_worker.js
-                  Clears the offline cache the old Flutter version of the
-                  site left in returning visitors' browsers. Keep it for a
-                  few months after the switch to HTML, then delete it.
 assets/
   css/site.css    Styles shared by all pages
   js/site.js      English/Arabic text, language switching, section views,

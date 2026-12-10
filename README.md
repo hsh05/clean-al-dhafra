@@ -4,35 +4,39 @@ An AI-powered environmental protection platform for Al Dhafra's coastline
 (Al Mirfa and surrounding beaches): report pollution, log marine wildlife
 sightings, and connect residents with conservation teams.
 
-This repo currently holds the **homepage** (Flutter, responsive for web,
-tablet and phone), in **English and Arabic**. It opens in the device's
-language (English if that is neither) and the language button in the top
-bar switches between them, flipping the layout right-to-left for Arabic.
+This repo holds the **homepage**: a static website (plain HTML, CSS and a
+little JavaScript, no build step), responsive for desktop, tablet and phone,
+in **English and Arabic**. It opens in the language chosen last time, else
+the browser's language if it is Arabic, else English. The language button in
+the top bar switches between them and flips the layout right-to-left for
+Arabic.
 
-## Run
+## Run locally
+
+Any static file server works, for example:
 
 ```bash
-flutter pub get
-flutter run -d chrome
+python3 -m http.server 8000
 ```
+
+then open http://localhost:8000.
+
+## Deploy
+
+The site is the repository root as it is: `index.html` plus `assets/` and
+`favicon.svg`. On Vercel, use no framework preset, no build command and the
+root as the output directory.
 
 ## Structure
 
 ```
-lib/
-  main.dart                    App entry, theme, language switching
-  l10n/strings.dart            All homepage text in English and Arabic
-  theme/app_theme.dart         Colours, fonts, breakpoints, helpers
-  screens/home_page.dart       Homepage layout
-  widgets/nav_bar.dart         Logo, top navigation, phone bottom tab bar
-  widgets/hero_section.dart    "Clean Al Dhafra" hero with wave edge
-  widgets/feature_cards.dart   Pollution reporting + Marine Life Watch cards
-  widgets/how_it_works.dart    Snap -> Detect -> Respond steps
-  widgets/community_sections.dart  Sustainability banner, values strip, footer
-  widgets/decorations.dart     Waves, turtle, coral, fish painters, photo fallback
+index.html        The page: markup, styles, English/Arabic text, and the
+                  scripts for language switching, "coming soon" messages
+                  and the reveal-on-scroll animation
+favicon.svg       Tab icon (the logo mark)
 assets/
-  fonts/                       Fraunces + DM Sans, Amiri + Tajawal for Arabic (bundled)
-  images/                      Homepage photos - see assets/images/README.md
+  fonts/          Fraunces + DM Sans; Amiri + Tajawal for Arabic (WOFF2)
+  images/         Homepage photos - see assets/images/README.md
 ```
 
 Buttons currently show a "coming soon" message; the Report, Wildlife, Map

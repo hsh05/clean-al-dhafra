@@ -1,7 +1,6 @@
 # Homepage photos
 
-Drop these files here (landscape JPGs, ~1600px wide). Until they exist the
-homepage shows drawn ocean/beach artwork in their place.
+Landscape JPGs, ~1200-1600px wide, used by `index.html`.
 
 | File            | Used in                          | Suggested subject                    |
 |-----------------|----------------------------------|--------------------------------------|

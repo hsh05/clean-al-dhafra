@@ -6,6 +6,7 @@ import '../widgets/feature_cards.dart';
 import '../widgets/hero_section.dart';
 import '../widgets/how_it_works.dart';
 import '../widgets/nav_bar.dart';
+import '../widgets/smooth_scroll.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -19,7 +20,7 @@ class HomePage extends StatelessWidget {
       body: Column(children: [
         const NavBar(),
         Expanded(
-          child: SingleChildScrollView(
+          child: SmoothScrollView(
             child: DecoratedBox(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(

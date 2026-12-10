@@ -38,6 +38,9 @@ The site is the repository root as it is: the HTML pages plus `assets/`,
 and `favicon.svg`. On Vercel, use no framework
 preset, no build command and the root as the output directory.
 
+The Vercel project is linked to this repository: a push to `main` deploys
+to production, and a push to any other branch gets a preview deployment.
+
 ## Structure
 
 ```

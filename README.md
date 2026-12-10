@@ -21,23 +21,40 @@ python3 -m http.server 8000
 
 then open http://localhost:8000.
 
+## Pages
+
+- `index.html` - the main page: what Clean Al Dhafra is, with a card for
+  each section. It has no section navigation of its own.
+- `pollution.html` and `wildlife.html` - one page per section. Each has its
+  own **Home**, **Report** and **Map** views (top links on desktop, bottom
+  tabs on phones; the address ends in `#home`, `#report` or `#map`) and a
+  **Main page** button back to `index.html`.
+
+Report forms do not send anything yet; on submit they say so and clear.
+
 ## Deploy
 
-The site is the repository root as it is: `index.html` plus `assets/` and
-`favicon.svg`. On Vercel, use no framework preset, no build command and the
-root as the output directory.
+The site is the repository root as it is: the HTML pages plus `assets/`,
+`favicon.svg` and `flutter_service_worker.js`. On Vercel, use no framework
+preset, no build command and the root as the output directory.
 
 ## Structure
 
 ```
-index.html        The page: markup, styles, English/Arabic text, and the
-                  scripts for language switching, "coming soon" messages
-                  and the reveal-on-scroll animation
+index.html        Main page
+pollution.html    Pollution section: Home, Report and Map views
+wildlife.html     Wildlife section: Home, Report and Map views
 favicon.svg       Tab icon (the logo mark)
+flutter_service_worker.js
+                  Clears the offline cache the old Flutter version of the
+                  site left in returning visitors' browsers. Keep it for a
+                  few months after the switch to HTML, then delete it.
 assets/
+  css/site.css    Styles shared by all pages
+  js/site.js      English/Arabic text, language switching, section views,
+                  report forms, "coming soon" messages, reveal-on-scroll
   fonts/          Fraunces + DM Sans; Amiri + Tajawal for Arabic (WOFF2)
-  images/         Homepage photos - see assets/images/README.md
+  images/         Photos - see assets/images/README.md
 ```
 
-Buttons currently show a "coming soon" message; the Report, Wildlife, Map
-and About pages come next.
+Search, Login and Learn More still show a "coming soon" message.

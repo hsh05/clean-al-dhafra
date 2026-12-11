@@ -67,18 +67,18 @@ a{color:inherit;text-decoration:none}
 .nl>span{display:inline-flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:2.5px solid transparent}
 .nl[aria-current=page]>span{border-color:var(--primary)}
 .nl .ic{width:20px;height:20px}
-.iconbtn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--navy);margin-inline-end:6px;transition:background-color .15s}
-.iconbtn:hover{background:rgba(13,43,78,.08)}
 .lang{background:var(--navy);color:#fff;padding:12px 20px;font-size:.9375rem;font-weight:700}
 .login{background:var(--primary);color:#fff;padding:13px 26px;font-size:.875rem;margin-inline-start:8px}
 /* "Main page" button on the section pages */
-.mainbtn{color:var(--navy);margin-inline-end:10px}
+.mainbtn{color:var(--navy);margin-inline-end:16px}
 @media (max-width:959px){
-  .links,.iconbtn,.login{display:none}
+  .links,.login{display:none}
   .lang{margin-inline-start:auto}
-  .mainbtn{margin-inline-start:auto;padding:11px 14px}
-  .mainbtn+.lang{margin-inline-start:0;padding-inline:16px}
+  .mainbtn{padding:11px 14px;margin-inline-end:10px}
 }
+/* On phones the section pages show only the logo mark, so the Main page
+   button and the language button fit beside it. */
+@media (max-width:479px){.mainbtn~.logo>span:last-child{display:none}}
 @media (max-width:359px){.mainbtn .lbl{display:none}}
 @media (max-width:699px){
   .mark{width:40px;height:40px}

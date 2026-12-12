@@ -29,13 +29,25 @@ then open http://localhost:8000.
   own **Home**, **Report** and **Map** views (top links on desktop, bottom
   tabs on phones; the address ends in `#home`, `#report` or `#map`) and a
   **Main page** button back to `index.html`.
+- `dashboard.html` - the team dashboard, linked from the main page's top
+  bar. Its views are **Overview** (headline numbers, recent reports, a
+  map and the reports trend), **Reports** (search, filter by type and
+  status, open a report to change its status, add a report), **Map** (every
+  report pinned on OpenStreetMap, with type and status filters),
+  **Analytics**, **Ask AI** (answers worked out from the report data) and
+  **Settings**; the address ends in `#overview`, `#reports`, `#map`,
+  `#analytics`, `#ai` or `#settings`. It shows demo data: the sample
+  reports are generated the same way on every visit and dated relative to
+  today, and reports added or status changes are kept in the browser
+  (localStorage) only.
 
 Report forms do not send anything yet; on submit they say so and clear.
 
 ## Deploy
 
 The site is the repository root as it is: the HTML pages plus `assets/`,
-and `favicon.svg`. On Vercel, use no framework
+and `favicon.svg`. Map tiles load from OpenStreetMap's tile server
+(tile.openstreetmap.org), which needs no key. On Vercel, use no framework
 preset, no build command and the root as the output directory.
 
 The Vercel project is linked to this repository: a push to `main` deploys
@@ -47,11 +59,16 @@ to production, and a push to any other branch gets a preview deployment.
 index.html        Main page
 pollution.html    Pollution section: Home, Report and Map views
 wildlife.html     Wildlife section: Home, Report and Map views
+dashboard.html    Team dashboard: Overview, Reports, Map, Analytics,
+                  Ask AI and Settings views
 favicon.svg       Tab icon (the logo mark)
 assets/
   css/site.css    Styles shared by all pages
   js/site.js      English/Arabic text, language switching, section views,
                   report forms, "coming soon" messages, reveal-on-scroll
+  js/dashboard.js Dashboard data, list, map, charts and answers
+  vendor/leaflet/ Leaflet 1.9.4 map library (BSD-2-Clause), served from
+                  here rather than a CDN
   fonts/          Fraunces + DM Sans; Amiri + Tajawal for Arabic (WOFF2)
   images/         Photos - see assets/images/README.md
 ```

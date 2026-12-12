@@ -34,8 +34,9 @@ then open http://localhost:8000.
   map and the reports trend), **Reports** (search, filter by type and
   status, open a report to change its status, add a report), **Map** (every
   report pinned on OpenStreetMap, with type and status filters; drag,
-  scroll or pinch to move and zoom), **Analytics**, **Ask AI** (questions
-  answered by an OpenAI model through `/api/ask`, see below) and
+  scroll or pinch to move and zoom), **Analytics**, **Ask AI** (a guide to
+  the site that also answers questions about the reports, using an OpenAI
+  model through `/api/ask`, see below) and
   **Settings**; the address ends in `#overview`, `#reports`, `#map`,
   `#analytics`, `#ai` or `#settings`. It shows demo data: the sample
   reports are generated the same way on every visit and dated relative to
@@ -182,8 +183,14 @@ and open http://localhost:3000.
   Responses API, with Structured Outputs so the answer always matches a
   fixed JSON schema.
 - **Ask AI on the dashboard:** the same model (or `OPENAI_MODEL`) through
-  the Responses API, given a summary of the dashboard's reports and told
-  to answer from that data only, briefly, in the question's language.
+  the Responses API. Its instructions (in `api/_lib/openai.js`) make it a
+  guide to this website: it explains how to use the pages and answers
+  questions about the dashboard's reports from the summary it is given,
+  briefly, in the question's language. It refuses anything else in one
+  sentence: unrelated topics, creating things (essays, emails, code,
+  images and so on) and actions it cannot take (sending or changing
+  reports, contacting anyone). This keeps it from being used as a free
+  general chatbot, but each refused question is still one OpenAI call.
 - **Building the site:** Claude Code, Anthropic's AI coding assistant,
   helped write the report flow, the API and this documentation.
 

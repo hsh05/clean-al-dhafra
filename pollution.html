@@ -9,6 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Fraunces-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="has-tabs" data-page="pollutionPage" style="--accent:var(--leaf)">
@@ -61,15 +62,25 @@
       <div class="panel">
         <h1 class="section-title" data-t="pollutionReportTitle">Report pollution</h1>
         <p class="section-sub" data-t="pollutionReportSub">Add a photo and where it is. Our AI sorts it and sends it to the right team.</p>
-        <form class="form" data-report>
-          <label class="field"><span data-t="fieldType">What did you find?</span><select name="type" required><option value="" data-t="choose">Choose…</option><option value="plastic" data-t="pTypePlastic">Plastic &amp; litter</option><option value="oil" data-t="pTypeOil">Oil or chemical spills</option><option value="dumping" data-t="pTypeDumping">Illegal dumping</option><option value="other" data-t="pTypeOther">Other hazards</option></select></label>
-          <label class="field"><span data-t="fieldPhoto">Photo</span><input type="file" name="photo" accept="image/*" capture="environment"></label>
-          <div class="field"><label for="loc" data-t="fieldLocation">Where is it?</label>
-            <div class="field-row"><input id="loc" name="location" required data-t-ph="fieldLocationPh" placeholder="e.g. Al Mirfa public beach, near the pier"><button type="button" class="btn btn-line" data-locate="loc"><span data-t="useLocation">Use my location</span></button></div>
+        <form class="form" data-report="pollution" novalidate>
+          <div class="field"><span class="flabel" data-t="fieldPhoto">Photo</span>
+            <label class="photo-pick"><input class="visually-hidden" type="file" name="photo" accept="image/*" required><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4zM20 5h-3.17L15 3H9L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 14H4V7h4.05l1.83-2h4.24l1.83 2H20v12z"/></svg><span data-t="photoPick">Take or choose a photo</span></label>
+            <img class="preview" alt="" hidden>
+            <p class="hint" data-t="photoNote">Photos appear on the public map, so please don’t include people’s faces.</p>
           </div>
-          <label class="field"><span data-t="fieldDetails">Details (optional)</span><textarea name="details" data-t-ph="fieldDetailsPh" placeholder="Anything that helps the team find or deal with it"></textarea></label>
-          <button class="btn btn-primary" type="submit"><span data-t="sendReport">Send report</span><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.01 12.98H16.17L11.29 17.85C10.92 18.28 10.92 18.89 11.29 19.31C11.67 19.68 12.32 19.68 12.70 19.31L19.31 12.70C19.68 12.32 19.68 11.67 19.31 11.29L12.70 4.68C12.32 4.31 11.67 4.31 11.29 4.68C10.92 5.10 10.92 5.71 11.29 6.09L16.17 11.01H5.01C4.45 11.01 3.98 11.43 3.98 12.0C3.98 12.56 4.45 12.98 5.01 12.98Z"/></svg></button>
+          <label class="field"><span data-t="fieldType">What did you find?</span><select name="type"><option value="" data-t="aiDecide">Not sure, let the AI decide</option><option value="plastic" data-t="pTypePlastic">Plastic &amp; litter</option><option value="oil" data-t="pTypeOil">Oil or chemical spills</option><option value="dumping" data-t="pTypeDumping">Illegal dumping</option><option value="other" data-t="pTypeOther">Other hazards</option></select></label>
+          <div class="field"><span class="flabel" data-t="fieldLocation">Where is it?</span>
+            <p class="hint" data-t="pinHint">Tap the map to drop a pin, or use your location. You can drag the pin to move it.</p>
+            <div class="pickmap" data-pickmap></div>
+            <div class="field-row pin-row"><button type="button" class="btn btn-line" data-locate><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3A8.99 8.99 0 0 0 13 3.06V1h-2v2.06A8.99 8.99 0 0 0 3.06 11H1v2h2.06A8.99 8.99 0 0 0 11 20.94V23h2v-2.06A8.99 8.99 0 0 0 20.94 13H23v-2h-2.06zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><span data-t="useLocation">Use my location</span></button><span class="pin-status" data-pin-status data-t="pinNone">No pin yet</span></div>
+            <input type="hidden" name="lat"><input type="hidden" name="lng">
+          </div>
+          <label class="field"><span data-t="fieldPlace">Place name (optional)</span><input name="location" data-t-ph="fieldLocationPh" placeholder="e.g. Al Mirfa public beach, near the pier"></label>
+          <label class="field"><span data-t="fieldDetails">Details (optional)</span><textarea name="details" maxlength="1000" data-t-ph="fieldDetailsPh" placeholder="Anything that helps the team find or deal with it"></textarea></label>
+          <p class="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit" data-submit><span data-t="sendReport">Send report</span><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.01 12.98H16.17L11.29 17.85C10.92 18.28 10.92 18.89 11.29 19.31C11.67 19.68 12.32 19.68 12.70 19.31L19.31 12.70C19.68 12.32 19.68 11.67 19.31 11.29L12.70 4.68C12.32 4.31 11.67 4.31 11.29 4.68C10.92 5.10 10.92 5.71 11.29 6.09L16.17 11.01H5.01C4.45 11.01 3.98 11.43 3.98 12.0C3.98 12.56 4.45 12.98 5.01 12.98Z"/></svg></button>
         </form>
+        <div class="result" data-result hidden tabindex="-1"></div>
       </div>
     </section>
   </div>
@@ -79,7 +90,7 @@
     <section class="wrap">
       <h1 class="section-title" data-t="pollutionMapTitle">Pollution map</h1>
       <p class="section-sub" data-t="pollutionMapSub">Reports will be pinned here once reporting goes live.</p>
-      <div class="mapbox"><iframe title="Pollution map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=53.25%2C23.95%2C53.65%2C24.25&amp;layer=mapnik&amp;marker=24.11%2C53.44"></iframe></div>
+      <div class="mapbox"><div class="reportmap" data-reportmap="pollution" role="region" data-t-label="pollutionMapTitle" aria-label="Pollution map"></div><p class="map-msg" data-map-msg hidden></p></div>
       <div class="legend"><span><i style="background:#D64545"></i><span data-t="legendNew">New report</span></span><span><i style="background:#E0A526"></i><span data-t="legendProgress">Being cleaned</span></span><span><i style="background:#1E8E5A"></i><span data-t="legendDone">Cleared</span></span></div>
     </section>
   </div>
@@ -98,6 +109,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

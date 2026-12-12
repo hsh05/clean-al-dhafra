@@ -72,6 +72,48 @@ const STRINGS = {
     wildlifeMapSub: "Sightings will be pinned here once sharing goes live.",
     legendSighting: "Sighting", legendRescue: "Needs rescue",
     choose: "Choose…",
+    // Team dashboard
+    dashPage: "Team dashboard", dashLink: "Dashboard",
+    dNavOverview: "Overview", dNavReports: "Reports", dNavMap: "Map", dNavAnalytics: "Analytics", dNavAi: "Ask AI", dNavAiTab: "Ask AI", dNavSettings: "Settings",
+    dOverviewTitle: "Environmental overview", dOverviewSub: "Reports from across Al Dhafra at a glance.",
+    dDemoNote: "Demo data: these sample reports show how the dashboard works. Changes are saved on this device only.",
+    kPollution: "Pollution reports", kWildlife: "Wildlife sightings", kPending: "Awaiting review", kResolved: "Resolved",
+    kPendingSub: "Waiting for the team now",
+    kTrend: n => n === 0 ? "Same as the previous 30 days" : `${n > 0 ? "↑" : "↓"} ${Math.abs(n)}% on the previous 30 days`,
+    kLast30: "In the last 30 days",
+    dRecent: "Recent reports", dViewAll: "View all", dMapPanel: "Reports map", dOpenMap: "Open map",
+    dTrend: "Reports trend", dCategories: "Report categories", dTopPlaces: "Top locations", dByKind: "What was reported", dByStatus: "Reports by status",
+    dTotal: "Total", r7: "7D", r30: "30D", r90: "90D", rLong7: "Last 7 days", rLong30: "Last 30 days", rLong90: "Last 90 days",
+    dReportsTitle: "All reports", dReportsSub: "Search, filter and update every pollution report and wildlife sighting.",
+    dNewReport: "New report", dSearchPh: "Search reports or places…", dType: "Type", dStatus: "Status", dAll: "All",
+    tPollution: "Pollution", tWildlife: "Wildlife",
+    sPending: "Pending", sReview: "Under review", sResolved: "Resolved",
+    dNoMatch: "No reports match your filters.",
+    dShowing: (n, t) => `Showing ${n} of ${t} reports`,
+    dMapTitle: "Reports map", dMapSub: "Every report is pinned where it was made. Select a pin for details.", dShowAll: "Show all",
+    dAnalyticsTitle: "Analytics", dAnalyticsSub: "How reports change over time and where they come from.",
+    dOpen: "Open report", dLocate: "Show on map", dSave: "Save", dClose: "Close", dCancel: "Cancel",
+    dStatusSaved: "Status updated.",
+    dNewTitle: "New report", fTitle: "Title", fKind: "What is it?", fPlace: "Where?", fDesc: "Description (optional)",
+    dAdd: "Add report", dNeedTitle: "Please add a title.", dAdded: "Report added to the dashboard.", dNoDesc: "No description provided.",
+    kindNets: "Ghost fishing nets", kindFlamingo: "Flamingos", kindOryx: "Arabian oryx",
+    dAiTitle: "Ask AI", dAiSub: "Quick answers drawn from your report data.", dAiPh: "Ask a question…", dAsk: "Ask",
+    dAiHello: "Hi! Ask me about pending reports, pollution, wildlife, resolved cases or hotspots.",
+    dQ: ["Summarize the last 7 days", "Which area has the most pollution?", "How many are pending?", "Any wildlife updates?"],
+    aPending: (p, r) => `${p} reports are waiting for review, and ${r} more are being reviewed now.`,
+    aArea: (place, n) => `${place} has had the most pollution reports in the last 30 days (${n}). An extra clean-up there would help most.`,
+    aNoPollution: "There are no pollution reports in the last 30 days.",
+    aWildlife: (n, t, place) => `${n} wildlife sightings in the last 30 days. The latest: ${t} at ${place}.`,
+    aPollution: (n, t, place) => `${n} pollution reports in the last 30 days. The latest: ${t} at ${place}.`,
+    aResolved: n => `${n} reports were resolved in the last 30 days.`,
+    aSummary: (p, w, pe, re) => `In the last 7 days: ${p} pollution reports and ${w} wildlife sightings. ${pe} reports are waiting for review and ${re} are resolved overall.`,
+    aHelp: "I can answer questions about pending reports, pollution, wildlife, resolved cases or hotspots. Try one of the suggestions.",
+    aiRe: { pending: /pend|wait|await|review|queue/, area: /area|where|place|location|hotspot|most/, wildlife: /wild|animal|turtle|dugong|bird|flamingo|oryx|sighting/, pollution: /pollut|waste|litter|dump|oil|plastic|trash/, resolved: /resol|clos|done|clear|fixed/, summary: /summar|week|overview|total|days/ },
+    dSettingsTitle: "Settings", dSettingsSub: "Dashboard preferences, saved on this device.",
+    setRange: "Default analytics range", setRangeSub: "The range charts open with",
+    setEmail: "Email alerts for new reports", setEmailSub: "Demo setting: no emails are sent yet",
+    setReset: "Reset demo data", setResetSub: "Remove the reports you added and undo status changes", setResetBtn: "Reset",
+    setResetAsk: "Reset all demo data on this device?", setSaved: "Saved.", setResetDone: "Demo data reset.",
   },
   ar: {
     appTitle: "الظفرة النظيفة",
@@ -145,6 +187,48 @@ const STRINGS = {
     wildlifeMapSub: "ستظهر المشاهدات هنا عند إطلاق خدمة المشاركة.",
     legendSighting: "مشاهدة", legendRescue: "يحتاج إلى إنقاذ",
     choose: "اختر…",
+    // لوحة الفريق
+    dashPage: "لوحة الفريق", dashLink: "لوحة الفريق",
+    dNavOverview: "نظرة عامة", dNavReports: "البلاغات", dNavMap: "الخريطة", dNavAnalytics: "التحليلات", dNavAi: "اسأل الذكاء الاصطناعي", dNavAiTab: "المساعد", dNavSettings: "الإعدادات",
+    dOverviewTitle: "نظرة عامة على البيئة", dOverviewSub: "البلاغات من أنحاء الظفرة في لمحة واحدة.",
+    dDemoNote: "بيانات تجريبية: توضح هذه البلاغات النموذجية طريقة عمل اللوحة. تُحفظ التغييرات على هذا الجهاز فقط.",
+    kPollution: "بلاغات التلوث", kWildlife: "مشاهدات الحياة البرية", kPending: "بانتظار المراجعة", kResolved: "تمت معالجتها",
+    kPendingSub: "تنتظر الفريق الآن",
+    kTrend: n => n === 0 ? "مثل الأيام الثلاثين السابقة" : `${n > 0 ? "↑" : "↓"} ${Math.abs(n)}٪ عن الأيام الثلاثين السابقة`,
+    kLast30: "خلال آخر 30 يوماً",
+    dRecent: "أحدث البلاغات", dViewAll: "عرض الكل", dMapPanel: "خريطة البلاغات", dOpenMap: "فتح الخريطة",
+    dTrend: "اتجاه البلاغات", dCategories: "فئات البلاغات", dTopPlaces: "أكثر المواقع", dByKind: "ما تم الإبلاغ عنه", dByStatus: "البلاغات حسب الحالة",
+    dTotal: "المجموع", r7: "7 أيام", r30: "30 يوماً", r90: "90 يوماً", rLong7: "آخر 7 أيام", rLong30: "آخر 30 يوماً", rLong90: "آخر 90 يوماً",
+    dReportsTitle: "كل البلاغات", dReportsSub: "ابحث في كل بلاغات التلوث ومشاهدات الحياة البرية وصنّفها وحدّثها.",
+    dNewReport: "بلاغ جديد", dSearchPh: "ابحث في البلاغات أو المواقع…", dType: "النوع", dStatus: "الحالة", dAll: "الكل",
+    tPollution: "تلوث", tWildlife: "حياة برية",
+    sPending: "قيد الانتظار", sReview: "قيد المراجعة", sResolved: "تمت المعالجة",
+    dNoMatch: "لا توجد بلاغات تطابق اختياراتك.",
+    dShowing: (n, t) => `عرض ${n} من ${t} بلاغاً`,
+    dMapTitle: "خريطة البلاغات", dMapSub: "كل بلاغ مثبّت في مكانه. اختر علامة لعرض التفاصيل.", dShowAll: "عرض الكل",
+    dAnalyticsTitle: "التحليلات", dAnalyticsSub: "كيف تتغير البلاغات مع الوقت ومن أين تأتي.",
+    dOpen: "فتح البلاغ", dLocate: "عرض على الخريطة", dSave: "حفظ", dClose: "إغلاق", dCancel: "إلغاء",
+    dStatusSaved: "تم تحديث الحالة.",
+    dNewTitle: "بلاغ جديد", fTitle: "العنوان", fKind: "ما هو؟", fPlace: "أين؟", fDesc: "الوصف (اختياري)",
+    dAdd: "إضافة البلاغ", dNeedTitle: "يرجى إضافة عنوان.", dAdded: "أُضيف البلاغ إلى اللوحة.", dNoDesc: "لا يوجد وصف.",
+    kindNets: "شباك الصيد المهجورة", kindFlamingo: "طيور الفلامنغو", kindOryx: "المها العربي",
+    dAiTitle: "اسأل الذكاء الاصطناعي", dAiSub: "إجابات سريعة من بيانات بلاغاتك.", dAiPh: "اكتب سؤالك…", dAsk: "اسأل",
+    dAiHello: "مرحباً! اسألني عن البلاغات المنتظرة أو التلوث أو الحياة البرية أو الحالات المعالجة أو أكثر المواقع تضرراً.",
+    dQ: ["لخّص آخر 7 أيام", "أي منطقة فيها أكثر تلوث؟", "كم بلاغاً قيد الانتظار؟", "ما جديد الحياة البرية؟"],
+    aPending: (p, r) => `${p} بلاغاً بانتظار المراجعة، و${r} أخرى قيد المراجعة الآن.`,
+    aArea: (place, n) => `${place} سجّلت أكثر بلاغات التلوث خلال آخر 30 يوماً (${n}). حملة تنظيف إضافية هناك ستفيد أكثر.`,
+    aNoPollution: "لا توجد بلاغات تلوث خلال آخر 30 يوماً.",
+    aWildlife: (n, t, place) => `${n} مشاهدة للحياة البرية خلال آخر 30 يوماً. الأحدث: ${t} في ${place}.`,
+    aPollution: (n, t, place) => `${n} بلاغ تلوث خلال آخر 30 يوماً. الأحدث: ${t} في ${place}.`,
+    aResolved: n => `عولج ${n} بلاغاً خلال آخر 30 يوماً.`,
+    aSummary: (p, w, pe, re) => `خلال آخر 7 أيام: ${p} بلاغ تلوث و${w} مشاهدة للحياة البرية. ${pe} بلاغاً بانتظار المراجعة و${re} تمت معالجتها إجمالاً.`,
+    aHelp: "أستطيع الإجابة عن البلاغات المنتظرة والتلوث والحياة البرية والحالات المعالجة وأكثر المواقع تضرراً. جرّب أحد الاقتراحات.",
+    aiRe: { pending: /انتظار|منتظر|مراجعة|معلق/, area: /منطقة|أين|موقع|مكان|أكثر/, wildlife: /حياة برية|حيوان|سلحف|بقر|طيور|فلامنغو|مها|مشاهد/, pollution: /تلوث|نفايات|قمامة|زيت|بلاستيك|مخلفات/, resolved: /معالج|عولج|حل|مغلق|أزيل/, summary: /لخص|لخّص|ملخص|أسبوع|أيام|إجمال/ },
+    dSettingsTitle: "الإعدادات", dSettingsSub: "تفضيلات اللوحة، محفوظة على هذا الجهاز.",
+    setRange: "المدة الافتراضية للتحليلات", setRangeSub: "المدة التي تفتح بها الرسوم البيانية",
+    setEmail: "تنبيهات البريد للبلاغات الجديدة", setEmailSub: "إعداد تجريبي: لا تُرسل رسائل بعد",
+    setReset: "إعادة ضبط البيانات التجريبية", setResetSub: "حذف البلاغات التي أضفتها والتراجع عن تغييرات الحالة", setResetBtn: "إعادة الضبط",
+    setResetAsk: "إعادة ضبط كل البيانات التجريبية على هذا الجهاز؟", setSaved: "تم الحفظ.", setResetDone: "تمت إعادة ضبط البيانات التجريبية.",
   },
 };
 
@@ -173,6 +257,7 @@ function applyLanguage() {
   button.textContent = t.otherLanguage;
   button.lang = lang === "ar" ? "en" : "ar";
   button.title = t.languageTooltip;
+  document.dispatchEvent(new Event("languagechange"));
 }
 
 document.getElementById("lang").addEventListener("click", () => {
@@ -197,13 +282,14 @@ document.addEventListener("click", e => {
   say(t.comingSoon(t[el.dataset.soon]));
 });
 
-// Section pages: show the Home, Report or Map view named in the address
-// hash, and mark it in the top links and the bottom tabs.
+// Section pages and the dashboard: show the view named in the address
+// hash (else the first one), and mark it in the top links and the bottom
+// tabs.
 const views = [...document.querySelectorAll("[data-view]")];
 function showView() {
   if (!views.length) return;
   const wanted = location.hash.slice(1);
-  const name = views.some(v => v.dataset.view === wanted) ? wanted : "home";
+  const name = views.some(v => v.dataset.view === wanted) ? wanted : views[0].dataset.view;
   for (const v of views) v.hidden = v.dataset.view !== name;
   for (const a of document.querySelectorAll("[data-nav]")) {
     if (a.dataset.nav === name) a.setAttribute("aria-current", "page");

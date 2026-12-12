@@ -44,12 +44,48 @@ const STRINGS = {
     pollutionReportSub: "Add a photo and where it is. Our AI sorts it and sends it to the right team.",
     fieldType: "What did you find?", fieldPhoto: "Photo", fieldLocation: "Where is it?",
     fieldLocationPh: "e.g. Al Mirfa public beach, near the pier",
-    useLocation: "Use my location", locating: "Finding your location…", locationFailed: "Couldn’t get your location. Please type it instead.",
+    useLocation: "Use my location", locating: "Finding your location…", locationFailed: "Couldn’t get your location. Please tap the map instead.",
     fieldDetails: "Details (optional)", fieldDetailsPh: "Anything that helps the team find or deal with it",
     sendReport: "Send report",
-    reportNotSent: "Thank you! Sending reports goes live soon, so this one was not sent yet.",
+    // Report form: photo, pin and the AI's answer
+    aiDecide: "Not sure, let the AI decide",
+    photoPick: "Take or choose a photo", photoChange: "Change photo",
+    photoNote: "Photos appear on the public map, so please don’t include people’s faces.",
+    photoReading: "Preparing your photo…",
+    photoFailed: "Couldn’t open this photo. Please try another one (JPEG or PNG works best).",
+    pinHint: "Tap the map to drop a pin, or use your location. You can drag the pin to move it.",
+    pinNone: "No pin yet", pinSet: "Pin dropped",
+    fieldPlace: "Place name (optional)",
+    needPhoto: "Please add a photo first.",
+    needPin: "Please drop a pin on the map or use your location.",
+    outOfArea: "That spot is outside Al Dhafra. Please drop the pin where you found it.",
+    checking: "Checking your photo…",
+    resultSent: "Report sent", resultSaved: "Thank you! Your report is saved and pinned on the map.",
+    seriousness: "Seriousness", sev1: "Low", sev2: "Medium", sev3: "High",
+    sentTo: "Sent to",
+    simNote: "Demo: the team is picked automatically and no real authority is alerted yet.",
+    viewOnMap: "View on map", reportAnother: "Send another report",
+    notRelevantPollution: "We couldn’t see any pollution in this photo",
+    notRelevantWildlife: "We couldn’t see an animal in this photo",
+    notRelevantBody: "If you think the AI got it wrong, you can send it anyway.",
+    aiSaw: "What the AI saw",
+    retake: "Retake photo", sendAnyway: "Send anyway",
+    errNetwork: "No connection. Check your internet and try again.",
+    errTooLarge: "This photo is too large. Please try a smaller one.",
+    errBadImage: "We couldn’t read this file as a photo. Please use a JPEG, PNG or WEBP.",
+    errRateLimited: "You’ve sent a lot of reports in the last hour. Please try again later.",
+    errAi: "We couldn’t check your photo right now. Please try again in a minute.",
+    errSave: "Your report couldn’t be saved. Please try again.",
+    errConfig: "Reporting isn’t switched on yet on this site. Please try again later.",
+    errGeneric: "Something went wrong. Please try again.",
+    teamCleanup: "Beach clean-up team", teamSpill: "Spill response team",
+    teamRescue: "Wildlife rescue team", teamLog: "Marine wildlife log",
+    aTurtle: "Sea turtle", aDugong: "Dugong", aDolphin: "Dolphin", aBird: "Seabird", aOther: "Other animal",
+    cUnknown: "Condition unclear",
+    mapLoading: "Loading reports…", mapEmpty: "No reports yet. Be the first to send one!",
+    mapFailed: "Couldn’t load reports right now.", mapNoLeaflet: "The map couldn’t load. Check your connection and refresh.",
     pollutionMapTitle: "Pollution map",
-    pollutionMapSub: "Reports will be pinned here once reporting goes live.",
+    pollutionMapSub: "Every report is pinned here. Tap a pin to see the photo and what the AI found.",
     legendNew: "New report", legendProgress: "Being cleaned", legendDone: "Cleared",
     // Wildlife page
     wildlifePage: "Wildlife", wildlifeEyebrow: "Marine wildlife",
@@ -67,9 +103,9 @@ const STRINGS = {
     wildlifeReportSub: "Tell us what you saw and where. Injured animals go straight to the rescue team.",
     fieldSpecies: "Which animal?", fieldCondition: "How is it?",
     cHealthy: "Healthy", cInjured: "Injured", cStranded: "Stranded on the beach", cDead: "Dead",
-    wOther: "Other / not sure",
+    wOther: "Another animal",
     wildlifeMapTitle: "Wildlife map",
-    wildlifeMapSub: "Sightings will be pinned here once sharing goes live.",
+    wildlifeMapSub: "Every sighting is pinned here. Tap a pin to see the photo and what the AI found.",
     legendSighting: "Sighting", legendRescue: "Needs rescue",
     choose: "Choose…",
   },
@@ -117,12 +153,48 @@ const STRINGS = {
     pollutionReportSub: "أضف صورة والموقع، وسيصنّفها الذكاء الاصطناعي ويرسلها إلى الفريق المختص.",
     fieldType: "ماذا وجدت؟", fieldPhoto: "الصورة", fieldLocation: "أين هو؟",
     fieldLocationPh: "مثال: شاطئ المرفأ العام، قرب الرصيف",
-    useLocation: "استخدم موقعي", locating: "جارٍ تحديد موقعك…", locationFailed: "تعذّر تحديد موقعك، يرجى كتابته.",
+    useLocation: "استخدم موقعي", locating: "جارٍ تحديد موقعك…", locationFailed: "تعذّر تحديد موقعك، يرجى النقر على الخريطة بدلاً من ذلك.",
     fieldDetails: "تفاصيل (اختياري)", fieldDetailsPh: "أي معلومة تساعد الفريق في الوصول إليه أو التعامل معه",
     sendReport: "أرسل البلاغ",
-    reportNotSent: "شكراً لك! إرسال البلاغات سيتاح قريباً، لذا لم يُرسل هذا البلاغ بعد.",
+    // نموذج البلاغ: الصورة والموقع ونتيجة الذكاء الاصطناعي
+    aiDecide: "لست متأكداً، دع الذكاء الاصطناعي يقرر",
+    photoPick: "التقط صورة أو اخترها", photoChange: "غيّر الصورة",
+    photoNote: "تظهر الصور على الخريطة العامة، لذا يرجى عدم تصوير وجوه الأشخاص.",
+    photoReading: "جارٍ تجهيز صورتك…",
+    photoFailed: "تعذّر فتح هذه الصورة. يرجى تجربة صورة أخرى (يُفضّل JPEG أو PNG).",
+    pinHint: "انقر على الخريطة لوضع دبوس، أو استخدم موقعك. يمكنك سحب الدبوس لتحريكه.",
+    pinNone: "لم يُحدَّد موقع بعد", pinSet: "تم وضع الدبوس",
+    fieldPlace: "اسم المكان (اختياري)",
+    needPhoto: "يرجى إضافة صورة أولاً.",
+    needPin: "يرجى وضع دبوس على الخريطة أو استخدام موقعك.",
+    outOfArea: "هذا الموقع خارج منطقة الظفرة. يرجى وضع الدبوس حيث وجدته.",
+    checking: "جارٍ فحص صورتك…",
+    resultSent: "تم إرسال البلاغ", resultSaved: "شكراً لك! حُفظ بلاغك ووُضع على الخريطة.",
+    seriousness: "درجة الخطورة", sev1: "منخفضة", sev2: "متوسطة", sev3: "عالية",
+    sentTo: "أُرسل إلى",
+    simNote: "نسخة تجريبية: يُختار الفريق تلقائياً ولا يُبلَّغ أي جهة رسمية حتى الآن.",
+    viewOnMap: "عرض على الخريطة", reportAnother: "أرسل بلاغاً آخر",
+    notRelevantPollution: "لم نرَ أي تلوث في هذه الصورة",
+    notRelevantWildlife: "لم نرَ حيواناً في هذه الصورة",
+    notRelevantBody: "إذا كنت ترى أن الذكاء الاصطناعي أخطأ، يمكنك إرسالها على أي حال.",
+    aiSaw: "ما رآه الذكاء الاصطناعي",
+    retake: "أعد التقاط الصورة", sendAnyway: "أرسل على أي حال",
+    errNetwork: "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+    errTooLarge: "هذه الصورة كبيرة جداً. يرجى تجربة صورة أصغر.",
+    errBadImage: "تعذّرت قراءة هذا الملف كصورة. يرجى استخدام JPEG أو PNG أو WEBP.",
+    errRateLimited: "أرسلت بلاغات كثيرة خلال الساعة الماضية. يرجى المحاولة لاحقاً.",
+    errAi: "تعذّر فحص صورتك الآن. يرجى المحاولة بعد دقيقة.",
+    errSave: "تعذّر حفظ بلاغك. يرجى المحاولة مرة أخرى.",
+    errConfig: "خدمة الإبلاغ غير مفعّلة على هذا الموقع بعد. يرجى المحاولة لاحقاً.",
+    errGeneric: "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    teamCleanup: "فريق تنظيف الشواطئ", teamSpill: "فريق الاستجابة للتسربات",
+    teamRescue: "فريق إنقاذ الحياة البحرية", teamLog: "سجل الحياة البحرية",
+    aTurtle: "سلحفاة بحرية", aDugong: "بقرة بحر", aDolphin: "دلفين", aBird: "طائر بحري", aOther: "حيوان آخر",
+    cUnknown: "الحالة غير واضحة",
+    mapLoading: "جارٍ تحميل البلاغات…", mapEmpty: "لا توجد بلاغات بعد. كن أول من يرسل بلاغاً!",
+    mapFailed: "تعذّر تحميل البلاغات الآن.", mapNoLeaflet: "تعذّر تحميل الخريطة. تحقق من اتصالك وأعد تحميل الصفحة.",
     pollutionMapTitle: "خريطة التلوث",
-    pollutionMapSub: "ستظهر البلاغات هنا عند إطلاق خدمة الإبلاغ.",
+    pollutionMapSub: "يظهر كل بلاغ هنا. انقر على أي دبوس لرؤية الصورة وما وجده الذكاء الاصطناعي.",
     legendNew: "بلاغ جديد", legendProgress: "قيد التنظيف", legendDone: "تمت الإزالة",
     // صفحة الحياة البرية
     wildlifePage: "الحياة البرية", wildlifeEyebrow: "الحياة البحرية",
@@ -140,9 +212,9 @@ const STRINGS = {
     wildlifeReportSub: "أخبرنا بما رأيت وأين. تصل الحيوانات المصابة مباشرة إلى فريق الإنقاذ.",
     fieldSpecies: "أي حيوان؟", fieldCondition: "ما حالته؟",
     cHealthy: "بصحة جيدة", cInjured: "مصاب", cStranded: "عالق على الشاطئ", cDead: "نافق",
-    wOther: "غير ذلك / لست متأكداً",
+    wOther: "حيوان آخر",
     wildlifeMapTitle: "خريطة الحياة البرية",
-    wildlifeMapSub: "ستظهر المشاهدات هنا عند إطلاق خدمة المشاركة.",
+    wildlifeMapSub: "تظهر كل مشاهدة هنا. انقر على أي دبوس لرؤية الصورة وما وجده الذكاء الاصطناعي.",
     legendSighting: "مشاهدة", legendRescue: "يحتاج إلى إنقاذ",
     choose: "اختر…",
   },
@@ -173,6 +245,7 @@ function applyLanguage() {
   button.textContent = t.otherLanguage;
   button.lang = lang === "ar" ? "en" : "ar";
   button.title = t.languageTooltip;
+  for (const hook of languageHooks) hook();
 }
 
 document.getElementById("lang").addEventListener("click", () => {
@@ -210,34 +283,452 @@ function showView() {
     else a.removeAttribute("aria-current");
   }
   window.scrollTo(0, 0);
+  for (const hook of viewHooks) hook(name);
 }
 window.addEventListener("hashchange", showView);
 
-// Report forms: nothing is sent yet, so say so and clear the form.
-for (const form of document.querySelectorAll("form[data-report]")) {
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    say(STRINGS[lang].reportNotSent);
-    form.reset();
-  });
+// ---------------------------------------------------------------------
+// Reporting: a photo and a pin go to /api/report; the AI says what it is
+// and how serious it is, and the report is pinned on the section's map.
+// ---------------------------------------------------------------------
+
+const MIRFA = [24.11, 53.44];
+// Same box as the API: reports must come from Al Dhafra.
+const AREA = { minLat: 22.5, maxLat: 24.9, minLng: 51.4, maxLng: 54.5 };
+const inArea = (lat, lng) => lat >= AREA.minLat && lat <= AREA.maxLat && lng >= AREA.minLng && lng <= AREA.maxLng;
+const MAX_SIDE = 1600;
+// The photo travels as base64 text, a third bigger than the file; Vercel
+// accepts request bodies up to 4.5 MB, so the file stays under 3 MB.
+const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
+const TEAM_KEYS = {
+  "Beach clean-up team": "teamCleanup", "Spill response team": "teamSpill",
+  "Wildlife rescue team": "teamRescue", "Marine wildlife log": "teamLog",
+};
+const CATEGORY_KEYS = {
+  pollution: { plastic: "pTypePlastic", oil: "pTypeOil", dumping: "pTypeDumping", other: "pTypeOther" },
+  wildlife: { turtle: "aTurtle", dugong: "aDugong", dolphin: "aDolphin", bird: "aBird", other: "aOther" },
+};
+const CONDITION_KEYS = { healthy: "cHealthy", injured: "cInjured", stranded: "cStranded", dead: "cDead", unknown: "cUnknown" };
+const ERROR_KEYS = {
+  network: "errNetwork", image_too_large: "errTooLarge", bad_image: "errBadImage", photo_missing: "needPhoto",
+  location_missing: "needPin", out_of_area: "outOfArea", rate_limited: "errRateLimited",
+  ai_failed: "errAi", ai_refused: "errAi", save_failed: "errSave", not_configured: "errConfig",
+};
+
+// Builds an element: el("p", { class: "x" }, "text", child…). Text always
+// goes in as text, never as HTML.
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  node.append(...children.filter(c => c != null && c !== false));
+  return node;
 }
 
-// "Use my location" fills the location field with coordinates.
-for (const btn of document.querySelectorAll("[data-locate]")) {
-  btn.addEventListener("click", () => {
-    const input = document.getElementById(btn.dataset.locate);
+function labelFor(section, category, condition) {
+  const t = STRINGS[lang];
+  const name = t[(CATEGORY_KEYS[section] || {})[category]] || t.pTypeOther;
+  if (section === "wildlife" && condition) return `${name} · ${t[CONDITION_KEYS[condition]] || t.cUnknown}`;
+  return name;
+}
+const teamName = team => STRINGS[lang][TEAM_KEYS[team]] || team || "";
+const summaryOf = r => (lang === "ar" ? r.summary_ar : r.summary_en) || r.summary_en || r.summary_ar || "";
+function severityChip(sev) {
+  const t = STRINGS[lang];
+  const n = [1, 2, 3].includes(sev) ? sev : 1;
+  return el("span", { class: `sev sev-${n}` }, `${n} · ${t["sev" + n]}`);
+}
+
+// Resizes to 1600px on the long side and re-encodes as JPEG through a
+// canvas, which also drops EXIF and GPS data from the file.
+async function preparePhoto(file) {
+  let source, w, h;
+  try {
+    source = await createImageBitmap(file, { imageOrientation: "from-image" });
+    w = source.width; h = source.height;
+  } catch (e) {
+    source = new Image();
+    const url = URL.createObjectURL(file);
+    source.src = url;
+    try { await source.decode(); } finally { URL.revokeObjectURL(url); }
+    w = source.naturalWidth; h = source.naturalHeight;
+  }
+  if (!w || !h) throw new Error("empty image");
+  const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff"; // PNGs with see-through parts get a white background
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+  if (source.close) source.close();
+  for (const q of [0.8, 0.7, 0.6, 0.5]) {
+    const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", q));
+    if (blob && blob.size <= MAX_PHOTO_BYTES) return blob;
+  }
+  throw new Error("too large");
+}
+
+const blobToDataUrl = blob => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(r.result);
+  r.onerror = () => reject(r.error);
+  r.readAsDataURL(blob);
+});
+
+function tiles() {
+  return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  });
+}
+// Keeps the maps from wandering far from Al Dhafra.
+const areaBounds = () => L.latLngBounds([AREA.minLat - 0.5, AREA.minLng - 0.5], [AREA.maxLat + 0.5, AREA.maxLng + 0.5]);
+
+// Things to redo when the language changes or a view opens.
+const languageHooks = [];
+const viewHooks = [];
+
+const forms = [...document.querySelectorAll("form[data-report]")].map(setUpForm);
+
+function setUpForm(form) {
+  const section = form.dataset.report;
+  const panel = form.parentElement;
+  const resultBox = panel.querySelector("[data-result]");
+  const fileInput = form.elements.photo;
+  const pickLabel = form.querySelector(".photo-pick [data-t]");
+  const preview = form.querySelector(".preview");
+  const errorBox = form.querySelector(".form-error");
+  const submit = form.querySelector("[data-submit]");
+  const submitLabel = submit.querySelector("[data-t]");
+  const pinStatus = form.querySelector("[data-pin-status]");
+  const mapEl = form.querySelector("[data-pickmap]");
+  const state = { photo: null, previewUrl: null, dataUrl: null, map: null, marker: null, result: null, busy: false };
+
+  function showError(key) {
+    state.errorKey = key;
+    errorBox.textContent = key ? STRINGS[lang][key] : "";
+    errorBox.hidden = !key;
+  }
+
+  // Photo: resize, show a preview, keep it ready to send.
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    showError(null);
+    pickLabel.dataset.t = "photoReading";
+    pickLabel.textContent = STRINGS[lang].photoReading;
+    try {
+      const blob = await preparePhoto(file);
+      if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+      state.photo = blob;
+      state.dataUrl = null;
+      state.previewUrl = URL.createObjectURL(blob);
+      preview.src = state.previewUrl;
+      preview.hidden = false;
+      pickLabel.dataset.t = "photoChange";
+    } catch (e) {
+      pickLabel.dataset.t = state.photo ? "photoChange" : "photoPick";
+      showError(String(e.message) === "too large" ? "errTooLarge" : "photoFailed");
+    }
+    pickLabel.textContent = STRINGS[lang][pickLabel.dataset.t];
+  });
+
+  // Pin: tap the map, drag the pin, or use the phone's location.
+  function updatePinStatus() {
+    const { lat, lng } = form.elements;
+    if (lat.value) {
+      pinStatus.removeAttribute("data-t");
+      // The numbers sit in a left-to-right isolate so they keep their order in Arabic.
+      pinStatus.textContent = `${STRINGS[lang].pinSet}: \u2066${(+lat.value).toFixed(5)}, ${(+lng.value).toFixed(5)}\u2069`;
+      pinStatus.classList.add("on");
+    } else {
+      pinStatus.dataset.t = "pinNone";
+      pinStatus.textContent = STRINGS[lang].pinNone;
+      pinStatus.classList.remove("on");
+    }
+  }
+  function setPin(lat, lng, zoomTo) {
+    if (!inArea(lat, lng)) { showError("outOfArea"); return false; }
+    form.elements.lat.value = lat.toFixed(6);
+    form.elements.lng.value = lng.toFixed(6);
+    if (state.map) {
+      if (!state.marker) {
+        state.marker = L.marker([lat, lng], { draggable: true, autoPan: true }).addTo(state.map);
+        state.marker.on("dragend", () => {
+          const p = state.marker.getLatLng();
+          if (!setPin(p.lat, p.lng)) state.marker.setLatLng([+form.elements.lat.value, +form.elements.lng.value]);
+        });
+      } else state.marker.setLatLng([lat, lng]);
+      if (zoomTo) state.map.setView([lat, lng], Math.max(state.map.getZoom(), 15));
+    }
+    if (state.errorKey === "outOfArea" || state.errorKey === "needPin") showError(null);
+    updatePinStatus();
+    return true;
+  }
+  function clearPin() {
+    form.elements.lat.value = form.elements.lng.value = "";
+    if (state.marker) { state.marker.remove(); state.marker = null; }
+    updatePinStatus();
+  }
+  function initMap() {
+    if (state.map || !window.L || form.hidden) return;
+    state.map = L.map(mapEl, { center: MIRFA, zoom: 12, maxBounds: areaBounds(), minZoom: 7 });
+    tiles().addTo(state.map);
+    state.map.on("click", e => setPin(e.latlng.lat, e.latlng.lng));
+    if (form.elements.lat.value) setPin(+form.elements.lat.value, +form.elements.lng.value, true);
+  }
+  if (!window.L) mapEl.replaceChildren(el("p", { class: "map-fallback", "data-t": "mapNoLeaflet" }, STRINGS[lang].mapNoLeaflet));
+  viewHooks.push(name => {
+    if (name !== "report") return;
+    initMap();
+    if (state.map) state.map.invalidateSize();
+  });
+
+  form.querySelector("[data-locate]").addEventListener("click", () => {
     const t = STRINGS[lang];
     if (!navigator.geolocation) return say(t.locationFailed);
     say(t.locating);
     navigator.geolocation.getCurrentPosition(
       pos => {
-        input.value = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
         toast.classList.remove("on");
+        setPin(pos.coords.latitude, pos.coords.longitude, true);
       },
       () => say(STRINGS[lang].locationFailed),
-      { enableHighAccuracy: true, timeout: 10000 });
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   });
+
+  // Sending
+  function setBusy(busy) {
+    state.busy = busy;
+    submit.disabled = busy;
+    submit.classList.toggle("busy", busy);
+    form.setAttribute("aria-busy", busy ? "true" : "false");
+    submitLabel.dataset.t = busy ? "checking" : "sendReport";
+    submitLabel.textContent = STRINGS[lang][submitLabel.dataset.t];
+  }
+
+  async function send(force) {
+    if (state.busy) return;
+    showError(null);
+    setBusy(true);
+    resultBox.hidden = true;
+    let res, data;
+    try {
+      if (!state.dataUrl) state.dataUrl = await blobToDataUrl(state.photo);
+      const f = form.elements;
+      res = await fetch("/api/report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          section, image: state.dataUrl, lat: +f.lat.value, lng: +f.lng.value,
+          place_text: f.location.value, details: f.details.value,
+          type: f.type ? f.type.value : undefined,
+          species: f.species ? f.species.value : undefined,
+          condition: f.condition ? f.condition.value : undefined,
+          force: force === true,
+        }),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch (e) {
+      setBusy(false);
+      showForm();
+      return showError("errNetwork");
+    }
+    setBusy(false);
+    if (!res.ok) {
+      showForm();
+      return showError(ERROR_KEYS[data.error] || (res.status === 413 ? "errTooLarge" : "errGeneric"));
+    }
+    state.result = data;
+    if (data.saved && data.report) reportMap.add(data.report);
+    renderResult();
+    resultBox.focus({ preventScroll: true });
+    resultBox.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!state.photo) { showError("needPhoto"); return fileInput.focus(); }
+    if (!form.elements.lat.value) { showError("needPin"); return form.querySelector("[data-locate]").focus(); }
+    send(false);
+  });
+
+  function showForm() {
+    resultBox.hidden = true;
+    form.hidden = false;
+    if (state.map) state.map.invalidateSize();
+  }
+
+  function resetForm() {
+    form.reset();
+    state.photo = state.dataUrl = state.result = null;
+    if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+    state.previewUrl = null;
+    preview.hidden = true;
+    preview.removeAttribute("src");
+    pickLabel.dataset.t = "photoPick";
+    pickLabel.textContent = STRINGS[lang].photoPick;
+    clearPin();
+    showError(null);
+  }
+
+  // The answer: a result card, or "no pollution/animal seen" with a choice.
+  function renderResult() {
+    const data = state.result;
+    if (!data) { resultBox.hidden = true; return; }
+    const t = STRINGS[lang];
+    let card;
+    if (data.saved) {
+      const r = data.report;
+      card = el("div", { class: `result-card lvl-${r.severity}` },
+        state.previewUrl && el("img", { class: "result-photo", src: state.previewUrl, alt: "" }),
+        el("div", { class: "result-body" },
+          el("p", { class: "result-kicker" }, t.resultSent),
+          el("h2", { class: "result-label" }, labelFor(section, r.category, r.condition)),
+          el("p", { class: "result-sev" }, el("span", {}, t.seriousness), severityChip(r.severity)),
+          el("p", { class: "result-summary" }, summaryOf(r)),
+          el("div", { class: "result-team" }, el("span", {}, t.sentTo), el("strong", {}, teamName(r.team))),
+          el("p", { class: "hint" }, t.simNote),
+          el("div", { class: "result-actions" },
+            el("button", { type: "button", class: "btn btn-primary", onclick: () => reportMap.focus(r.id) }, t.viewOnMap),
+            el("button", { type: "button", class: "btn btn-line", onclick: () => { resetForm(); showForm(); form.scrollIntoView({ block: "start" }); } }, t.reportAnother))));
+    } else {
+      const a = data.analysis || {};
+      card = el("div", { class: "result-card warn" },
+        state.previewUrl && el("img", { class: "result-photo", src: state.previewUrl, alt: "" }),
+        el("div", { class: "result-body" },
+          el("h2", { class: "result-label" }, section === "wildlife" ? t.notRelevantWildlife : t.notRelevantPollution),
+          summaryOf(a) && el("p", { class: "result-summary" }, el("span", { class: "result-small" }, t.aiSaw + ": "), summaryOf(a)),
+          el("p", {}, t.notRelevantBody),
+          el("div", { class: "result-actions" },
+            el("button", { type: "button", class: "btn btn-primary", onclick: () => {
+              state.result = null; showForm();
+              fileInput.value = ""; fileInput.click();
+            } }, t.retake),
+            el("button", { type: "button", class: "btn btn-line", disabled: state.busy, onclick: () => send(true) }, t.sendAnyway))));
+    }
+    resultBox.replaceChildren(card);
+    resultBox.hidden = false;
+    form.hidden = true;
+  }
+
+  languageHooks.push(() => {
+    updatePinStatus();
+    if (state.errorKey) showError(state.errorKey);
+    if (state.result && !resultBox.hidden) renderResult();
+  });
+  updatePinStatus();
+  return { form, state };
 }
+
+// The section's map: pins from /api/reports.
+const reportMap = (() => {
+  const box = document.querySelector("[data-reportmap]");
+  if (!box) return { add() {}, focus() {} };
+  const section = box.dataset.reportmap;
+  const msg = box.parentElement.querySelector("[data-map-msg]");
+  const reports = new Map();
+  const markers = new Map();
+  let map, layer, loading = null, msgKey = null, pendingFocus = null;
+
+  function showMsg(key) {
+    msgKey = key;
+    msg.textContent = key ? STRINGS[lang][key] : "";
+    msg.hidden = !key;
+  }
+  function colour(r) {
+    if (section === "wildlife") return r.team === "Wildlife rescue team" ? "#D64545" : "#1C7FC4";
+    if (r.status === "in_progress") return "#E0A526";
+    if (r.status === "cleared") return "#1E8E5A";
+    return "#D64545";
+  }
+  function popup(r) {
+    const t = STRINGS[lang];
+    const when = r.created_at ? new Intl.DateTimeFormat(lang === "ar" ? "ar-AE" : "en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(r.created_at)) : "";
+    const photo = /^https?:\/\//.test(r.photo_url || "") ? r.photo_url : null;
+    return el("div", { class: "pop", dir: lang === "ar" ? "rtl" : "ltr", lang },
+      photo && el("a", { href: photo, target: "_blank", rel: "noopener" }, el("img", { src: photo, alt: "", loading: "lazy" })),
+      el("p", { class: "pop-label" }, labelFor(section, r.category, r.condition)),
+      el("p", {}, severityChip(r.severity)),
+      summaryOf(r) && el("p", { class: "pop-sum" }, summaryOf(r)),
+      r.place_text && el("p", { class: "pop-meta" }, r.place_text),
+      el("p", { class: "pop-meta" }, `${t.sentTo}: ${teamName(r.team)}`),
+      when && el("p", { class: "pop-meta" }, el("time", { datetime: r.created_at }, when)));
+  }
+  function draw() {
+    if (!map) return;
+    layer.clearLayers();
+    markers.clear();
+    // Oldest first, so the newest pins sit on top.
+    const list = [...reports.values()].sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+    for (const r of list) {
+      if (!Number.isFinite(r.lat) || !Number.isFinite(r.lng)) continue;
+      const m = L.circleMarker([r.lat, r.lng], {
+        radius: 6 + 2 * (r.severity || 1), color: "#fff", weight: 2, fillColor: colour(r), fillOpacity: 0.92,
+      }).bindPopup(() => popup(r), { maxWidth: 260, minWidth: 200 });
+      m.addTo(layer);
+      markers.set(r.id, m);
+    }
+    if (!loading) showMsg(reports.size ? null : "mapEmpty");
+  }
+  function openPending() {
+    const m = pendingFocus && markers.get(pendingFocus);
+    if (!m) return;
+    pendingFocus = null;
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), 15));
+    m.openPopup();
+  }
+  function init() {
+    if (map) return true;
+    if (!window.L) { showMsg("mapNoLeaflet"); return false; }
+    map = L.map(box, { center: MIRFA, zoom: 11, maxBounds: areaBounds(), minZoom: 7 });
+    tiles().addTo(map);
+    layer = L.layerGroup().addTo(map);
+    return true;
+  }
+  async function load() {
+    if (loading) return loading;
+    showMsg("mapLoading");
+    loading = (async () => {
+      try {
+        const res = await fetch(`/api/reports?section=${section}`);
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        for (const r of data.reports || []) reports.set(r.id, r);
+        loading = null;
+        draw();
+      } catch (e) {
+        loading = null;
+        draw();
+        showMsg("mapFailed");
+      }
+      openPending();
+    })();
+    return loading;
+  }
+  viewHooks.push(name => {
+    if (name !== "map" || !init()) return;
+    map.invalidateSize();
+    load();
+  });
+  languageHooks.push(() => {
+    if (msgKey) showMsg(msgKey);
+    for (const m of markers.values()) if (m.isPopupOpen()) m.getPopup().update();
+  });
+  return {
+    add(r) { reports.set(r.id, r); draw(); },
+    focus(id) {
+      pendingFocus = id;
+      if (location.hash === "#map") openPending();
+      else location.hash = "#map";
+    },
+  };
+})();
 
 // Reveal on scroll, as in the Discover app: each box fades in and rises
 // once 15% of it is on screen; neighbours start 90ms apart.

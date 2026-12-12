@@ -4,9 +4,9 @@ An AI-powered environmental protection platform for Al Dhafra's coastline
 (Al Mirfa and surrounding beaches): report pollution, log marine wildlife
 sightings, and connect residents with conservation teams.
 
-This repo holds the **homepage**: a static website (plain HTML, CSS and a
-little JavaScript, no build step), responsive for desktop, tablet and phone,
-in **English and Arabic**. It opens in the language chosen last time, else
+This repo holds the website: static pages (plain HTML, CSS and a little
+JavaScript, no build step) plus two small serverless functions. It is
+responsive for desktop, tablet and phone, in **English and Arabic**. It opens in the language chosen last time, else
 the browser's language if it is Arabic, else English. The language button in
 the top bar switches between them and flips the layout right-to-left for
 Arabic.
@@ -41,14 +41,141 @@ then open http://localhost:8000.
   today, and reports added or status changes are kept in the browser
   (localStorage) only.
 
-Report forms do not send anything yet; on submit they say so and clear.
+## How reporting works
+
+1. On **Report**, the resident takes or chooses a photo (required). The
+   browser shrinks it to at most 1600px on the long side and re-encodes it
+   as JPEG (quality 0.8) on a canvas, which also drops EXIF/GPS data. A
+   preview is shown. A note says photos appear on the public map, so no
+   faces.
+2. They drop a pin on the small map (centred on Al Mirfa) by tapping it, or
+   press **Use my location**; the pin can be dragged. A pin inside Al Dhafra
+   is required. The place name, the "What did you find?" / "Which animal?" /
+   "How is it?" choices and the details are optional ("Not sure, let the AI
+   decide").
+3. **Send report** posts to `/api/report`. The server checks the input,
+   strips any metadata left in the photo, and asks OpenAI what the photo
+   shows, returning JSON in a fixed schema: whether it is relevant, the
+   category, the animal's condition (wildlife), seriousness 1-3 and a
+   one-line summary in English and Arabic.
+4. If the AI sees no pollution or animal, nothing is saved; the page says so
+   and offers **Retake photo** or **Send anyway**.
+5. Otherwise a team is picked by simple rules (see *What is simulated*), the
+   photo goes to Supabase Storage and the report to the `reports` table.
+   The page shows a card with what the AI found, the seriousness
+   (Low / Medium / High), the summary in the current language, the team it
+   was sent to, and **View on map**, which opens that pin.
+6. **Map** loads the latest 200 reports from `/api/reports` onto a Leaflet
+   map with OpenStreetMap tiles. Pollution pins: red new, amber being
+   cleaned, green cleared. Wildlife pins: blue sighting, red needs rescue.
+
+### API
+
+- `POST /api/report` - JSON body `{ section, image, lat, lng, place_text?,
+  details?, type?, species?, condition?, force? }`, where `image` is a
+  `data:image/jpeg|png|webp;base64,...` URL under 4 MB. Answers
+  `{ saved: true, report }`, or `{ saved: false, analysis }` when the photo
+  is not relevant and `force` is not set. Errors come back as
+  `{ error: "<code>" }` and the page turns them into plain words.
+- `GET /api/reports?section=pollution|wildlife` - `{ reports: [...] }`,
+  newest first.
+
+Protection: bodies over 5 MB are refused, and each IP may send 10 reports
+an hour. That limit is kept in the function's memory, so it resets when
+Vercel starts a new instance and is counted per instance: it slows abuse
+down but is not exact. A shared store (a Supabase table or Redis) would
+make it exact. Vercel itself refuses request bodies over 4.5 MB, which is
+why the browser keeps photos under 3 MB.
+
+## Setup
+
+### 1. Supabase
+
+1. Create a project at supabase.com.
+2. In **SQL Editor**, run `supabase/schema.sql`. It creates the `reports`
+   table with row level security on and no public policies (only the
+   service role key, used by the API, can read or write), and the public
+   `report-photos` bucket (4 MB, JPEG/PNG/WEBP).
+3. Check **Storage** shows a public bucket named `report-photos`. If the
+   SQL could not create it, create it by hand: **New bucket**, name
+   `report-photos`, **Public bucket** on, file size limit 4 MB, allowed
+   MIME types `image/jpeg, image/png, image/webp`.
+4. From **Project Settings > API** copy the project URL and the
+   **service_role** (or **secret**) key. Never put that key in the
+   browser or in git.
+
+To mark progress on a pollution report, change its `status` in the table
+editor to `in_progress` (amber) or `cleared` (green).
+
+### 2. Vercel environment variables
+
+In the Vercel project, **Settings > Environment Variables**, add these for
+Production and Preview:
+
+| Name | Value |
+|------|-------|
+| `OPENAI_API_KEY` | An OpenAI API key |
+| `OPENAI_MODEL` | Optional; defaults to `gpt-5.5` |
+| `SUPABASE_URL` | e.g. `https://abcd1234.supabase.co` |
+| `SUPABASE_SERVICE_ROLE_KEY` | The service_role / secret key |
+
+Redeploy after adding them. The keys are only read by the functions in
+`api/`; they are never sent to the browser.
+
+### 3. Run locally
+
+The pages alone still work with any static server, but reporting needs the
+API, so use the Vercel CLI:
+
+```bash
+npm i -g vercel
+```
+
+```bash
+vercel link
+```
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in `.env.local` (it is git-ignored), or pull the values from Vercel
+with `vercel env pull .env.local`. Then:
+
+```bash
+vercel dev
+```
+
+and open http://localhost:3000.
+
+## What is simulated
+
+- **Team routing is rule-based and nothing is sent to real authorities
+  yet.** Plastic, dumping and other pollution go to "Beach clean-up team";
+  oil to "Spill response team"; any animal that is injured, stranded or
+  dead, or rated 3, to "Wildlife rescue team"; a healthy sighting to the
+  "Marine wildlife log". These are names on the screen only: no message,
+  email or alert goes anywhere, and no real government body is named.
+- Report status (new, being cleaned, cleared) only changes when someone
+  edits it in Supabase.
+
+## AI tools used
+
+- **Photo analysis:** OpenAI's `gpt-5.5` (the model in OpenAI's
+  "Images and vision" guide; set `OPENAI_MODEL` to change it) through the
+  Responses API, with Structured Outputs so the answer always matches a
+  fixed JSON schema.
+- **Building the site:** Claude Code, Anthropic's AI coding assistant,
+  helped write the report flow, the API and this documentation.
 
 ## Deploy
 
 The site is the repository root as it is: the HTML pages plus `assets/`,
-and `favicon.svg`. Map tiles load from OpenStreetMap's tile server
+`favicon.svg`, and the serverless functions in `api/` (plain Node, no
+build). Map tiles load from OpenStreetMap's tile server
 (tile.openstreetmap.org), which needs no key. On Vercel, use no framework
-preset, no build command and the root as the output directory.
+preset, no build command and the root as the output directory;
+`vercel.json` gives the report function up to 60 seconds.
 
 The Vercel project is linked to this repository: a push to `main` deploys
 to production, and a push to any other branch gets a preview deployment.
@@ -62,13 +189,23 @@ wildlife.html     Wildlife section: Home, Report and Map views
 dashboard.html    Team dashboard: Overview, Reports, Map, Analytics,
                   Ask AI and Settings views
 favicon.svg       Tab icon (the logo mark)
+vercel.json       Function time limits
+.env.example      The environment variables, empty
+api/
+  report.js       POST /api/report: check, analyse, route, save
+  reports.js      GET /api/reports: latest reports for the map
+  _lib/           Shared code (OpenAI, Supabase, image checks, rules);
+                  the underscore keeps Vercel from serving these as routes
+supabase/
+  schema.sql      reports table, row level security, photo bucket
 assets/
   css/site.css    Styles shared by all pages
   js/site.js      English/Arabic text, language switching, section views,
-                  report forms, "coming soon" messages, reveal-on-scroll
+                  report forms and maps, "coming soon" messages,
+                  reveal-on-scroll
   js/dashboard.js Dashboard data, list, map, charts and answers
   vendor/leaflet/ Leaflet 1.9.4 map library (BSD-2-Clause), served from
-                  here rather than a CDN
+                  here rather than a CDN (used by the dashboard)
   fonts/          Fraunces + DM Sans; Amiri + Tajawal for Arabic (WOFF2)
   images/         Photos - see assets/images/README.md
 ```

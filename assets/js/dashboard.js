@@ -242,14 +242,14 @@ const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const ATTRIB = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const REGION = L.latLngBounds([22.9, 51.6], [24.75, 54.2]);
 
+// The maps can be dragged and zoomed freely (mouse wheel, pinch, +/-, or
+// double-click); "Show all" brings the reports back into view. They are not
+// locked to a box: on a wide screen the zoomed-out view is wider than any
+// box around Al Dhafra, and Leaflet then snaps every drag back.
 function makeMap(id) {
-  const map = L.map(id, { scrollWheelZoom: false, maxBounds: REGION.pad(.6), minZoom: 7 });
+  const map = L.map(id, { minZoom: 5, maxZoom: 18, worldCopyJump: false });
   L.tileLayer(TILES, { maxZoom: 18, attribution: ATTRIB }).addTo(map);
   map.fitBounds(REGION);
-  // Scroll-wheel zoom only once the map has been clicked, so the page
-  // still scrolls past it.
-  map.on("click", () => map.scrollWheelZoom.enable());
-  map.on("mouseout", () => map.scrollWheelZoom.disable());
   return { map, layer: L.layerGroup().addTo(map), markers: {} };
 }
 function popupHtml(r) {
@@ -404,8 +404,36 @@ function renderAnalytics() {
   $("#byStatus").innerHTML = bars(STATUSES.map(s => [t[STATUS_KEY[s]], R.filter(r => r.status === s).length, { pending: "#D64545", review: "#E0A526", resolved: "#1E8E5A" }[s]]), R.length);
 }
 
-// ---------- Ask AI (answers worked out from the report data) ----------
-const chat = [];
+// ---------- Ask AI ----------
+// Questions go to /api/ask, which asks an OpenAI model. The page sends a
+// summary of the reports it shows (counts and the latest 40 reports), so
+// answers match the dashboard, including reports added on this device.
+// If the AI cannot be reached (for example on a plain local server), a
+// quick answer worked out on the page is shown instead, marked as such.
+const chat = []; // [who ("u" or "a"), text, isFallback]
+let asking = false;
+
+function aiContext() {
+  const R = all(), now = Date.now();
+  const count = (list, key) => list.reduce((m, r) => (m[key(r)] = (m[key(r)] || 0) + 1, m), {});
+  const sum = list => ({ total: list.length, by_type: count(list, r => r.type), by_status: count(list, r => r.status),
+    by_kind: count(list, r => r.kind), by_place: count(list, r => placeById[r.place].en) });
+  return {
+    note: "Demo data shown on the dashboard. Status: pending = awaiting review, review = under review, resolved = dealt with.",
+    today: new Date(now).toISOString().slice(0, 10),
+    places: PLACES.map(p => ({ en: p.en, ar: p.ar })),
+    kinds: Object.fromEntries(Object.keys(KINDS).map(k => [k, { type: KINDS[k].type, en: STRINGS.en[KINDS[k].name], ar: STRINGS.ar[KINDS[k].name] }])),
+    all_time: sum(R),
+    last_7_days: sum(R.filter(r => within(r, 7))),
+    last_30_days: sum(R.filter(r => within(r, 30))),
+    previous_30_days: sum(R.filter(r => within(r, 30, 30))),
+    latest_reports: R.slice(0, 40).map(r => ({ title: title(r), type: r.type, kind: r.kind, place: placeById[r.place].en,
+      status: r.status, days_ago: Math.round((now - r.ts) / DAY * 10) / 10 })),
+  };
+}
+
+// A quick answer worked out on the page, used only when the AI is not
+// available.
 function answer(q) {
   const t = T(), R = all(), re = t.aiRe, s = q.toLowerCase();
   const last30 = R.filter(r => within(r, 30)), last7 = R.filter(r => within(r, 7));
@@ -427,17 +455,43 @@ function answer(q) {
 }
 function renderChat() {
   const t = T();
-  $("#chat").innerHTML = [["a", t.dAiHello], ...chat].map(([w, m]) => `<div class="msg ${w}">${esc(m)}</div>`).join("");
-  $("#suggest").innerHTML = t.dQ.map(q => `<button class="chip" type="button" data-ask="${esc(q)}">${esc(q)}</button>`).join("");
+  $("#chat").innerHTML = [["a", t.dAiHello], ...chat].map(([w, m]) => `<div class="msg ${w}">${esc(m)}</div>`).join("") +
+    (asking ? `<div class="msg a thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(t.aiThinking)}</div>` : "");
+  $("#suggest").innerHTML = t.dQ.map(q => `<button class="chip" type="button" data-ask="${esc(q)}"${asking ? " disabled" : ""}>${esc(q)}</button>`).join("");
+  $("#askForm button").disabled = asking;
   $("#chat").scrollTop = 1e6;
 }
-function ask(q) {
+async function ask(q) {
   q = q.trim();
-  if (!q) return;
-  chat.push(["u", q], ["a", answer(q)]);
+  if (!q || asking) return;
+  // Earlier turns give the AI the thread of the conversation; fallback
+  // answers are left out, as the AI did not write them.
+  const history = chat.filter((m, i) => !m[2] && !(m[0] === "u" && chat[i + 1] && chat[i + 1][2]))
+    .slice(-8).map(([w, text]) => ({ role: w === "u" ? "user" : "assistant", text }));
+  chat.push(["u", q]);
+  asking = true;
   renderChat();
+  let reply, fallback = false;
+  try {
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, lang, history, context: aiContext() }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.answer) reply = data.answer;
+    else if (data.error === "rate_limited") { reply = T().aiRateLimited; fallback = true; }
+    else throw new Error(data.error || res.status);
+  } catch (e) {
+    reply = `${T().aiFallback}\n\n${answer(q)}`;
+    fallback = true;
+  }
+  chat.push(["a", reply, fallback]);
+  asking = false;
+  renderChat();
+  if (current() === "ai") $("#askInput").focus();
 }
-$("#askForm").addEventListener("submit", e => { e.preventDefault(); ask($("#askInput").value); $("#askInput").value = ""; });
+$("#askForm").addEventListener("submit", e => { e.preventDefault(); const v = $("#askInput").value; if (asking || !v.trim()) return; $("#askInput").value = ""; ask(v); });
 $("#suggest").addEventListener("click", e => { const b = e.target.closest("[data-ask]"); if (b) ask(b.dataset.ask); });
 
 // ---------- Settings ----------

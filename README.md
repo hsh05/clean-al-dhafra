@@ -33,8 +33,9 @@ then open http://localhost:8000.
   bar. Its views are **Overview** (headline numbers, recent reports, a
   map and the reports trend), **Reports** (search, filter by type and
   status, open a report to change its status, add a report), **Map** (every
-  report pinned on OpenStreetMap, with type and status filters),
-  **Analytics**, **Ask AI** (answers worked out from the report data) and
+  report pinned on OpenStreetMap, with type and status filters; drag,
+  scroll or pinch to move and zoom), **Analytics**, **Ask AI** (questions
+  answered by an OpenAI model through `/api/ask`, see below) and
   **Settings**; the address ends in `#overview`, `#reports`, `#map`,
   `#analytics`, `#ai` or `#settings`. It shows demo data: the sample
   reports are generated the same way on every visit and dated relative to
@@ -79,6 +80,21 @@ then open http://localhost:8000.
   `{ error: "<code>" }` and the page turns them into plain words.
 - `GET /api/reports?section=pollution|wildlife` - `{ reports: [...] }`,
   newest first.
+- `POST /api/ask` - JSON body `{ question, lang, history, context }` from
+  the dashboard's Ask AI. `context` is a summary of the reports the
+  dashboard shows (counts by type, status, kind and place for the last 7
+  and 30 days and the 30 before, plus the latest 40 reports); `history` is
+  up to 8 earlier turns. Answers `{ answer }` in the language of the
+  question. If it fails, the page shows a quick answer worked out in the
+  browser instead and says so (this is also what happens on a plain local
+  server, which has no `/api`).
+
+Ask AI protection: bodies over 64 KB and calls from other websites
+(another `Origin`) are refused, questions are cut to 500 characters, and
+each IP may ask 40 questions an hour (kept in memory like the report
+limit below). The endpoint is still public, so anyone who finds it can
+spend some of the OpenAI budget: set a monthly spending limit in the
+OpenAI dashboard.
 
 Protection: bodies over 5 MB are refused, and each IP may send 10 reports
 an hour. That limit is kept in the function's memory, so it resets when
@@ -165,6 +181,9 @@ and open http://localhost:3000.
   "Images and vision" guide; set `OPENAI_MODEL` to change it) through the
   Responses API, with Structured Outputs so the answer always matches a
   fixed JSON schema.
+- **Ask AI on the dashboard:** the same model (or `OPENAI_MODEL`) through
+  the Responses API, given a summary of the dashboard's reports and told
+  to answer from that data only, briefly, in the question's language.
 - **Building the site:** Claude Code, Anthropic's AI coding assistant,
   helped write the report flow, the API and this documentation.
 
@@ -194,6 +213,7 @@ vercel.json       Function time limits
 api/
   report.js       POST /api/report: check, analyse, route, save
   reports.js      GET /api/reports: latest reports for the map
+  ask.js          POST /api/ask: dashboard questions answered by the AI
   _lib/           Shared code (OpenAI, Supabase, image checks, rules);
                   the underscore keeps Vercel from serving these as routes
 supabase/

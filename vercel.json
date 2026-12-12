@@ -1,6 +1,13 @@
 {
   "functions": {
-    "api/report.js": { "maxDuration": 60 },
-    "api/reports.js": { "maxDuration": 10 }
+    "api/report.js": {
+      "maxDuration": 60
+    },
+    "api/reports.js": {
+      "maxDuration": 10
+    },
+    "api/ask.js": {
+      "maxDuration": 30
+    }
   }
 }

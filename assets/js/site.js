@@ -133,8 +133,9 @@ const STRINGS = {
     dNewTitle: "New report", fTitle: "Title", fKind: "What is it?", fPlace: "Where?", fDesc: "Description (optional)",
     dAdd: "Add report", dNeedTitle: "Please add a title.", dAdded: "Report added to the dashboard.", dNoDesc: "No description provided.",
     kindNets: "Ghost fishing nets", kindFlamingo: "Flamingos", kindOryx: "Arabian oryx",
-    dAiTitle: "Ask AI", dAiSub: "Quick answers drawn from your report data.", dAiPh: "Ask a question…", dAsk: "Ask",
-    dAiHello: "Hi! Ask me about pending reports, pollution, wildlife, resolved cases or hotspots.",
+    dAiTitle: "Ask AI", dAiSub: "Answers from an AI model (OpenAI) that reads the reports on this dashboard. It can make mistakes, so check anything important.", dAiPh: "Ask a question…", dAsk: "Ask",
+    aiThinking: "Thinking…", aiFallback: "The AI couldn’t answer just now, so here is a quick answer worked out from the data:", aiRateLimited: "Lots of questions in a short time. Please try again in a few minutes.",
+    dAiHello: "Hi! Ask me anything about the reports on this dashboard: trends, hotspots, what needs attention, or a summary for a meeting.",
     dQ: ["Summarize the last 7 days", "Which area has the most pollution?", "How many are pending?", "Any wildlife updates?"],
     aPending: (p, r) => `${p} reports are waiting for review, and ${r} more are being reviewed now.`,
     aArea: (place, n) => `${place} has had the most pollution reports in the last 30 days (${n}). An extra clean-up there would help most.`,
@@ -284,8 +285,9 @@ const STRINGS = {
     dNewTitle: "بلاغ جديد", fTitle: "العنوان", fKind: "ما هو؟", fPlace: "أين؟", fDesc: "الوصف (اختياري)",
     dAdd: "إضافة البلاغ", dNeedTitle: "يرجى إضافة عنوان.", dAdded: "أُضيف البلاغ إلى اللوحة.", dNoDesc: "لا يوجد وصف.",
     kindNets: "شباك الصيد المهجورة", kindFlamingo: "طيور الفلامنغو", kindOryx: "المها العربي",
-    dAiTitle: "اسأل الذكاء الاصطناعي", dAiSub: "إجابات سريعة من بيانات بلاغاتك.", dAiPh: "اكتب سؤالك…", dAsk: "اسأل",
-    dAiHello: "مرحباً! اسألني عن البلاغات المنتظرة أو التلوث أو الحياة البرية أو الحالات المعالجة أو أكثر المواقع تضرراً.",
+    dAiTitle: "اسأل الذكاء الاصطناعي", dAiSub: "إجابات من نموذج ذكاء اصطناعي (OpenAI) يقرأ البلاغات في هذه اللوحة. قد يخطئ، لذا تحقّق من أي أمر مهم.", dAiPh: "اكتب سؤالك…", dAsk: "اسأل",
+    aiThinking: "جارٍ التفكير…", aiFallback: "تعذّر على الذكاء الاصطناعي الإجابة الآن، وهذه إجابة سريعة من البيانات:", aiRateLimited: "أسئلة كثيرة في وقت قصير. يرجى المحاولة بعد بضع دقائق.",
+    dAiHello: "مرحباً! اسألني أي شيء عن البلاغات في هذه اللوحة: الاتجاهات، أكثر المواقع تضرراً، ما يحتاج إلى متابعة، أو ملخص لاجتماع.",
     dQ: ["لخّص آخر 7 أيام", "أي منطقة فيها أكثر تلوث؟", "كم بلاغاً قيد الانتظار؟", "ما جديد الحياة البرية؟"],
     aPending: (p, r) => `${p} بلاغاً بانتظار المراجعة، و${r} أخرى قيد المراجعة الآن.`,
     aArea: (place, n) => `${place} سجّلت أكثر بلاغات التلوث خلال آخر 30 يوماً (${n}). حملة تنظيف إضافية هناك ستفيد أكثر.`,
@@ -472,8 +474,9 @@ function tiles() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   });
 }
-// Keeps the maps from wandering far from Al Dhafra.
-const areaBounds = () => L.latLngBounds([AREA.minLat - 0.5, AREA.minLng - 0.5], [AREA.maxLat + 0.5, AREA.maxLng + 0.5]);
+// The maps are not locked to a box around Al Dhafra: zoomed out on a wide
+// screen the view is wider than the box, and Leaflet then snaps every drag
+// back to the middle.
 
 // Things to redo when the language changes or a view opens.
 const languageHooks = [];
@@ -563,7 +566,7 @@ function setUpForm(form) {
   }
   function initMap() {
     if (state.map || !window.L || form.hidden) return;
-    state.map = L.map(mapEl, { center: MIRFA, zoom: 12, maxBounds: areaBounds(), minZoom: 7 });
+    state.map = L.map(mapEl, { center: MIRFA, zoom: 12, minZoom: 5 });
     tiles().addTo(state.map);
     state.map.on("click", e => setPin(e.latlng.lat, e.latlng.lng));
     if (form.elements.lat.value) setPin(+form.elements.lat.value, +form.elements.lng.value, true);
@@ -772,7 +775,7 @@ const reportMap = (() => {
   function init() {
     if (map) return true;
     if (!window.L) { showMsg("mapNoLeaflet"); return false; }
-    map = L.map(box, { center: MIRFA, zoom: 11, maxBounds: areaBounds(), minZoom: 7 });
+    map = L.map(box, { center: MIRFA, zoom: 11, minZoom: 5 });
     tiles().addTo(map);
     layer = L.layerGroup().addTo(map);
     return true;

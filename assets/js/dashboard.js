@@ -437,6 +437,7 @@ function aiContext() {
 function answer(q) {
   const t = T(), R = all(), re = t.aiRe, s = q.toLowerCase();
   const last30 = R.filter(r => within(r, 30)), last7 = R.filter(r => within(r, 7));
+  if (re.howto.test(s)) return t.aHowTo;
   if (re.summary.test(s)) return t.aSummary(last7.filter(r => r.type === "pollution").length, last7.filter(r => r.type === "wildlife").length,
     R.filter(r => r.status === "pending").length, R.filter(r => r.status === "resolved").length);
   if (re.pending.test(s)) return t.aPending(R.filter(r => r.status === "pending").length, R.filter(r => r.status === "review").length);

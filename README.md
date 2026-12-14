@@ -11,6 +11,11 @@ the browser's language if it is Arabic, else English. The language button in
 the top bar switches between them and flips the layout right-to-left for
 Arabic.
 
+Every page has a **light and a dark theme**. It follows the device's
+light/dark setting until the visitor picks one with the sun/moon button in
+the top bar; that choice is remembered. All colours are CSS variables at the
+top of `assets/css/site.css`, with the dark values just below the light ones.
+
 ## Run locally
 
 Any static file server works, for example:

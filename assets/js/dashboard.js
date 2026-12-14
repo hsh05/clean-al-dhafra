@@ -332,14 +332,14 @@ function chartHtml(W) {
   const curve = pts => pts.reduce((d, [x, y], i) => i ? d + ` C${(pts[i - 1][0] + x) / 2},${pts[i - 1][1]} ${(pts[i - 1][0] + x) / 2},${y} ${x},${y}` : `M${x},${y}`, "");
   const line = (key, c) => {
     const p = b.map((x, i) => [X(i), Y(x[key])]), d = curve(p);
-    return `<path d="${d} L${X(n - 1)},${Y(0)} L${X(0)},${Y(0)}Z" fill="${c}" fill-opacity=".1"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>${p.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2"/>`).join("")}`;
+    return `<path d="${d} L${X(n - 1)},${Y(0)} L${X(0)},${Y(0)}Z" fill="${c}" fill-opacity=".1"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>${p.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" style="fill:var(--surface)" stroke="${c}" stroke-width="2"/>`).join("")}`;
   };
   const ticks = [0, 1, 2, 3, 4].map(k => Math.round(k * (n - 1) / 4));
   return `<div class="key"><span><i style="background:${TYPE_COLOR.pollution}"></i>${esc(t.tPollution)}</span><span><i style="background:${TYPE_COLOR.wildlife}"></i>${esc(t.tWildlife)}</span></div>
   <div class="chart" dir="ltr"><div class="ctip" hidden></div><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-w="${W}" role="img" aria-label="${esc(t.dTrend)}: ${esc(t["rLong" + range.slice(0, -1)])}">
-  ${[0, 1, 2, 3, 4].map(k => `<line x1="${L0}" x2="${W - R0}" y1="${Y(k * step)}" y2="${Y(k * step)}" stroke="#E3ECF3"/><text x="${L0 - 8}" y="${Y(k * step) + 4}" text-anchor="end">${k * step}</text>`).join("")}
+  ${[0, 1, 2, 3, 4].map(k => `<line x1="${L0}" x2="${W - R0}" y1="${Y(k * step)}" y2="${Y(k * step)}" style="stroke:var(--line)"/><text x="${L0 - 8}" y="${Y(k * step) + 4}" text-anchor="end">${k * step}</text>`).join("")}
   ${ticks.map(i => `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${esc(shortDate(b[i].end))}</text>`).join("")}
-  <line class="cx" x1="0" x2="0" y1="${T0}" y2="${T0 + ih}" stroke="#C5D6E3" visibility="hidden"/>
+  <line class="cx" x1="0" x2="0" y1="${T0}" y2="${T0 + ih}" style="stroke:var(--line-2)" visibility="hidden"/>
   ${line("wildlife", TYPE_COLOR.wildlife)}${line("pollution", TYPE_COLOR.pollution)}
   <rect x="${L0}" y="${T0}" width="${iw}" height="${ih}" fill="transparent" data-hover/></svg></div>`;
 }
@@ -393,12 +393,12 @@ function renderAnalytics() {
   $("#donut").innerHTML = `<div class="donut"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(t.tPollution)} ${p}, ${esc(t.tWildlife)} ${w}">
     <circle cx="80" cy="80" r="58" fill="none" stroke="${TYPE_COLOR.wildlife}" stroke-width="20"/>
     <circle cx="80" cy="80" r="58" fill="none" stroke="${TYPE_COLOR.pollution}" stroke-width="20" stroke-dasharray="${C * share} ${C}" transform="rotate(-90 80 80)"/>
-    <text x="80" y="80" text-anchor="middle" style="font:800 30px var(--serif);fill:var(--navy)">${R.length}</text>
+    <text x="80" y="80" text-anchor="middle" style="font:800 30px var(--serif);fill:var(--ink)">${R.length}</text>
     <text x="80" y="102" text-anchor="middle" style="font:500 13px var(--sans);fill:var(--muted)">${esc(t.dTotal)}</text></svg>
     <ul><li><i style="background:${TYPE_COLOR.pollution}"></i>${esc(t.tPollution)}<b>${Math.round(share * 100)}%</b></li><li><i style="background:${TYPE_COLOR.wildlife}"></i>${esc(t.tWildlife)}<b>${R.length ? 100 - Math.round(share * 100) : 0}%</b></li></ul></div>`;
   const count = key => Object.entries(R.reduce((m, r) => (m[key(r)] = (m[key(r)] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]);
   const places = count(r => r.place).slice(0, 5);
-  $("#topPlaces").innerHTML = bars(places.map(([id, n]) => [placeById[id][lang], n]), places[0]?.[1] || 1, "var(--primary)");
+  $("#topPlaces").innerHTML = bars(places.map(([id, n]) => [placeById[id][lang], n]), places[0]?.[1] || 1, "var(--fill)");
   const kinds = count(r => r.kind);
   $("#byKind").innerHTML = bars(kinds.map(([k, n]) => [kindName(k), n, TYPE_COLOR[KINDS[k].type]]), kinds[0]?.[1] || 1);
   $("#byStatus").innerHTML = bars(STATUSES.map(s => [t[STATUS_KEY[s]], R.filter(r => r.status === s).length, { pending: "#D64545", review: "#E0A526", resolved: "#1E8E5A" }[s]]), R.length);

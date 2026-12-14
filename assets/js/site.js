@@ -6,6 +6,7 @@ const STRINGS = {
     navHome: "Home", navReport: "Report", navMap: "Map",
     login: "Login",
     otherLanguage: "العربية", languageTooltip: "Switch to Arabic",
+    toDark: "Switch to dark theme", toLight: "Switch to light theme",
     heroTagline: "Together for a Cleaner,\nGreener Tomorrow",
     heroBody: "Report pollution, protect marine life, and help keep Al Dhafra’s natural beauty alive.",
     pollutionTitle: "Pollution Detection & Reporting",
@@ -159,6 +160,7 @@ const STRINGS = {
     navHome: "الرئيسية", navReport: "الإبلاغ", navMap: "الخريطة",
     login: "تسجيل الدخول",
     otherLanguage: "English", languageTooltip: "التبديل إلى الإنجليزية",
+    toDark: "التبديل إلى المظهر الداكن", toLight: "التبديل إلى المظهر الفاتح",
     heroTagline: "معاً من أجل غدٍ أنظف\nوأكثر اخضراراً",
     heroBody: "أبلغ عن التلوث، واحمِ الحياة البحرية، وساعد في الحفاظ على جمال الظفرة الطبيعي.",
     pollutionTitle: "رصد التلوث والإبلاغ عنه",
@@ -333,6 +335,7 @@ function applyLanguage() {
   button.textContent = t.otherLanguage;
   button.lang = lang === "ar" ? "en" : "ar";
   button.title = t.languageTooltip;
+  labelThemeButton();
   document.dispatchEvent(new Event("languagechange"));
   for (const hook of languageHooks) hook();
 }
@@ -342,6 +345,25 @@ document.getElementById("lang").addEventListener("click", () => {
   localStorage.setItem("lang", lang);
   applyLanguage();
 });
+
+// Light or dark: the visitor's pick if any (set before the page draws, in
+// each page's head), else the device setting.
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (document.documentElement.dataset.theme || (darkQuery.matches ? "dark" : "light")) === "dark";
+function labelThemeButton() {
+  const button = document.getElementById("theme");
+  if (!button) return;
+  const label = STRINGS[lang][isDark() ? "toLight" : "toDark"];
+  button.setAttribute("aria-label", label);
+  button.title = label;
+}
+document.getElementById("theme")?.addEventListener("click", () => {
+  const theme = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("theme", theme); } catch (e) {}
+  labelThemeButton();
+});
+darkQuery.addEventListener("change", labelThemeButton);
 
 // Buttons whose pages do not exist yet show a short message instead.
 const toast = document.getElementById("toast");

@@ -1,5 +1,7 @@
 # Clean Al Dhafra
 
+**Live site:** https://clean-al-dhafra.vercel.app
+
 An AI-powered environmental protection platform for Al Dhafra's coastline
 (Al Mirfa and surrounding beaches): report pollution, log marine wildlife
 sightings, and connect residents with conservation teams.

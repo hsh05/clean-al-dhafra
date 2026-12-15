@@ -5,7 +5,10 @@ const BUCKET = "report-photos";
 const PUBLIC_FIELDS = "id,created_at,lat,lng,ai_category,ai_condition,severity,summary_en,summary_ar,team,status,photo_url,place_text";
 
 function config() {
-  const url = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+  // Keep only the project origin (https://<ref>.supabase.co), so a value
+  // pasted with a path such as /rest/v1 still works.
+  let url = (process.env.SUPABASE_URL || "").trim();
+  try { url = new URL(url).origin; } catch (_) { url = url.replace(/\/+$/, ""); }
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
   if (!url || !key) return null;
   return { url, key };

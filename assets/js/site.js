@@ -153,6 +153,41 @@ const STRINGS = {
     setEmail: "Email alerts for new reports", setEmailSub: "Demo setting: no emails are sent yet",
     setReset: "Reset demo data", setResetSub: "Remove the reports you added and undo status changes", setResetBtn: "Reset",
     setResetAsk: "Reset all demo data on this device?", setSaved: "Saved.", setResetDone: "Demo data reset.",
+    // Get Involved page (volunteers). The numbers and activities are demo data.
+    getInvolved: "Get Involved", volunteerPage: "Get Involved",
+    navOverview: "Overview", navJoin: "Join",
+    vEyebrow: "Get Involved", vHeroTitle: "Environmental Volunteers",
+    vHeroLead: "Join our community effort to keep Al Dhafra clean and green.",
+    vHeroBody: "Together we can protect our environment, support local wildlife and build a cleaner, healthier Al Dhafra.",
+    vJoinCta: "Join as a Volunteer", vSeeOpps: "See opportunities",
+    vDemoNote: "Demo data: the volunteer numbers, activities and dates on this page are examples made for the hackathon, not real events.",
+    vStatVolunteers: "Active volunteers", vStatActivities: "Completed activities",
+    vStatCleaner: "A cleaner Al Dhafra", vStatCleanerBody: "Thanks to our volunteers!",
+    vOppTitle: "Volunteer opportunities", vOppSub: "Upcoming activities across Al Dhafra.",
+    vBeach: "Beach Clean-up", vBeachBody: "Help clear litter from the beach and protect the marine life that lives along it.", vBeachPlace: "Al Mirfa Public Beach",
+    vMarine: "Marine Life Monitoring", vMarineBody: "Record turtle, dugong and seabird sightings and report what you see.", vMarinePlace: "Marawah Marine Biosphere Reserve",
+    vMangrove: "Mangrove Planting", vMangroveBody: "Plant young mangroves to grow the coastal habitat that shelters fish and birds.", vMangrovePlace: "Sir Bani Yas Island",
+    vJoinNow: "Join Now",
+    vWhyTitle: "Why volunteer?", vWhySub: "Your time makes a difference.",
+    vWhy1: "Protect the environment and local wildlife", vWhy2: "Support a cleaner, healthier community", vWhy3: "Help build a sustainable Al Dhafra",
+    vBannerTitle: "Be a part of the change", vBannerBody: "Together we can keep Al Dhafra clean and green for future generations.",
+    vBannerCta: "Join our volunteer community",
+    vFormTitle: "Join as a volunteer", vFormSub: "Tell us a little about yourself and we’ll match you with an activity.",
+    vFormDemo: "Demo only: what you enter here is not sent or saved anywhere.",
+    vfName: "Full name", vfNamePh: "e.g. Fatima Al Mansoori", vfEmail: "Email", vfPhone: "Phone (optional)",
+    vfArea: "Where do you live?", vfAreaPick: "Choose your area",
+    areaMirfa: "Al Mirfa", areaZayed: "Madinat Zayed", areaRuwais: "Al Ruwais", areaGhayathi: "Ghayathi",
+    areaLiwa: "Liwa", areaSila: "Al Sila", areaDelma: "Delma Island", areaOther: "Somewhere else",
+    vfActivity: "Which activity interests you?", vfAny: "Any activity",
+    vfWhen: "When are you free?", vfWeekends: "Weekends", vfWeekdays: "Weekdays", vfEither: "Either",
+    vfNote: "Anything else? (optional)", vfNotePh: "Skills, languages, or questions for the team",
+    vfConsent: "I agree to be contacted about volunteer activities.",
+    vSubmit: "Sign up",
+    vErrName: "Please enter your name.", vErrEmail: "Please enter a valid email address.",
+    vErrArea: "Please choose where you live.", vErrConsent: "Please tick the box to agree to be contacted.",
+    vThanksKicker: "Signed up (demo)", vThanksTitle: n => `Thank you, ${n}!`,
+    vThanksBody: "This is a demo, so your details were not sent or saved. In the real service the volunteer team would contact you about your chosen activity.",
+    vThanksActivity: "Activity", vBack: "Back to opportunities", vAnother: "Sign up someone else",
   },
   ar: {
     appTitle: "الظفرة النظيفة",
@@ -307,6 +342,41 @@ const STRINGS = {
     setEmail: "تنبيهات البريد للبلاغات الجديدة", setEmailSub: "إعداد تجريبي: لا تُرسل رسائل بعد",
     setReset: "إعادة ضبط البيانات التجريبية", setResetSub: "حذف البلاغات التي أضفتها والتراجع عن تغييرات الحالة", setResetBtn: "إعادة الضبط",
     setResetAsk: "إعادة ضبط كل البيانات التجريبية على هذا الجهاز؟", setSaved: "تم الحفظ.", setResetDone: "تمت إعادة ضبط البيانات التجريبية.",
+    // صفحة شارك معنا (المتطوعون). الأرقام والأنشطة بيانات تجريبية.
+    getInvolved: "شارك معنا", volunteerPage: "شارك معنا",
+    navOverview: "نظرة عامة", navJoin: "انضم",
+    vEyebrow: "شارك معنا", vHeroTitle: "متطوعون من أجل البيئة",
+    vHeroLead: "انضم إلى جهود مجتمعنا لإبقاء الظفرة نظيفة وخضراء.",
+    vHeroBody: "معاً نحمي بيئتنا وندعم الحياة البرية المحلية ونبني ظفرة أنظف وأكثر صحة.",
+    vJoinCta: "انضم كمتطوع", vSeeOpps: "تصفّح الفرص",
+    vDemoNote: "بيانات تجريبية: أعداد المتطوعين والأنشطة والتواريخ في هذه الصفحة أمثلة أُعدّت للهاكاثون، وليست فعاليات حقيقية.",
+    vStatVolunteers: "متطوع نشط", vStatActivities: "نشاط مكتمل",
+    vStatCleaner: "ظفرة أنظف", vStatCleanerBody: "بفضل متطوعينا!",
+    vOppTitle: "فرص التطوع", vOppSub: "أنشطة قادمة في أنحاء الظفرة.",
+    vBeach: "تنظيف الشاطئ", vBeachBody: "ساعد في إزالة النفايات من الشاطئ وحماية الحياة البحرية على امتداده.", vBeachPlace: "شاطئ المرفأ العام",
+    vMarine: "رصد الحياة البحرية", vMarineBody: "سجّل مشاهدات السلاحف وأبقار البحر والطيور البحرية وأبلغ عمّا تراه.", vMarinePlace: "محمية مروح للمحيط الحيوي البحري",
+    vMangrove: "زراعة القرم", vMangroveBody: "ازرع شتلات القرم لتوسيع الموائل الساحلية التي تحمي الأسماك والطيور.", vMangrovePlace: "جزيرة صير بني ياس",
+    vJoinNow: "انضم الآن",
+    vWhyTitle: "لماذا التطوع؟", vWhySub: "وقتك يصنع فرقاً.",
+    vWhy1: "حماية البيئة والحياة البرية المحلية", vWhy2: "دعم مجتمع أنظف وأكثر صحة", vWhy3: "المساهمة في ظفرة مستدامة",
+    vBannerTitle: "كن جزءاً من التغيير", vBannerBody: "معاً نُبقي الظفرة نظيفة وخضراء للأجيال القادمة.",
+    vBannerCta: "انضم إلى مجتمع المتطوعين",
+    vFormTitle: "انضم كمتطوع", vFormSub: "أخبرنا قليلاً عن نفسك وسنختار لك نشاطاً مناسباً.",
+    vFormDemo: "تجريبي فقط: ما تدخله هنا لا يُرسل ولا يُحفظ في أي مكان.",
+    vfName: "الاسم الكامل", vfNamePh: "مثال: فاطمة المنصوري", vfEmail: "البريد الإلكتروني", vfPhone: "الهاتف (اختياري)",
+    vfArea: "أين تسكن؟", vfAreaPick: "اختر منطقتك",
+    areaMirfa: "المرفأ", areaZayed: "مدينة زايد", areaRuwais: "الرويس", areaGhayathi: "غياثي",
+    areaLiwa: "ليوا", areaSila: "السلع", areaDelma: "جزيرة دلما", areaOther: "مكان آخر",
+    vfActivity: "أي نشاط يهمك؟", vfAny: "أي نشاط",
+    vfWhen: "متى تكون متاحاً؟", vfWeekends: "عطلة نهاية الأسبوع", vfWeekdays: "أيام الأسبوع", vfEither: "أيهما",
+    vfNote: "هل من شيء آخر؟ (اختياري)", vfNotePh: "مهارات أو لغات أو أسئلة للفريق",
+    vfConsent: "أوافق على التواصل معي بشأن أنشطة التطوع.",
+    vSubmit: "سجّل",
+    vErrName: "يرجى إدخال اسمك.", vErrEmail: "يرجى إدخال بريد إلكتروني صحيح.",
+    vErrArea: "يرجى اختيار منطقتك.", vErrConsent: "يرجى تحديد المربع للموافقة على التواصل.",
+    vThanksKicker: "تم التسجيل (تجريبي)", vThanksTitle: n => `شكراً لك يا ${n}!`,
+    vThanksBody: "هذه نسخة تجريبية، لذلك لم تُرسل بياناتك ولم تُحفظ. في الخدمة الفعلية سيتواصل معك فريق المتطوعين بشأن النشاط الذي اخترته.",
+    vThanksActivity: "النشاط", vBack: "العودة إلى الفرص", vAnother: "سجّل شخصاً آخر",
   },
 };
 
@@ -867,6 +937,96 @@ function reveal() {
     el.style.transitionDelay = (i % 3) * 90 + "ms";
     io.observe(el);
   }
+}
+
+// ---------------------------------------------------------------------
+// Get Involved page: dates in the visitor's language, and a volunteer
+// sign-up form that is a demo only. Nothing is sent or saved.
+// ---------------------------------------------------------------------
+function showDates() {
+  const fmt = new Intl.DateTimeFormat(lang === "ar" ? "ar-AE" : "en-GB",
+    { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  for (const node of document.querySelectorAll("time[data-date]")) node.textContent = fmt.format(new Date(node.dateTime));
+}
+languageHooks.push(showDates);
+showDates();
+
+const volunteerForm = document.querySelector("form[data-volunteer]");
+if (volunteerForm) {
+  const error = volunteerForm.querySelector(".form-error");
+  const result = document.querySelector("[data-volunteer-result]");
+  const activityKeys = { beach: "vBeach", marine: "vMarine", mangrove: "vMangrove", any: "vfAny" };
+  let lastName = null, lastActivity = null;
+
+  // "See opportunities" scrolls down to the list (a #opps link would
+  // switch views, as the hash names the view).
+  document.addEventListener("click", e => {
+    const button = e.target.closest("[data-scroll]");
+    if (button) document.getElementById(button.dataset.scroll).scrollIntoView();
+  });
+
+  // A "Join Now" button on an activity picks that activity in the form.
+  document.addEventListener("click", e => {
+    const link = e.target.closest("[data-activity]");
+    if (link) volunteerForm.elements.activity.value = link.dataset.activity;
+  });
+
+  function showError(key) {
+    error.textContent = STRINGS[lang][key];
+    error.dataset.key = key;
+    error.hidden = false;
+  }
+
+  function showThanks() {
+    const t = STRINGS[lang];
+    result.replaceChildren(el("div", { class: "result-card" },
+      el("div", { class: "result-body" },
+        el("p", { class: "result-kicker" }, t.vThanksKicker),
+        el("h2", { class: "result-label" }, t.vThanksTitle(lastName)),
+        el("p", { class: "result-team" }, el("span", {}, t.vThanksActivity), t[activityKeys[lastActivity]] || t.vfAny),
+        el("p", { class: "result-summary" }, t.vThanksBody),
+        el("div", { class: "result-actions" },
+          el("a", { class: "btn btn-primary", href: "#home" }, t.vBack),
+          el("button", { class: "btn btn-line", type: "button", onclick: () => {
+            lastName = null;
+            volunteerForm.reset();
+            result.hidden = true;
+            volunteerForm.hidden = false;
+            volunteerForm.elements.name.focus();
+          } }, t.vAnother)))));
+  }
+
+  volunteerForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = volunteerForm.elements;
+    error.hidden = true;
+    if (!f.name.value.trim()) { f.name.focus(); return showError("vErrName"); }
+    if (!f.email.validity.valid || !f.email.value.trim()) { f.email.focus(); return showError("vErrEmail"); }
+    if (!f.area.value) { f.area.focus(); return showError("vErrArea"); }
+    if (!f.consent.checked) { f.consent.focus(); return showError("vErrConsent"); }
+    lastName = f.name.value.trim().split(/\s+/)[0];
+    lastActivity = f.activity.value;
+    showThanks();
+    volunteerForm.hidden = true;
+    result.hidden = false;
+    result.focus();
+  });
+
+  languageHooks.push(() => {
+    if (!error.hidden && error.dataset.key) error.textContent = STRINGS[lang][error.dataset.key];
+    if (lastName && !result.hidden) showThanks();
+  });
+  // Coming back to the form after signing up starts a fresh one.
+  viewHooks.push(name => {
+    if (name === "join" && !result.hidden) {
+      const activity = volunteerForm.elements.activity.value; // may come from a Join Now button
+      lastName = null;
+      volunteerForm.reset();
+      volunteerForm.elements.activity.value = activity;
+      result.hidden = true;
+      volunteerForm.hidden = false;
+    }
+  });
 }
 
 applyLanguage();

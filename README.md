@@ -36,6 +36,11 @@ then open http://localhost:8000.
   own **Home**, **Report** and **Map** views (top links on desktop, bottom
   tabs on phones; the address ends in `#home`, `#report` or `#map`) and a
   **Main page** button back to `index.html`.
+- `volunteer.html` - **Get Involved**, opened from the main page's top
+  bar. Its **Overview** shows volunteer numbers, upcoming activities at
+  real Al Dhafra places and why to volunteer; **Join** is a sign-up form.
+  The numbers, activities and dates are demo data, and the form is a demo
+  too: nothing is sent or saved. The page says so.
 - `dashboard.html` - the team dashboard, linked from the main page's top
   bar. Its views are **Overview** (headline numbers, recent reports, a
   map and the reports trend), **Reports** (search, filter by type and

@@ -537,3 +537,46 @@ footer{margin-top:32px}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{40%{opacity:1;transform:translateY(-2px)}}
 .chip:disabled,.ask .btn:disabled{opacity:.55;cursor:default;filter:none}
+
+/* Get Involved page (volunteer.html). Its numbers and activities are demo data. */
+.getbtn{color:var(--leaf-ink)}
+@media (max-width:599px){.getbtn .lbl{display:none}.getbtn{padding:11px 12px}}
+.sec-hero .sec-lead{font:700 1.375rem/1.35 var(--serif);max-width:640px}
+[lang=ar] .sec-hero .sec-lead{line-height:1.6}
+.sec-hero button.btn-line{color:#fff}
+.demo-note{margin-top:0}
+.vstats{display:grid;gap:12px;margin:20px 0 0;padding:18px 22px;list-style:none;background:var(--sky);border:1px solid var(--line);border-radius:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.vstat{display:flex;align-items:center;gap:16px;padding:8px 6px}
+.vstat .ic{width:44px;height:44px;flex:none;color:var(--leaf-ink)}
+.vstat b{display:block;font:800 1.875rem/1.1 var(--serif);color:var(--ink)}
+.vstat b.word{font-size:1.25rem;line-height:1.3}
+.vstat span{color:var(--muted);font-size:.9375rem}
+.opps{display:grid;gap:24px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.opp{display:flex;flex-direction:column}
+.opp .card-body{display:flex;flex-direction:column;gap:10px;flex:1}
+.opp .card-body p{color:var(--muted);font-size:.9375rem;line-height:1.55}
+.opp-meta{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:.875rem;color:var(--text)}
+.opp-meta li{display:flex;align-items:center;gap:8px}
+.opp-meta .ic{width:18px;height:18px;flex:none;color:var(--leaf-ink)}
+.opp .btn-primary{margin-top:auto;align-self:flex-start;padding:13px 22px;font-size:.9375rem}
+.why{display:grid;gap:8px 20px;align-items:center;padding:22px 26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-step);grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.why-head h2{font:800 1.5rem/1.2 var(--serif);color:var(--ink)}
+.why-head p{margin-top:4px;color:var(--muted)}
+.why-item{display:flex;align-items:center;gap:14px;padding:8px 0}
+.why-item .ic{width:36px;height:36px;flex:none;color:var(--ocean)}
+.why-item p{font-size:.9375rem;line-height:1.45;color:var(--text)}
+.banner-plain .banner-body{padding-inline:36px}
+@media (max-width:699px){.banner-plain .banner-body{padding-inline:22px}}
+.choice{border:0;padding:0;margin:0}
+.choice legend{font-weight:600;color:var(--ink);font-size:.9375rem;margin-bottom:6px}
+.choice-row{display:flex;flex-wrap:wrap;gap:10px}
+.choice-row label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}
+.choice-row label:has(input:checked){border-color:var(--ocean);background:var(--surface)}
+.choice-row input,.consent input{accent-color:var(--fill);width:18px;height:18px}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:.9375rem;line-height:1.5;cursor:pointer}
+.consent input{flex:none;margin-top:2px}
+/* With the Get Involved button the main page's top bar is full on phones:
+   the logo keeps its two lines, and below 500px shows only its mark. */
+.logo:has(~.getbtn)>span:last-child{white-space:nowrap}
+@media (max-width:499px){.logo:has(~.getbtn)>span:last-child{display:none}}
+@media (max-width:359px){.bar .dashbtn{padding-inline:11px;margin-inline-end:6px}}

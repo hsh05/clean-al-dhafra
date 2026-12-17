@@ -15,6 +15,8 @@ thumbnails, a little soft in the report details).
 | `dugong.jpg`    | Dashboard: dugongs                          | Dugong underwater                    |
 | `flamingo.jpg`  | Dashboard: flamingos                        | Greater flamingo feeding             |
 | `oryx.jpg`      | Dashboard: Arabian oryx                     | Arabian oryx                         |
+| `volunteer.jpg` | Get Involved page hero                      | Volunteer collecting litter on a beach |
+| `mangrove.jpg`  | Get Involved page: mangrove planting        | Young mangrove seedling              |
 
 ## Photo credits
 
@@ -31,3 +33,5 @@ All photos are free to use (no attribution required); sources listed for referen
 | `dugong.jpg`   | [Dugong dugon in Egypt](https://commons.wikimedia.org/wiki/File:Dugong_dugon_in_Egypt_168378319.jpg) | Jean-Paul Boerekamps | CC0 |
 | `flamingo.jpg` | [Flamingo, Las Salinas Natural Park, Ibiza](https://commons.wikimedia.org/wiki/File:Flamingo,_Las_Salinas_Natural_Park,_Ibiza.jpg) | Joselodos | CC0 |
 | `oryx.jpg`     | [Oryx leucoryx](https://commons.wikimedia.org/wiki/File:Oryx_leucoryx_11747503.jpg) | Simon Tonge | CC0 |
+| `volunteer.jpg` | [Volunteer pollution bottle plastic (Pixabay 7788809)](https://pixabay.com/photos/volunteer-pollution-bottle-plastic-7788809/) | chaiyananuwatmongkolchai | Pixabay Content License |
+| `mangrove.jpg` | [Mangrove tree young fresh sapling (Pixabay 910269)](https://pixabay.com/photos/mangrove-tree-young-fresh-sapling-910269/) | WikimediaImages | Pixabay Content License |

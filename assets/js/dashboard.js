@@ -266,14 +266,16 @@ $("#newReport").addEventListener("click", () => {
     <div class="sheet-body"><h2>${esc(t.dNewTitle)}</h2>
     <form class="form" id="newForm" novalidate>
       <label class="field"><span>${esc(t.fTitle)}</span><input name="title" required maxlength="80"></label>
-      <label class="field"><span>${esc(t.dType)}</span><select name="type"><option value="pollution">${esc(t.tPollution)}</option><option value="wildlife">${esc(t.tWildlife)}</option></select></label>
+      <label class="field"><span>${esc(t.dType)}</span><select name="type">${TEAM.sections.map(k => `<option value="${k}">${esc(k === "pollution" ? t.tPollution : t.tWildlife)}</option>`).join("")}</select></label>
       <label class="field"><span>${esc(t.fKind)}</span><select name="kind">${kindOpts("pollution")}</select></label>
       <label class="field"><span>${esc(t.fPlace)}</span><select name="place">${PLACES.map(p => `<option value="${p.id}">${esc(p[lang])}</option>`).join("")}</select></label>
       <label class="field"><span>${esc(t.fDesc)}</span><textarea name="desc" maxlength="400"></textarea></label>
       <div class="acts"><button class="btn btn-line" type="button" data-close>${esc(t.dCancel)}</button><button class="btn btn-primary btn-sm" type="submit">${esc(t.dAdd)}</button></div>
     </form></div>`;
   const form = $("#newForm");
-  if (F.type === "wildlife") { form.type.value = "wildlife"; form.kind.innerHTML = kindOpts("wildlife"); }
+  // A team can only add reports to its own sections, so the type list holds just those.
+  const firstType = F.type !== "all" && TEAM.sections.includes(F.type) ? F.type : TEAM.sections[0];
+  form.type.value = firstType; form.kind.innerHTML = kindOpts(firstType);
   form.type.addEventListener("change", () => { form.kind.innerHTML = kindOpts(form.type.value); });
   form.addEventListener("submit", e => {
     e.preventDefault();

@@ -18,6 +18,118 @@ light/dark setting until the visitor picks one with the sun/moon button in
 the top bar; that choice is remembered. All colours are CSS variables at the
 top of `assets/css/site.css`, with the dark values just below the light ones.
 
+Built by **Team Beyond Binary** for the **Tatweer Hackathon**.
+
+## The problem
+
+Al Dhafra has a long coastline, mangroves, protected marine areas and vast
+desert. When someone finds litter, illegal dumping or a stranded turtle,
+three things go wrong:
+
+- They don't know **who to tell** or **how**.
+- Reports about pollution and wildlife are handled **separately**, so some
+  never reach the right team.
+- The person who reported **never hears back**, and willing volunteers have
+  no clear way to help.
+
+## Who it is for
+
+- **Residents and visitors** who spot a problem and want to report it
+  quickly.
+- **Environmental volunteers** who want to take part in clean-ups and
+  monitoring.
+- **Response teams** (waste, wildlife rescue, the authority) who need
+  clear, located, prioritised reports.
+
+## How it works
+
+1. **Snap:** take a photo of litter, pollution or a stranded sea animal.
+2. **Detect:** AI identifies the issue and rates how serious it is. Anyone
+   unsure what they found can pick "Not sure, let the AI decide".
+3. **Locate:** a pin on the map marks exactly where it is.
+4. **Respond:** the report is pinned on the public map and shown with the
+   team it is meant for (waste, wildlife rescue or the authority). Teams
+   follow reports on the dashboard, where a report's status moves from
+   Pending to Under review to Resolved.
+5. **Participate:** people find volunteering activities and sign up on the
+   **Get Involved** page.
+
+## What already exists, and how Clean Al Dhafra is different
+
+Two existing apps are close to what we do. Each does its own job well, and
+each covers only part of the problem.
+
+**SAHIM** (Environment Agency – Abu Dhabi, with Emirates Nature–WWF) is a
+citizen-science app where residents record and categorise **waste** on land
+and in the sea. The data goes to EAD for research and policy, and its
+"Environmental Eyes" programme trains and certifies volunteers. Clean Al
+Dhafra goes further with:
+
+- **Pollution and wildlife in one platform**, including injured or stranded
+  animals that need help.
+- **AI photo analysis** that names the issue and rates how serious it is,
+  so teams can deal with the most urgent reports first.
+- **A team dashboard** with reports, statistics and an interactive map in
+  one place.
+- **Volunteering built in**, through the Get Involved page.
+
+**iNaturalist** is a global science platform for documenting
+**biodiversity**: AI suggests species and the community verifies them.
+Clean Al Dhafra differs in:
+
+- **Action, not only documentation:** people flag animals that need help,
+  and a responsible team sees them.
+- **Pollution is covered:** litter and illegal dumping are first-class
+  reports.
+- **A response workflow:** reports are located, prioritised and managed by
+  the team that must act.
+- **Local community action:** volunteer activities are tied to places
+  across Al Dhafra.
+
+**In one line:** SAHIM answers *"what waste is out there?"*, iNaturalist
+answers *"what wildlife is out there?"*, and Clean Al Dhafra answers *"what
+needs action right now, who is responding, and how can people help?"*
+
+## User testing and changes since Milestone 3
+
+The platform was tested with an environmental volunteer and a resident.
+Their feedback highlighted report tracking, status updates and chances for
+community participation. In response we added:
+
+- a **Get Involved** button on the main page;
+- a **volunteering page** with activities (beach clean-up, marine life
+  monitoring, mangrove planting) and a sign-up form.
+
+Report tracking for the person who sent a report is on the roadmap below.
+
+## Expected Impact & Sustainability
+
+Clean Al Dhafra aims to benefit several groups within the community.
+Residents gain an accessible way to report environmental concerns,
+volunteers can discover opportunities to participate in environmental
+activities, wildlife protection teams can benefit from more structured
+incident information, and local authorities can gain better visibility of
+environmental issues. For long-term sustainability, the platform could be
+maintained through partnerships with local authorities, environmental
+organizations, schools, universities, and volunteer groups. These
+partnerships could support the review of reports, coordination of
+volunteering activities, and continued platform development.
+
+## Roadmap
+
+- Report tracking: let people follow what happens to the reports they sent
+- Shared backend for the dashboard, so reports are stored and routed
+  centrally instead of shown as demo data
+- Login and role-based access for each responsible team (waste, wildlife
+  rescue, authority)
+- Real email and notification alerts
+- A working volunteer sign-up that reaches the organisers
+- Team review of the AI's classification and severity before action is
+  taken, with corrections that help improve accuracy
+- Duplicate and spam detection
+- Species information for identified wildlife
+- More languages beyond Arabic and English
+
 ## Run locally
 
 Any static file server works, for example:
@@ -224,6 +336,7 @@ to production, and a push to any other branch gets a preview deployment.
 index.html        Main page
 pollution.html    Pollution section: Home, Report and Map views
 wildlife.html     Wildlife section: Home, Report and Map views
+volunteer.html    Get Involved: Overview and Join (sign-up) views
 dashboard.html    Team dashboard: Overview, Reports, Map, Analytics,
                   Ask AI and Settings views
 favicon.svg       Tab icon (the logo mark)

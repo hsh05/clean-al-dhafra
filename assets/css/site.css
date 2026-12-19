@@ -529,7 +529,7 @@ footer{margin-top:32px}
 .map-msg{position:absolute;z-index:500;top:12px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);padding:8px 14px;border-radius:999px;background:var(--bar);color:var(--ink);font-size:.875rem;font-weight:600;box-shadow:0 4px 12px rgba(13,43,78,.15);text-align:center}
 .map-fallback{padding:24px;color:var(--muted);font-size:.9375rem;text-align:center}
 /* Leaflet lays out tiles left to right; text inside popups follows the page language. */
-.leaflet-container{direction:ltr;font:inherit}
+.leaflet-container{direction:ltr;font:inherit;isolation:isolate} /* keeps the map's own layers (z-index 400+) under the sticky top bar */
 .rpop{display:grid;gap:6px;font-family:var(--sans);font-size:.875rem;line-height:1.45;color:var(--text)}
 .rpop img{width:100%;height:140px;object-fit:cover;border-radius:8px;background:var(--sky)}
 .rpop p{margin:0}

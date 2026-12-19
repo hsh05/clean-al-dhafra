@@ -19,7 +19,7 @@ const STRINGS = {
     stepsSubtitle: "How a report reaches the right team in under a minute.",
     step1Title: "Snap", step1Body: "Take a photo of litter, pollution or a stranded sea animal.",
     step2Title: "Detect", step2Body: "AI identifies the issue, rates how serious it is and pins it on the map.",
-    step3Title: "Respond", step3Body: "The right team (waste, wildlife rescue or the authority) gets it.",
+    step3Title: "Respond", step3Body: "The right team (waste, wildlife rescue or the authority) gets it, and you can track it with your report code.",
     bannerTitle: "Together for a Sustainable Al Dhafra",
     bannerBody: "Let’s keep our beaches, marine life and natural spaces clean and healthy for future generations.",
     learnMore: "Learn More", aboutPage: "About Clean Al Dhafra",
@@ -113,7 +113,7 @@ const STRINGS = {
     dashPage: "Team dashboard", dashLink: "Dashboard",
     dNavOverview: "Overview", dNavReports: "Reports", dNavMap: "Map", dNavAnalytics: "Analytics", dNavAi: "Ask AI", dNavAiTab: "Ask AI", dNavSettings: "Settings",
     dOverviewTitle: "Environmental overview", dOverviewSub: "Reports from across Al Dhafra at a glance.",
-    dDemoNote: "Demo data: these sample reports show how the dashboard works. Changes are saved on this device only.",
+    dDemoNote: "Reports marked Live were sent by residents: status changes to them are saved, and the reporter sees them when tracking. The other reports are demo samples, and changes to those stay on this device.",
     kPollution: "Pollution reports", kWildlife: "Wildlife sightings", kPending: "Awaiting review", kResolved: "Resolved",
     kPendingSub: "Waiting for the team now",
     kTrend: n => n === 0 ? "Same as the previous 30 days" : `${n > 0 ? "↑" : "↓"} ${Math.abs(n)}% on the previous 30 days`,
@@ -153,6 +153,33 @@ const STRINGS = {
     setEmail: "Email alerts for new reports", setEmailSub: "Demo setting: no emails are sent yet",
     setReset: "Reset demo data", setResetSub: "Remove the reports you added and undo status changes", setResetBtn: "Reset",
     setResetAsk: "Reset all demo data on this device?", setSaved: "Saved.", setResetDone: "Demo data reset.",
+    // Report tracking (track.html) and the code shown after sending
+    trackPage: "Track a report", trackLink: "Track a report", stepsTrack: "Sent a report? Track it",
+    trackTitle: "Track a report", trackSub: "Enter the tracking code you got when you sent your report.",
+    trackCode: "Tracking code", trackCodePh: "e.g. 3F9A-1B2C", trackBtn: "Track",
+    trackMine: "Reports sent from this device", trackChecking: "Checking…",
+    trackBadCode: "A tracking code has 8 letters and numbers, like 3F9A-1B2C.",
+    trackNotFound: "No report found with that code. Check it and try again.",
+    trackErr: "Couldn’t check right now. Please try again in a moment.",
+    trackRate: "Too many checks in the last hour. Please try again later.",
+    stReceived: "Received", stHandling: "Being handled", stResolved: "Resolved",
+    stReceivedBody: "The team has your report and will look at it soon.",
+    stHandlingBody: "The team is dealing with it now.",
+    stResolvedBody: "The team has dealt with it. Thank you for reporting!",
+    trackStatus: "Status", trackSent: "Sent", trackTeam: "Sent to", trackPlace: "Place",
+    resultCode: "Your tracking code", resultCodeHint: "Keep this code to check on your report later. It’s also saved on this device.",
+    trackThis: "Track this report", copyCode: "Copy", copied: "Copied.",
+    // Team login on the dashboard
+    dLoginTitle: "Team login", dLoginSub: "The dashboard is for the response teams. Choose your team and enter its password.",
+    dTeam: "Team", dTeamWaste: "Waste team", dTeamWildlife: "Wildlife rescue team", dTeamAuthority: "Environmental authority",
+    dTeamWasteSub: "Pollution reports", dTeamWildlifeSub: "Wildlife sightings", dTeamAuthoritySub: "All reports",
+    dPassword: "Password", dLoginBtn: "Log in", dLogout: "Log out", dChecking: "Checking…",
+    dWrongPw: "That password is not right for this team.", dLoginRate: "Too many tries. Please wait 15 minutes and try again.",
+    dLoginErr: "Couldn’t log in right now. Please try again.", dLoginNoApi: "Login needs the live site or `vercel dev`: this server has no API.",
+    dLoginNotSet: "Team logins are not set up on the server yet (see the README).",
+    dLive: "Live", dCode: "Tracking code", dSaveFail: "Couldn’t save the status. Please try again.",
+    dLoadFail: "Couldn’t load live reports, so only demo reports are shown.", dLoggedOut: "Logged out.",
+    kindOtherPollution: "Other pollution", kindDolphin: "Dolphin", kindBird: "Seabird", kindOtherWildlife: "Other animal",
     // Get Involved page (volunteers). The numbers and activities are demo data.
     getInvolved: "Get Involved", volunteerPage: "Get Involved",
     navOverview: "Overview", navJoin: "Join",
@@ -208,7 +235,7 @@ const STRINGS = {
     stepsSubtitle: "كيف يصل البلاغ إلى الفريق المختص في أقل من دقيقة.",
     step1Title: "التقط", step1Body: "صوّر النفايات أو التلوث أو حيواناً بحرياً عالقاً.",
     step2Title: "اكتشف", step2Body: "يتعرّف الذكاء الاصطناعي على المشكلة ويقدّر خطورتها ويضعها على الخريطة.",
-    step3Title: "استجب", step3Body: "يصل البلاغ إلى الفريق المختص (النفايات أو إنقاذ الحياة البحرية أو الجهة المعنية).",
+    step3Title: "استجب", step3Body: "يصل البلاغ إلى الفريق المختص (النفايات أو إنقاذ الحياة البحرية أو الجهة المعنية)، ويمكنك متابعته برمز البلاغ.",
     bannerTitle: "معاً من أجل ظفرة مستدامة",
     bannerBody: "لنحافظ على شواطئنا وحياتنا البحرية ومساحاتنا الطبيعية نظيفة وصحية للأجيال القادمة.",
     learnMore: "اعرف المزيد", aboutPage: "عن الظفرة النظيفة",
@@ -302,7 +329,7 @@ const STRINGS = {
     dashPage: "لوحة الفريق", dashLink: "لوحة الفريق",
     dNavOverview: "نظرة عامة", dNavReports: "البلاغات", dNavMap: "الخريطة", dNavAnalytics: "التحليلات", dNavAi: "اسأل الذكاء الاصطناعي", dNavAiTab: "المساعد", dNavSettings: "الإعدادات",
     dOverviewTitle: "نظرة عامة على البيئة", dOverviewSub: "البلاغات من أنحاء الظفرة في لمحة واحدة.",
-    dDemoNote: "بيانات تجريبية: توضح هذه البلاغات النموذجية طريقة عمل اللوحة. تُحفظ التغييرات على هذا الجهاز فقط.",
+    dDemoNote: "البلاغات المعلَّمة بـ«مباشر» أرسلها السكان: تُحفظ تغييرات حالتها ويراها صاحب البلاغ عند المتابعة. أما البقية فبلاغات تجريبية، وتبقى تغييراتها على هذا الجهاز فقط.",
     kPollution: "بلاغات التلوث", kWildlife: "مشاهدات الحياة البرية", kPending: "بانتظار المراجعة", kResolved: "تمت معالجتها",
     kPendingSub: "تنتظر الفريق الآن",
     kTrend: n => n === 0 ? "مثل الأيام الثلاثين السابقة" : `${n > 0 ? "↑" : "↓"} ${Math.abs(n)}٪ عن الأيام الثلاثين السابقة`,
@@ -342,6 +369,33 @@ const STRINGS = {
     setEmail: "تنبيهات البريد للبلاغات الجديدة", setEmailSub: "إعداد تجريبي: لا تُرسل رسائل بعد",
     setReset: "إعادة ضبط البيانات التجريبية", setResetSub: "حذف البلاغات التي أضفتها والتراجع عن تغييرات الحالة", setResetBtn: "إعادة الضبط",
     setResetAsk: "إعادة ضبط كل البيانات التجريبية على هذا الجهاز؟", setSaved: "تم الحفظ.", setResetDone: "تمت إعادة ضبط البيانات التجريبية.",
+    // متابعة البلاغ ورمز البلاغ بعد الإرسال
+    trackPage: "متابعة بلاغ", trackLink: "متابعة بلاغ", stepsTrack: "أرسلت بلاغاً؟ تابعه",
+    trackTitle: "متابعة بلاغ", trackSub: "أدخل رمز المتابعة الذي حصلت عليه عند إرسال بلاغك.",
+    trackCode: "رمز المتابعة", trackCodePh: "مثال: 3F9A-1B2C", trackBtn: "تابع",
+    trackMine: "بلاغات أُرسلت من هذا الجهاز", trackChecking: "جارٍ التحقق…",
+    trackBadCode: "رمز المتابعة من 8 حروف وأرقام، مثل 3F9A-1B2C.",
+    trackNotFound: "لم نجد بلاغاً بهذا الرمز. تحقق منه وحاول مرة أخرى.",
+    trackErr: "تعذّر التحقق الآن. يرجى المحاولة بعد قليل.",
+    trackRate: "عمليات تحقق كثيرة خلال الساعة الماضية. يرجى المحاولة لاحقاً.",
+    stReceived: "تم الاستلام", stHandling: "قيد المعالجة", stResolved: "تمت المعالجة",
+    stReceivedBody: "وصل بلاغك إلى الفريق وسيطّلع عليه قريباً.",
+    stHandlingBody: "يعمل الفريق على معالجته الآن.",
+    stResolvedBody: "عالج الفريق البلاغ. شكراً لإبلاغك!",
+    trackStatus: "الحالة", trackSent: "أُرسل", trackTeam: "أُرسل إلى", trackPlace: "المكان",
+    resultCode: "رمز متابعة بلاغك", resultCodeHint: "احتفظ بهذا الرمز لمتابعة بلاغك لاحقاً. وهو محفوظ أيضاً على هذا الجهاز.",
+    trackThis: "تابع هذا البلاغ", copyCode: "نسخ", copied: "تم النسخ.",
+    // تسجيل دخول الفرق إلى اللوحة
+    dLoginTitle: "دخول الفرق", dLoginSub: "اللوحة مخصصة لفرق الاستجابة. اختر فريقك وأدخل كلمة المرور الخاصة به.",
+    dTeam: "الفريق", dTeamWaste: "فريق النفايات", dTeamWildlife: "فريق إنقاذ الحياة البرية", dTeamAuthority: "الجهة البيئية",
+    dTeamWasteSub: "بلاغات التلوث", dTeamWildlifeSub: "مشاهدات الحياة البرية", dTeamAuthoritySub: "كل البلاغات",
+    dPassword: "كلمة المرور", dLoginBtn: "دخول", dLogout: "خروج", dChecking: "جارٍ التحقق…",
+    dWrongPw: "كلمة المرور غير صحيحة لهذا الفريق.", dLoginRate: "محاولات كثيرة. يرجى الانتظار 15 دقيقة ثم المحاولة مجدداً.",
+    dLoginErr: "تعذّر تسجيل الدخول الآن. يرجى المحاولة مرة أخرى.", dLoginNoApi: "يتطلب الدخول الموقع المباشر أو `vercel dev`: هذا الخادم لا يوفّر واجهة برمجية.",
+    dLoginNotSet: "لم تُضبط حسابات الفرق على الخادم بعد (راجع ملف README).",
+    dLive: "مباشر", dCode: "رمز المتابعة", dSaveFail: "تعذّر حفظ الحالة. يرجى المحاولة مرة أخرى.",
+    dLoadFail: "تعذّر تحميل البلاغات المباشرة، لذا تظهر البلاغات التجريبية فقط.", dLoggedOut: "تم تسجيل الخروج.",
+    kindOtherPollution: "تلوث آخر", kindDolphin: "دلفين", kindBird: "طائر بحري", kindOtherWildlife: "حيوان آخر",
     // صفحة شارك معنا (المتطوعون). الأرقام والأنشطة بيانات تجريبية.
     getInvolved: "شارك معنا", volunteerPage: "شارك معنا",
     navOverview: "نظرة عامة", navJoin: "انضم",
@@ -728,6 +782,7 @@ function setUpForm(form) {
       return showError(ERROR_KEYS[data.error] || (res.status === 413 ? "errTooLarge" : "errGeneric"));
     }
     state.result = data;
+    if (data.saved && data.report && data.report.code) rememberReport(data.report.code, section);
     if (data.saved && data.report) reportMap.add(data.report);
     renderResult();
     resultBox.focus({ preventScroll: true });
@@ -777,8 +832,14 @@ function setUpForm(form) {
           el("p", { class: "result-summary" }, summaryOf(r)),
           el("div", { class: "result-team" }, el("span", {}, t.sentTo), el("strong", {}, teamName(r.team))),
           el("p", { class: "hint" }, t.simNote),
+          r.code && el("div", { class: "result-code" },
+            el("span", {}, t.resultCode),
+            el("strong", { dir: "ltr" }, prettyCode(r.code)),
+            el("button", { type: "button", class: "btn btn-line btn-xs", onclick: () => copyCode(r.code) }, t.copyCode),
+            el("p", { class: "hint" }, t.resultCodeHint)),
           el("div", { class: "result-actions" },
             el("button", { type: "button", class: "btn btn-primary", onclick: () => reportMap.focus(r.id) }, t.viewOnMap),
+            r.code && el("a", { class: "btn btn-line", href: `track.html?code=${r.code}` }, t.trackThis),
             el("button", { type: "button", class: "btn btn-line", onclick: () => { resetForm(); showForm(); form.scrollIntoView({ block: "start" }); } }, t.reportAnother))));
     } else {
       const a = data.analysis || {};
@@ -937,6 +998,117 @@ function reveal() {
     el.style.transitionDelay = (i % 3) * 90 + "ms";
     io.observe(el);
   }
+}
+
+// ---------------------------------------------------------------------
+// Report tracking. A report's tracking code is the first 8 characters of
+// its id (the API adds it as `code`). Codes of reports sent from this
+// device are kept in localStorage, so track.html can list them.
+// ---------------------------------------------------------------------
+const MINE = "cad_my_reports";
+const prettyCode = c => `${c.slice(0, 4)}-${c.slice(4)}`;
+function myReports() {
+  try { return (JSON.parse(localStorage.getItem(MINE)) || []).filter(r => r && /^[0-9A-F]{8}$/.test(r.code)); } catch (e) { return []; }
+}
+function rememberReport(code, section) {
+  const list = [{ code, section, at: Date.now() }, ...myReports().filter(r => r.code !== code)].slice(0, 20);
+  try { localStorage.setItem(MINE, JSON.stringify(list)); } catch (e) {}
+}
+function copyCode(code) {
+  const text = prettyCode(code);
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+    .then(() => say(STRINGS[lang].copied), () => {});
+}
+// The three steps a report goes through, from the table's status.
+const STEP_OF = { new: 0, in_progress: 1, cleared: 2 };
+const STEP_KEYS = ["stReceived", "stHandling", "stResolved"];
+
+const trackForm = document.querySelector("form[data-track]");
+if (trackForm) {
+  const input = trackForm.elements.code;
+  const error = trackForm.querySelector(".form-error");
+  const box = document.querySelector("[data-track-result]");
+  const mineBox = document.querySelector("[data-track-mine]");
+  const mineList = mineBox.querySelector("ul");
+  let shown = null, errKey = null, known = {};
+
+  function setError(key) {
+    errKey = key;
+    error.textContent = key ? STRINGS[lang][key] : "";
+    error.hidden = !key;
+  }
+  const fmtDate = iso => new Intl.DateTimeFormat(lang === "ar" ? "ar-AE" : "en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+
+  function card(r) {
+    const t = STRINGS[lang], step = STEP_OF[r.status] ?? 0;
+    const photo = /^https?:\/\//.test(r.photo_url || "") ? r.photo_url : null;
+    return el("div", { class: "result-card track-card" },
+      photo && el("img", { class: "result-photo", src: photo, alt: "" }),
+      el("div", { class: "result-body" },
+        el("p", { class: "result-kicker", dir: "ltr" }, prettyCode(r.code)),
+        el("h2", { class: "result-label" }, labelFor(r.section, r.category, r.condition)),
+        summaryOf(r) && el("p", { class: "result-summary" }, summaryOf(r)),
+        el("ol", { class: "track-steps", "aria-label": t.trackStatus },
+          ...STEP_KEYS.map((k, i) => el("li", { class: i < step ? "done" : i === step ? "now" : "", "aria-current": i === step ? "step" : false },
+            el("span", { class: "dot", "aria-hidden": "true" }), el("b", {}, t[k])))),
+        el("p", { class: "track-now" }, t[STEP_KEYS[step] + "Body"]),
+        el("dl", { class: "track-facts" },
+          el("dt", {}, t.trackSent), el("dd", {}, fmtDate(r.created_at)),
+          r.team && el("dt", {}, t.trackTeam), r.team && el("dd", {}, teamName(r.team)),
+          r.place_text && el("dt", {}, t.trackPlace), r.place_text && el("dd", {}, r.place_text)),
+        el("p", { class: "hint" }, t.simNote)));
+  }
+  function render() {
+    if (shown) box.replaceChildren(card(shown));
+    box.hidden = !shown;
+    const mine = myReports();
+    mineBox.hidden = !mine.length;
+    const t = STRINGS[lang];
+    mineList.replaceChildren(...mine.map(m => {
+      const r = known[m.code];
+      return el("li", {}, el("button", { type: "button", class: "row track-row", onclick: () => lookUp(m.code) },
+        el("b", { dir: "ltr" }, prettyCode(m.code)),
+        el("span", {}, r ? labelFor(r.section, r.category, r.condition) : t[m.section === "wildlife" ? "wildlifePage" : "pollutionPage"] || ""),
+        r && el("span", { class: `tag s-${{ new: "pending", in_progress: "review", cleared: "resolved" }[r.status] || "pending"}` }, t[STEP_KEYS[STEP_OF[r.status] ?? 0]])));
+    }));
+  }
+  async function fetchCodes(codes) {
+    const res = await fetch(`/api/track?codes=${codes.join(",")}`);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || res.status), { code: data.error });
+    for (const r of data.reports || []) known[r.code] = r;
+    return data.reports || [];
+  }
+  async function lookUp(raw) {
+    const code = String(raw || "").toUpperCase().replace(/^\s*CAD/, "").replace(/[^0-9A-F]/g, "");
+    setError(null);
+    if (code.length !== 8) { shown = null; render(); return setError("trackBadCode"); }
+    input.value = prettyCode(code);
+    const button = trackForm.querySelector("[type=submit]");
+    button.disabled = true;
+    try {
+      await fetchCodes([code]);
+      shown = known[code] || null;
+      if (!shown) setError("trackNotFound");
+      history.replaceState(null, "", `?code=${code}`);
+    } catch (e) {
+      shown = null;
+      setError(e.code === "rate_limited" ? "trackRate" : "trackErr");
+    } finally {
+      button.disabled = false;
+    }
+    render();
+    if (shown) box.focus();
+  }
+  trackForm.addEventListener("submit", e => { e.preventDefault(); lookUp(input.value); });
+  languageHooks.push(() => { setError(errKey); render(); });
+
+  const fromLink = new URLSearchParams(location.search).get("code");
+  render();
+  if (fromLink) lookUp(fromLink);
+  // Fill in the status of this device's reports in one call.
+  const mine = myReports().map(m => m.code).filter(c => c !== fromLink).slice(0, 10);
+  if (mine.length) fetchCodes(mine).then(render, () => {});
 }
 
 // ---------------------------------------------------------------------

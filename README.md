@@ -47,11 +47,15 @@ three things go wrong:
 2. **Detect:** AI identifies the issue and rates how serious it is. Anyone
    unsure what they found can pick "Not sure, let the AI decide".
 3. **Locate:** a pin on the map marks exactly where it is.
-4. **Respond:** the report is pinned on the public map and shown with the
-   team it is meant for (waste, wildlife rescue or the authority). Teams
-   follow reports on the dashboard, where a report's status moves from
-   Pending to Under review to Resolved.
-5. **Participate:** people find volunteering activities and sign up on the
+4. **Respond:** the report is pinned on the public map and goes to the
+   team it is meant for. Each response team (waste, wildlife rescue, the
+   environmental authority) logs in to the dashboard with its own
+   password, sees its own kind of report and moves it from Pending to
+   Under review to Resolved.
+5. **Track:** the reporter gets a tracking code when the report is sent
+   and can check its status at any time on the **Track a report** page
+   (Received, Being handled, Resolved).
+6. **Participate:** people find volunteering activities and sign up on the
    **Get Involved** page.
 
 ## What already exists, and how Clean Al Dhafra is different
@@ -69,8 +73,10 @@ Dhafra goes further with:
   animals that need help.
 - **AI photo analysis** that names the issue and rates how serious it is,
   so teams can deal with the most urgent reports first.
-- **A team dashboard** with reports, statistics and an interactive map in
-  one place.
+- **Report tracking:** every report gets a code, so the person who sent it
+  can see when it is received, being handled and resolved.
+- **A team dashboard**, with a login for each response team, holding
+  reports, statistics and an interactive map in one place.
 - **Volunteering built in**, through the Get Involved page.
 
 **iNaturalist** is a global science platform for documenting
@@ -98,9 +104,11 @@ community participation. In response we added:
 
 - a **Get Involved** button on the main page;
 - a **volunteering page** with activities (beach clean-up, marine life
-  monitoring, mangrove planting) and a sign-up form.
-
-Report tracking for the person who sent a report is on the roadmap below.
+  monitoring, mangrove planting) and a sign-up form;
+- **report tracking**: a tracking code for every report and a page to
+  check its status;
+- **team logins** for the dashboard, so only the response teams can see
+  and update the reports residents send.
 
 ## Expected Impact & Sustainability
 
@@ -117,12 +125,11 @@ volunteering activities, and continued platform development.
 
 ## Roadmap
 
-- Report tracking: let people follow what happens to the reports they sent
-- Shared backend for the dashboard, so reports are stored and routed
-  centrally instead of shown as demo data
-- Login and role-based access for each responsible team (waste, wildlife
-  rescue, authority)
-- Real email and notification alerts
+- Remove the demo sample reports from the dashboard once real reports
+  come in
+- Personal accounts for each team member, instead of one password per team
+- Real email and notification alerts, including a message to the reporter
+  when their report's status changes
 - A working volunteer sign-up that reaches the organisers
 - Team review of the AI's classification and severity before action is
   taken, with corrections that help improve accuracy
@@ -153,8 +160,13 @@ then open http://localhost:8000.
   real Al Dhafra places and why to volunteer; **Join** is a sign-up form.
   The numbers, activities and dates are demo data, and the form is a demo
   too: nothing is sent or saved. The page says so.
+- `track.html` - **Track a report**: enter a tracking code to see the
+  report's status (Received, Being handled, Resolved), with what the AI
+  found, when it was sent and the team. Reports sent from this device are
+  listed with their status. Linked from the main page, the report forms
+  and the card shown after sending.
 - `dashboard.html` - the team dashboard, linked from the main page's top
-  bar. Its views are **Overview** (headline numbers, recent reports, a
+  bar. It opens on a **team login** (see *Team logins* below). Its views are **Overview** (headline numbers, recent reports, a
   map and the reports trend), **Reports** (search, filter by type and
   status, open a report to change its status, add a report), **Map** (every
   report pinned on OpenStreetMap, with type and status filters; drag,
@@ -162,10 +174,13 @@ then open http://localhost:8000.
   the site that also answers questions about the reports, using an OpenAI
   model through `/api/ask`, see below) and
   **Settings**; the address ends in `#overview`, `#reports`, `#map`,
-  `#analytics`, `#ai` or `#settings`. It shows demo data: the sample
-  reports are generated the same way on every visit and dated relative to
-  today, and reports added or status changes are kept in the browser
-  (localStorage) only.
+  `#analytics`, `#ai` or `#settings`. It shows two kinds of report:
+  **live** reports that residents sent through the site (marked "Live";
+  loaded from `/api/team-reports`, and status changes are saved to the
+  database, so the reporter sees them when tracking), and demo sample
+  reports, generated the same way on every visit and dated relative to
+  today, whose added reports and status changes stay in the browser
+  (localStorage). Each team sees only its own kind of report.
 
 ## How reporting works
 
@@ -190,10 +205,42 @@ then open http://localhost:8000.
    photo goes to Supabase Storage and the report to the `reports` table.
    The page shows a card with what the AI found, the seriousness
    (Low / Medium / High), the summary in the current language, the team it
-   was sent to, and **View on map**, which opens that pin.
+   was sent to, the report's **tracking code** (also saved on the device)
+   and **View on map** and **Track this report** buttons.
 6. **Map** loads the latest 200 reports from `/api/reports` onto a Leaflet
    map with OpenStreetMap tiles. Pollution pins: red new, amber being
    cleaned, green cleared. Wildlife pins: blue sighting, red needs rescue.
+
+### Tracking codes
+
+A report's tracking code is the first 8 characters of its id, in
+capitals, shown as `3F9A-1B2C`. No extra column is needed: `/api/track`
+finds the report with a range query on the id. The tracking page shows
+only what the public map already shows, plus the status. Statuses in the
+table (`new`, `in_progress`, `cleared`) read as Received, Being handled
+and Resolved on the tracking page, and Pending, Under review and
+Resolved on the dashboard.
+
+### Team logins
+
+The dashboard has three logins, each with its own password:
+
+| Team | Sees and updates | Password variable |
+|------|------------------|-------------------|
+| Waste team | Pollution reports | `TEAM_PASSWORD_WASTE` |
+| Wildlife rescue team | Wildlife sightings | `TEAM_PASSWORD_WILDLIFE` |
+| Environmental authority | Everything | `TEAM_PASSWORD_AUTHORITY` |
+
+A successful login sets a signed, HttpOnly cookie (signed with
+`AUTH_SECRET`) that lasts 12 hours; **Log out** is on the Overview and in
+Settings. The server checks the cookie on every team request, and a team
+can only read or change its own kind of report. Each IP may try 10
+passwords in 15 minutes. Changing `AUTH_SECRET` logs every team out;
+changing a password stops new logins with the old one.
+
+The page itself (`dashboard.html` and its script) is a static file that
+anyone could download, but it holds only the demo samples: live reports,
+status changes and Ask AI all need the login.
 
 ### API
 
@@ -205,7 +252,15 @@ then open http://localhost:8000.
   `{ error: "<code>" }` and the page turns them into plain words.
 - `GET /api/reports?section=pollution|wildlife` - `{ reports: [...] }`,
   newest first.
-- `POST /api/ask` - JSON body `{ question, lang, history, context }` from
+- `GET /api/track?codes=3F9A1B2C,...` - up to 10 tracking codes;
+  `{ reports: [...] }` with the code, section, status and what the map
+  shows. Each IP may look up 60 times an hour.
+- `GET|POST|DELETE /api/team` - who is logged in (401 if nobody), log in
+  with `{ team, password }`, log out.
+- `GET /api/team-reports` - the logged-in team's live reports (latest
+  300). `PATCH /api/team-reports` with `{ id, status }` changes a report's
+  status (`new`, `in_progress` or `cleared`).
+- `POST /api/ask` - teams only. JSON body `{ question, lang, history, context }` from
   the dashboard's Ask AI. `context` is a summary of the reports the
   dashboard shows (counts by type, status, kind and place for the last 7
   and 30 days and the 30 before, plus the latest 40 reports); `history` is
@@ -214,7 +269,7 @@ then open http://localhost:8000.
   browser instead and says so (this is also what happens on a plain local
   server, which has no `/api`).
 
-Ask AI protection: bodies over 64 KB and calls from other websites
+Ask AI protection: only logged-in teams may ask, bodies over 64 KB and calls from other websites
 (another `Origin`) are refused, questions are cut to 500 characters, and
 each IP may ask 40 questions an hour (kept in memory like the report
 limit below). The endpoint is still public, so anyone who finds it can
@@ -245,8 +300,9 @@ why the browser keeps photos under 3 MB.
    **service_role** (or **secret**) key. Never put that key in the
    browser or in git.
 
-To mark progress on a pollution report, change its `status` in the table
-editor to `in_progress` (amber) or `cleared` (green).
+Teams mark progress on the dashboard (see *Team logins*). It can also be
+done in the table editor: set `status` to `in_progress` (amber on the
+map) or `cleared` (green).
 
 ### 2. Vercel environment variables
 
@@ -259,6 +315,10 @@ Production and Preview:
 | `OPENAI_MODEL` | Optional; defaults to `gpt-5.5` |
 | `SUPABASE_URL` | e.g. `https://abcd1234.supabase.co` |
 | `SUPABASE_SERVICE_ROLE_KEY` | The service_role / secret key |
+| `TEAM_PASSWORD_WASTE` | Dashboard password for the waste team |
+| `TEAM_PASSWORD_WILDLIFE` | Dashboard password for the wildlife rescue team |
+| `TEAM_PASSWORD_AUTHORITY` | Dashboard password for the environmental authority |
+| `AUTH_SECRET` | A random string of at least 32 characters that signs the login cookie |
 
 Redeploy after adding them. The keys are only read by the functions in
 `api/`; they are never sent to the browser.
@@ -297,8 +357,10 @@ and open http://localhost:3000.
   dead, or rated 3, to "Wildlife rescue team"; a healthy sighting to the
   "Marine wildlife log". These are names on the screen only: no message,
   email or alert goes anywhere, and no real government body is named.
-- Report status (new, being cleaned, cleared) only changes when someone
-  edits it in Supabase.
+- The dashboard mixes live reports with demo sample reports (see
+  *Pages*); only live reports' status changes are saved for everyone.
+- The team names on the dashboard logins are examples, not real
+  government bodies.
 
 ## AI tools used
 
@@ -336,9 +398,10 @@ to production, and a push to any other branch gets a preview deployment.
 index.html        Main page
 pollution.html    Pollution section: Home, Report and Map views
 wildlife.html     Wildlife section: Home, Report and Map views
+track.html        Track a report by its tracking code
 volunteer.html    Get Involved: Overview and Join (sign-up) views
-dashboard.html    Team dashboard: Overview, Reports, Map, Analytics,
-                  Ask AI and Settings views
+dashboard.html    Team dashboard behind a team login: Overview, Reports,
+                  Map, Analytics, Ask AI and Settings views
 favicon.svg       Tab icon (the logo mark)
 vercel.json       Function time limits
 .env.example      The environment variables, empty
@@ -346,7 +409,11 @@ api/
   report.js       POST /api/report: check, analyse, route, save
   reports.js      GET /api/reports: latest reports for the map
   ask.js          POST /api/ask: dashboard questions answered by the AI
-  _lib/           Shared code (OpenAI, Supabase, image checks, rules);
+  track.js        GET /api/track: report status by tracking code
+  team.js         /api/team: team login, logout and who is logged in
+  team-reports.js /api/team-reports: a team's live reports and status changes
+  _lib/           Shared code (OpenAI, Supabase, image checks, rules,
+                  team logins);
                   the underscore keeps Vercel from serving these as routes
 supabase/
   schema.sql      reports table, row level security, photo bucket

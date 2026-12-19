@@ -53,6 +53,11 @@ const KINDS = {
   oryx: { type: "wildlife", name: "kindOryx", img: "oryx.jpg", hab: ["oryx"], w: 1, samples: [
     { en: ["Arabian oryx herd", "A small herd of Arabian oryx grazing near the dunes."], ar: ["قطيع من المها العربي", "قطيع صغير من المها العربي يرعى قرب الكثبان."] },
   ] },
+  // Kinds that only live reports use (w: 0, so no samples are made).
+  otherPollution: { type: "pollution", name: "kindOtherPollution", img: "pollution.jpg", hab: [], w: 0, samples: [] },
+  dolphin: { type: "wildlife", name: "kindDolphin", img: "wildlife.jpg", hab: [], w: 0, samples: [] },
+  bird: { type: "wildlife", name: "kindBird", img: "flamingo.jpg", hab: [], w: 0, samples: [] },
+  otherWildlife: { type: "wildlife", name: "kindOtherWildlife", img: "wildlife.jpg", hab: [], w: 0, samples: [] },
 };
 const STATUSES = ["pending", "review", "resolved"];
 const STATUS_KEY = { pending: "sPending", review: "sReview", resolved: "sResolved" };
@@ -93,7 +98,42 @@ try { Object.assign(saved, JSON.parse(localStorage.getItem(STORE)) || {}); } cat
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} };
 
 let BASE = sampleReports();
-const all = () => [...saved.added, ...BASE].map(r => ({ ...r, status: saved.status[r.id] || r.status })).sort((a, b) => b.ts - a.ts);
+
+// ---------- Live reports and the logged-in team ----------
+// Reports residents sent through the site come from /api/team-reports,
+// only of the team's own kinds; the sample reports are filtered the same
+// way. A live report's status is saved in the database (the table's
+// new / in_progress / cleared), so the resident sees it when tracking.
+let TEAM = null; // { team, sections } once logged in
+let LIVE = [];
+const FROM_DB = { new: "pending", in_progress: "review", cleared: "resolved" };
+const TO_DB = { pending: "new", review: "in_progress", resolved: "cleared" };
+const LIVE_KIND = {
+  pollution: { plastic: "plastic", oil: "oil", dumping: "dumping", other: "otherPollution" },
+  wildlife: { turtle: "turtle", dugong: "dugong", dolphin: "dolphin", bird: "bird", other: "otherWildlife" },
+};
+// The nearest known place, so places and analytics count live reports too.
+function nearestPlace(lat, lng) {
+  let best = PLACES[0], d = Infinity;
+  for (const p of PLACES) {
+    const dd = (p.at[0] - lat) ** 2 + ((p.at[1] - lng) * Math.cos(lat * Math.PI / 180)) ** 2;
+    if (dd < d) { d = dd; best = p; }
+  }
+  return best.id;
+}
+function fromLive(x) {
+  const type = x.section === "wildlife" ? "wildlife" : "pollution";
+  return { id: "live-" + x.id, uuid: x.id, live: true, code: x.code, type,
+    kind: LIVE_KIND[type][x.category] || LIVE_KIND[type].other,
+    place: nearestPlace(x.lat, x.lng), placeText: x.place_text || "",
+    status: FROM_DB[x.status] || "pending", ts: Date.parse(x.created_at) || Date.now(),
+    lat: x.lat, lng: x.lng, photo: /^https?:\/\//.test(x.photo_url || "") ? x.photo_url : null,
+    summary: { en: x.summary_en || x.summary_ar || "", ar: x.summary_ar || x.summary_en || "" },
+    details: x.details || "", severity: x.severity };
+}
+const forTeam = r => !TEAM || TEAM.sections.includes(r.type);
+const all = () => [...LIVE, ...[...saved.added, ...BASE].map(r => ({ ...r, status: saved.status[r.id] || r.status }))]
+  .filter(forTeam).sort((a, b) => b.ts - a.ts);
 const byId = id => all().find(r => r.id === id);
 
 // ---------- Helpers ----------
@@ -101,9 +141,11 @@ const T = () => STRINGS[lang];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const locale = () => lang === "ar" ? "ar-u-nu-latn" : "en-GB";
-const title = r => r.title ?? KINDS[r.kind].samples[r.sample][lang][0];
-const desc = r => r.desc ?? KINDS[r.kind].samples[r.sample][lang][1];
-const placeName = r => placeById[r.place][lang];
+const title = r => r.live ? (r.summary[lang] || T()[KINDS[r.kind].name]) : r.title ?? KINDS[r.kind].samples[r.sample][lang][0];
+const desc = r => r.live ? (r.details || r.summary[lang] || "") : r.desc ?? KINDS[r.kind].samples[r.sample][lang][1];
+const placeName = r => r.placeText || placeById[r.place][lang];
+const photo = r => r.photo || IMG(KINDS[r.kind].img);
+const liveTag = r => r.live ? `<span class="tag live">${esc(T().dLive)}</span>` : "";
 const kindName = k => T()[KINDS[k].name];
 function ago(ts) {
   const m = Math.round((Date.now() - ts) / 60000), f = new Intl.RelativeTimeFormat(locale(), { numeric: "auto", style: "short" });
@@ -135,7 +177,8 @@ function renderKpis() {
     ["pending", R.filter(r => r.status === "pending").length, t.kPendingSub, t.kPending, "#D64545"],
     ["resolved", res(30), t.kLast30, t.kResolved, "#0B4A8B"],
   ];
-  $("#kpis").innerHTML = cards.map(([k, v, sub, label, c]) =>
+  // A team that sees one kind of report gets no card for the other kind.
+  $("#kpis").innerHTML = cards.filter(([k]) => !TYPE_KEY[k] || TEAM.sections.includes(k)).map(([k, v, sub, label, c]) =>
     `<button class="kpi" type="button" data-kpi="${k}"><span class="ico" style="background:${c}">${svg(ICON[k])}</span><span><b>${v}</b><span class="k-l">${esc(label)}</span><small>${esc(sub)}</small></span></button>`).join("");
 }
 $("#kpis").addEventListener("click", e => {
@@ -147,7 +190,7 @@ $("#kpis").addEventListener("click", e => {
   location.hash = "#reports";
 });
 
-const rowHtml = r => `<li><button class="row" type="button" data-open="${r.id}"><img class="thumb" src="${IMG(KINDS[r.kind].img)}" alt="" loading="lazy"><span class="g"><b>${esc(title(r))}</b><small>${esc(placeName(r))} · ${esc(kindName(r.kind))}</small></span><span class="r">${tag(r.status)}<small>${esc(ago(r.ts))}</small></span></button></li>`;
+const rowHtml = r => `<li><button class="row" type="button" data-open="${r.id}"><img class="thumb" src="${esc(photo(r))}" alt="" loading="lazy"><span class="g"><b>${esc(title(r))}${liveTag(r)}</b><small>${esc(placeName(r))} · ${esc(kindName(r.kind))}</small></span><span class="r">${tag(r.status)}<small>${esc(ago(r.ts))}</small></span></button></li>`;
 function renderRecent() { $("#recent").innerHTML = all().slice(0, 4).map(rowHtml).join(""); }
 
 // ---------- Reports list ----------
@@ -156,7 +199,7 @@ function chipsHtml(items, current, attr) {
 }
 function renderList() {
   const t = T(), R = all(), q = F.q.trim().toLowerCase();
-  $("#typeChips").innerHTML = chipsHtml([["all", t.dAll], ["pollution", t.tPollution], ["wildlife", t.tWildlife]], F.type, "type");
+  $("#typeChips").innerHTML = TEAM.sections.length > 1 ? chipsHtml([["all", t.dAll], ["pollution", t.tPollution], ["wildlife", t.tWildlife]], F.type, "type") : "";
   $("#statusChips").innerHTML = chipsHtml([["all", t.dAll], ...STATUSES.map(s => [s, t[STATUS_KEY[s]], s])], F.status, "status");
   const list = R.filter(r => (F.type === "all" || r.type === F.type) && (F.status === "all" || r.status === F.status) &&
     (!q || [title(r), placeName(r), kindName(r.kind), placeById[r.place].en, placeById[r.place].ar].join(" ").toLowerCase().includes(q)));
@@ -177,15 +220,29 @@ document.addEventListener("click", e => {
 function openReport(id) {
   const r = byId(id), t = T();
   if (!r) return;
-  sheet.innerHTML = `<img class="sheet-img" src="${IMG(KINDS[r.kind].img)}" alt="">
+  sheet.innerHTML = `<img class="sheet-img" src="${esc(photo(r))}" alt="">
     <button class="x" type="button" data-close aria-label="${esc(t.dClose)}">${svg(ICON.close)}</button>
     <div class="sheet-body"><h2>${esc(title(r))}</h2>
     <p class="meta">${esc(placeName(r))} · ${esc(t[TYPE_KEY[r.type]])} · ${esc(kindName(r.kind))} · ${esc(ago(r.ts))}</p>
     <p class="desc">${esc(desc(r))}</p>
+    ${r.live && r.code ? `<p class="meta">${esc(t.dCode)}: <b class="sheet-code" dir="ltr">${esc(r.code.slice(0, 4) + "-" + r.code.slice(4))}</b>${liveTag(r)}</p>` : ""}
     <form class="form" method="dialog"><label class="field"><span>${esc(t.dStatus)}</span><select name="status">${STATUSES.map(s => `<option value="${s}"${s === r.status ? " selected" : ""}>${esc(t[STATUS_KEY[s]])}</option>`).join("")}</select></label>
     <div class="acts"><button class="btn btn-line" type="button" data-locate-report="${r.id}">${esc(t.dLocate)}</button><button class="btn btn-primary btn-sm" type="submit">${esc(t.dSave)}</button></div></form></div>`;
-  sheet.querySelector("form").addEventListener("submit", e => {
+  sheet.querySelector("form").addEventListener("submit", async e => {
     const s = e.target.status.value;
+    if (r.live) {
+      if (s === r.status) return say(t.dStatusSaved);
+      try {
+        const res = await fetch("/api/team-reports", { method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: r.uuid, status: TO_DB[s] }) });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) return lock();
+        if (!res.ok || !data.report) throw new Error(data.error || res.status);
+        LIVE = LIVE.map(x => x.id === r.id ? fromLive(data.report) : x);
+        refresh(); say(t.dStatusSaved);
+      } catch (err) { say(t.dSaveFail); }
+      return;
+    }
     if (s !== r.status) {
       saved.status[r.id] = s;
       const own = saved.added.find(x => x.id === r.id);
@@ -254,7 +311,7 @@ function makeMap(id) {
 }
 function popupHtml(r) {
   const t = T();
-  return `<div class="pop" dir="${lang === "ar" ? "rtl" : "ltr"}"><img src="${IMG(KINDS[r.kind].img)}" alt=""><div><b>${esc(title(r))}</b><small>${esc(placeName(r))} · ${esc(ago(r.ts))}</small>${tag(r.status)}<br><a class="more" href="#" data-open="${r.id}">${esc(t.dOpen)}${svg(ICON.arrow, "ic flip")}</a></div></div>`;
+  return `<div class="pop" dir="${lang === "ar" ? "rtl" : "ltr"}"><img src="${esc(photo(r))}" alt=""><div><b>${esc(title(r))}</b><small>${esc(placeName(r))} · ${esc(ago(r.ts))}</small>${tag(r.status)}<br><a class="more" href="#" data-open="${r.id}">${esc(t.dOpen)}${svg(ICON.arrow, "ic flip")}</a></div></div>`;
 }
 function drawMarkers(m, list) {
   m.layer.clearLayers(); m.markers = {};
@@ -515,6 +572,7 @@ function current() {
   return document.querySelector(`[data-view="${CSS.escape(v)}"]`) ? v : "overview";
 }
 function refresh() {
+  if (!TEAM) return;
   const v = current();
   if (v === "overview") { renderKpis(); renderRecent(); renderCharts(); showOverviewMap(); }
   else if (v === "reports") renderList();
@@ -528,4 +586,86 @@ document.addEventListener("languagechange", () => {
   refresh();
   // Popups and pins on a map that is not shown are redrawn when it is.
 });
-refresh();
+
+// ---------- Team login ----------
+const gate = $("#gate"), loginForm = $("#loginForm"), loginError = loginForm.querySelector(".form-error");
+let loginErrKey = null;
+const TEAM_NAME = { waste: "dTeamWaste", wildlife: "dTeamWildlife", authority: "dTeamAuthority" };
+function setLoginError(key) {
+  loginErrKey = key;
+  loginError.textContent = key ? T()[key] : "";
+  loginError.hidden = !key;
+}
+function showTeamName() {
+  for (const node of document.querySelectorAll("[data-team-name]")) node.textContent = TEAM ? T()[TEAM_NAME[TEAM.team]] : "";
+}
+function lock() {
+  TEAM = null; LIVE = [];
+  document.body.classList.remove("authed");
+  if (sheet.open) sheet.close();
+  gate.hidden = false;
+  showTeamName();
+}
+async function loadLive() {
+  try {
+    const res = await fetch("/api/team-reports");
+    if (res.status === 401) return lock();
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    LIVE = (data.reports || []).map(fromLive);
+  } catch (e) {
+    LIVE = [];
+    say(T().dLoadFail);
+  }
+  refresh();
+}
+function unlock(team) {
+  TEAM = team;
+  gate.hidden = true;
+  setLoginError(null);
+  document.body.classList.add("authed");
+  showTeamName();
+  // The type filters start on "all", which for one team is its own kind.
+  refresh();
+  loadLive();
+}
+loginForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const button = loginForm.querySelector("[type=submit]");
+  setLoginError(null);
+  if (!loginForm.password.value) { loginForm.password.focus(); return; }
+  button.disabled = true;
+  try {
+    const res = await fetch("/api/team", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ team: loginForm.team.value, password: loginForm.password.value }) });
+    const data = await res.json().catch(() => null);
+    if (!data) setLoginError("dLoginNoApi");
+    else if (res.ok) { loginForm.password.value = ""; unlock(data); }
+    else setLoginError({ wrong_password: "dWrongPw", rate_limited: "dLoginRate", not_configured: "dLoginNotSet" }[data.error] || "dLoginErr");
+  } catch (err) {
+    setLoginError("dLoginErr");
+  } finally {
+    button.disabled = false;
+  }
+});
+document.addEventListener("click", async e => {
+  if (!e.target.closest("[data-logout]")) return;
+  try { await fetch("/api/team", { method: "DELETE" }); } catch (err) {}
+  lock(); say(T().dLoggedOut);
+  loginForm.password.focus();
+});
+document.addEventListener("languagechange", () => { setLoginError(loginErrKey); showTeamName(); });
+
+// On opening the page: already logged in? Otherwise show the login form.
+(async () => {
+  try {
+    const res = await fetch("/api/team");
+    const data = await res.json().catch(() => null);
+    if (res.ok && data) return unlock(data);
+    lock();
+    if (!data) setLoginError("dLoginNoApi");
+    else if (data.error === "not_configured") setLoginError("dLoginNotSet");
+  } catch (e) {
+    lock(); setLoginError("dLoginNoApi");
+  }
+})();

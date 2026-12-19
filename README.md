@@ -62,6 +62,13 @@ three things go wrong:
 6. **Participate:** people find volunteering activities and sign up on the
    **Get Involved** page.
 
+### System overview
+
+![Clean Al Dhafra system overview: residents use the web platform for
+pollution reporting, marine life watch and volunteering; reports reach the
+environmental management dashboard with its reports overview, map,
+analytics and AI assistant](docs/system-overview.png)
+
 ## What already exists, and how Clean Al Dhafra is different
 
 Two existing apps are close to what we do. Each does its own job well, and
@@ -424,6 +431,7 @@ api/
                   the underscore keeps Vercel from serving these as routes
 docs/
   clean-al-dhafra-demo.mp4  Demo video of the live site
+  system-overview.png       System overview diagram
 supabase/
   schema.sql      reports table, row level security, photo bucket
 assets/

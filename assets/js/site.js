@@ -4,7 +4,7 @@ const STRINGS = {
     appTitle: "Clean Al Dhafra",
     brandTwoLines: "Clean\nAl Dhafra",
     navHome: "Home", navReport: "Report", navMap: "Map",
-    login: "Login",
+    login: "Team login",
     otherLanguage: "العربية", languageTooltip: "Switch to Arabic",
     toDark: "Switch to dark theme", toLight: "Switch to light theme",
     heroTagline: "Together for a Cleaner,\nGreener Tomorrow",
@@ -220,7 +220,7 @@ const STRINGS = {
     appTitle: "الظفرة النظيفة",
     brandTwoLines: "الظفرة\nالنظيفة",
     navHome: "الرئيسية", navReport: "الإبلاغ", navMap: "الخريطة",
-    login: "تسجيل الدخول",
+    login: "دخول الفرق",
     otherLanguage: "English", languageTooltip: "التبديل إلى الإنجليزية",
     toDark: "التبديل إلى المظهر الداكن", toLight: "التبديل إلى المظهر الفاتح",
     heroTagline: "معاً من أجل غدٍ أنظف\nوأكثر اخضراراً",
@@ -327,7 +327,7 @@ const STRINGS = {
     choose: "اختر…",
     // لوحة الفريق
     dashPage: "لوحة الفريق", dashLink: "لوحة الفريق",
-    dNavOverview: "نظرة عامة", dNavReports: "البلاغات", dNavMap: "الخريطة", dNavAnalytics: "التحليلات", dNavAi: "اسأل الذكاء الاصطناعي", dNavAiTab: "المساعد", dNavSettings: "الإعدادات",
+    dNavOverview: "نظرة عامة", dNavReports: "البلاغات", dNavMap: "الخريطة", dNavAnalytics: "التحليلات", dNavAi: "اسأل الذكاء", dNavAiTab: "المساعد", dNavSettings: "الإعدادات",
     dOverviewTitle: "نظرة عامة على البيئة", dOverviewSub: "البلاغات من أنحاء الظفرة في لمحة واحدة.",
     dDemoNote: "البلاغات المعلَّمة بـ«مباشر» أرسلها السكان: تُحفظ تغييرات حالتها ويراها صاحب البلاغ عند المتابعة. أما البقية فبلاغات تجريبية، وتبقى تغييراتها على هذا الجهاز فقط.",
     kPollution: "بلاغات التلوث", kWildlife: "مشاهدات الحياة البرية", kPending: "بانتظار المراجعة", kResolved: "تمت معالجتها",
@@ -372,7 +372,7 @@ const STRINGS = {
     // متابعة البلاغ ورمز البلاغ بعد الإرسال
     trackPage: "متابعة بلاغ", trackLink: "متابعة بلاغ", stepsTrack: "أرسلت بلاغاً؟ تابعه",
     trackTitle: "متابعة بلاغ", trackSub: "أدخل رمز المتابعة الذي حصلت عليه عند إرسال بلاغك.",
-    trackCode: "رمز المتابعة", trackCodePh: "مثال: 3F9A-1B2C", trackBtn: "تابع",
+    trackCode: "رمز المتابعة", trackCodePh: "3F9A-1B2C", trackBtn: "تابع",
     trackMine: "بلاغات أُرسلت من هذا الجهاز", trackChecking: "جارٍ التحقق…",
     trackBadCode: "رمز المتابعة من 8 حروف وأرقام، مثل 3F9A-1B2C.",
     trackNotFound: "لم نجد بلاغاً بهذا الرمز. تحقق منه وحاول مرة أخرى.",
@@ -924,7 +924,9 @@ const reportMap = (() => {
     const m = pendingFocus && markers.get(pendingFocus);
     if (!m) return;
     pendingFocus = null;
-    map.setView(m.getLatLng(), Math.max(map.getZoom(), 15));
+    // Without animation, so the popup can pan the map to fit once it opens
+    // (during a zoom animation it is clipped at the top of the map).
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: false });
     m.openPopup();
   }
   function init() {

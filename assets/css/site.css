@@ -87,6 +87,9 @@
 html[lang=ar]{font-size:108%}
 *{box-sizing:border-box}
 body{margin:0;font:400 1rem/1.5 var(--sans);color:var(--text);background:linear-gradient(var(--bg),var(--sky)) var(--sky);-webkit-font-smoothing:antialiased}
+/* Short pages keep the footer at the bottom of the window. */
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
 h1,h2,h3,p{margin:0}
 img{display:block}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -121,7 +124,7 @@ a{color:inherit;text-decoration:none}
 .links{display:flex;align-items:center;gap:4px;margin-inline-end:12px}
 /* Pushes what follows to the far end of the bar. */
 .push{margin-inline-start:auto}
-.nl{display:inline-flex;padding:14px 12px 8px;border-radius:999px;color:var(--ink);font-size:.9375rem;font-weight:500;transition:background-color .15s}
+.nl{display:inline-flex;white-space:nowrap;padding:14px 12px 8px;border-radius:999px;color:var(--ink);font-size:.9375rem;font-weight:500;transition:background-color .15s}
 .nl:hover{background:var(--hover)}
 .nl>span{display:inline-flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:2.5px solid transparent}
 .nl[aria-current=page]>span{border-color:var(--link)}
@@ -136,7 +139,7 @@ a{color:inherit;text-decoration:none}
 .lang{background:var(--pill);color:var(--pill-ink);padding:12px 20px;font-size:.9375rem;font-weight:700}
 .login{background:var(--fill);color:#fff;padding:13px 26px;font-size:.875rem;margin-inline-start:8px}
 /* "Main page" button on the section pages */
-.mainbtn{color:var(--ink);margin-inline-end:16px}
+.mainbtn{color:var(--ink);margin-inline-end:16px;white-space:nowrap}
 @media (max-width:959px){
   .links,.login{display:none}
   /* The theme and language buttons sit together at the far end. */
@@ -147,7 +150,7 @@ a{color:inherit;text-decoration:none}
 /* On phones the section pages show only the logo mark, so the Main page
    button and the language button fit beside it. */
 @media (max-width:479px){.mainbtn~.logo>span:last-child{display:none}}
-@media (max-width:359px){.mainbtn .lbl{display:none}}
+@media (max-width:399px){.mainbtn .lbl{display:none}}
 @media (max-width:699px){
   .mark{width:40px;height:40px}
   .mark .leaf{width:25px;height:25px;margin-left:-12.5px}
@@ -634,3 +637,5 @@ footer{margin-top:32px}
 .sheet-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em}
 main>.gate,main>.track-wrap{margin-top:40px}
 .dash:not(.authed) .themebtn{margin-inline-start:auto}
+/* Dashboard menu on mid-width screens (longest in Arabic): tighter links, logo mark only. */
+@media (min-width:960px) and (max-width:1199px){.dash .nl{padding-inline:7px}.dash .links{margin-inline-end:6px}.dash .logo [data-t=brandTwoLines]{display:none}}

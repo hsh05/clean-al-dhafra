@@ -429,4 +429,4 @@ assets/
   images/         Photos - see assets/images/README.md
 ```
 
-Search, Login and Learn More still show a "coming soon" message.
+"Team login" on the home page opens the dashboard login, and "Learn More" opens the Get Involved page.

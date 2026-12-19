@@ -69,6 +69,11 @@ pollution reporting, marine life watch and volunteering; reports reach the
 environmental management dashboard with its reports overview, map,
 analytics and AI assistant](docs/system-overview.png)
 
+The two orange review steps are planned and not built yet: today the AI's
+result goes straight to the dashboard, where teams update the status, and
+the AI assistant's answers are shown without a review step (see
+*Roadmap*).
+
 ## What already exists, and how Clean Al Dhafra is different
 
 Two existing apps are close to what we do. Each does its own job well, and

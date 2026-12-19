@@ -2,6 +2,10 @@
 
 **Live site:** https://clean-al-dhafra.vercel.app
 
+**Demo video:** [docs/clean-al-dhafra-demo.mp4](docs/clean-al-dhafra-demo.mp4) (2:58,
+recorded on the live site: a litter report, a stranded turtle sent to the
+wildlife rescue team, tracking, and volunteering)
+
 An AI-powered environmental protection platform for Al Dhafra's coastline
 (Al Mirfa and surrounding beaches): report pollution, log marine wildlife
 sightings, and connect residents with conservation teams.
@@ -418,6 +422,8 @@ api/
   _lib/           Shared code (OpenAI, Supabase, image checks, rules,
                   team logins);
                   the underscore keeps Vercel from serving these as routes
+docs/
+  clean-al-dhafra-demo.mp4  Demo video of the live site
 supabase/
   schema.sql      reports table, row level security, photo bucket
 assets/

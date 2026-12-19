@@ -50,6 +50,50 @@ async function listReports(cfg, section, limit) {
   return r.json();
 }
 
+const TEAM_FIELDS = PUBLIC_FIELDS + ",section,details,user_type";
+
+async function listForTeam(cfg, sections, limit) {
+  const q = `section=in.(${sections.map(encodeURIComponent).join(",")})&select=${TEAM_FIELDS}&order=created_at.desc&limit=${limit}`;
+  const r = await fetch(`${cfg.url}/rest/v1/reports?${q}`, { headers: headers(cfg, {}) });
+  if (!r.ok) throw new Error(`select ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  return r.json();
+}
+
+// Changes the status of one report, only if it is of one of `sections`.
+// Answers the updated row, or null when no such report.
+async function updateStatus(cfg, id, sections, status) {
+  const q = `id=eq.${encodeURIComponent(id)}&section=in.(${sections.map(encodeURIComponent).join(",")})&select=${TEAM_FIELDS}`;
+  const r = await fetch(`${cfg.url}/rest/v1/reports?${q}`, {
+    method: "PATCH",
+    headers: headers(cfg, { "Content-Type": "application/json", Prefer: "return=representation" }),
+    body: JSON.stringify({ status }),
+  });
+  if (!r.ok) throw new Error(`update ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const rows = await r.json();
+  return rows[0] || null;
+}
+
+// A tracking code is the first 8 hex characters of the report's id,
+// written in capitals; spaces, dashes and a "CAD" prefix are ignored.
+const codeOf = id => String(id || "").replace(/-/g, "").slice(0, 8).toUpperCase();
+function normalizeCode(v) {
+  const c = String(v || "").toUpperCase().replace(/^\s*CAD/, "").replace(/[^0-9A-F]/g, "");
+  return c.length === 8 ? c : null;
+}
+
+// Finds reports by code: every id starting with those 8 characters lies
+// between xxxxxxxx-0000-... and xxxxxxxx-ffff-..., so this is a range
+// query on the id, with no extra column needed.
+async function findByCodes(cfg, codes) {
+  const lo = c => `${c.toLowerCase()}-0000-0000-0000-000000000000`;
+  const hi = c => `${c.toLowerCase()}-ffff-ffff-ffff-ffffffffffff`;
+  const or = codes.map(c => `and(id.gte.${lo(c)},id.lte.${hi(c)})`).join(",");
+  const q = `or=(${or})&select=${PUBLIC_FIELDS},section&order=created_at.desc&limit=20`;
+  const r = await fetch(`${cfg.url}/rest/v1/reports?${q}`, { headers: headers(cfg, {}) });
+  if (!r.ok) throw new Error(`select ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  return r.json();
+}
+
 // The API answers with plain field names (category, condition) rather
 // than the table's ai_ prefixed columns.
 function toPublic(row) {
@@ -61,4 +105,15 @@ function toPublic(row) {
   };
 }
 
-module.exports = { config, uploadPhoto, insertReport, listReports, toPublic };
+// For tracking: what the public map shows, plus the code and section.
+function toTracked(row) {
+  return { ...toPublic(row), code: codeOf(row.id), section: row.section };
+}
+
+// For the team dashboard: also the resident's own notes and choices.
+function toTeam(row) {
+  return { ...toTracked(row), details: row.details, user_type: row.user_type };
+}
+
+module.exports = { config, uploadPhoto, insertReport, listReports, listForTeam, updateStatus,
+  findByCodes, normalizeCode, codeOf, toPublic, toTracked, toTeam };

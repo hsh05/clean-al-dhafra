@@ -6,6 +6,7 @@
 
 const { readBody, send, clientIp } = require("./_lib/http");
 const { askAboutReports, clip } = require("./_lib/openai");
+const auth = require("./_lib/auth");
 
 const MAX_BODY = 64 * 1024;
 
@@ -38,6 +39,8 @@ module.exports = async function handler(req, res) {
     return send(res, 405, { error: "method_not_allowed" });
   }
   if (!sameSite(req)) return send(res, 403, { error: "forbidden" });
+  // Ask AI is part of the team dashboard: teams only.
+  if (!auth.teamOf(req)) return send(res, 401, { error: "login_required" });
 
   let body;
   try {

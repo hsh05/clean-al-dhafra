@@ -39,11 +39,32 @@
 </header>
 
 <main>
+  <!-- Team login: shown until a team logs in (see api/team.js) -->
+  <section class="wrap gate" id="gate" hidden>
+    <div class="panel">
+      <h1 class="section-title" data-t="dLoginTitle">Team login</h1>
+      <p class="section-sub" data-t="dLoginSub">The dashboard is for the response teams. Choose your team and enter its password.</p>
+      <form class="form" id="loginForm" novalidate>
+        <fieldset class="field choice"><legend data-t="dTeam">Team</legend>
+          <div class="team-pick">
+            <label><input type="radio" name="team" value="waste" checked><span><b data-t="dTeamWaste">Waste team</b><small data-t="dTeamWasteSub">Pollution reports</small></span></label>
+            <label><input type="radio" name="team" value="wildlife"><span><b data-t="dTeamWildlife">Wildlife rescue team</b><small data-t="dTeamWildlifeSub">Wildlife sightings</small></span></label>
+            <label><input type="radio" name="team" value="authority"><span><b data-t="dTeamAuthority">Environmental authority</b><small data-t="dTeamAuthoritySub">All reports</small></span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span data-t="dPassword">Password</span><input name="password" type="password" autocomplete="current-password" required dir="ltr"></label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit"><span data-t="dLoginBtn">Log in</span></button>
+      </form>
+    </div>
+  </section>
+
   <!-- Overview -->
   <div class="view" data-view="overview">
     <section class="wrap">
       <h1 class="section-title" data-t="dOverviewTitle">Environmental overview</h1>
       <p class="section-sub" data-t="dOverviewSub">Reports from across Al Dhafra at a glance.</p>
+      <p class="team-line"><span class="team-name" data-team-name></span><button class="btn btn-line btn-xs" type="button" data-logout data-t="dLogout">Log out</button></p>
       <p class="note" data-t="dDemoNote">Demo data: these sample reports show how the dashboard works. Changes are saved on this device only.</p>
       <div class="kpis" id="kpis"></div>
       <div class="dgrid two">
@@ -141,6 +162,7 @@
       <h1 class="section-title" data-t="dSettingsTitle">Settings</h1>
       <p class="section-sub" data-t="dSettingsSub">Dashboard preferences, saved on this device.</p>
       <div class="dpanel dgrid-gap settings">
+        <div class="setrow"><div><b data-t="dTeam">Team</b><small data-team-name></small></div><button class="btn btn-line" type="button" data-logout data-t="dLogout">Log out</button></div>
         <div class="setrow"><label for="setRange"><b data-t="setRange">Default analytics range</b><small data-t="setRangeSub">The range charts open with</small></label><select id="setRange"></select></div>
         <div class="setrow"><label for="setEmail"><b data-t="setEmail">Email alerts for new reports</b><small data-t="setEmailSub">Demo setting: no emails are sent yet</small></label><input type="checkbox" class="switch" id="setEmail"></div>
         <div class="setrow"><div><b data-t="setReset">Reset demo data</b><small data-t="setResetSub">Remove the reports you added and undo status changes</small></div><button class="btn btn-line" type="button" id="setReset" data-t="setResetBtn">Reset</button></div>

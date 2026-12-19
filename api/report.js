@@ -130,6 +130,6 @@ module.exports = async function handler(req, res) {
 
   return send(res, 201, {
     saved: true,
-    report: { ...supabase.toPublic(saved), relevant: analysis.relevant, confidence: analysis.confidence },
+    report: { ...supabase.toTracked(saved), relevant: analysis.relevant, confidence: analysis.confidence },
   });
 };

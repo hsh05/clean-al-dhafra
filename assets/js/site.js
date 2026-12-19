@@ -178,6 +178,7 @@ const STRINGS = {
     dLoginErr: "Couldn’t log in right now. Please try again.", dLoginNoApi: "Login needs the live site or `vercel dev`: this server has no API.",
     dLoginNotSet: "Team logins are not set up on the server yet (see the README).",
     dLive: "Live", dCode: "Tracking code", dSaveFail: "Couldn’t save the status. Please try again.",
+    dRemove: "Remove report", dRemoveAsk: "Remove this report for good? Use this for duplicates and spam. Its photo is deleted too.", dRemoved: "Report removed.", dRemoveFail: "Couldn’t remove the report. Please try again.",
     dLoadFail: "Couldn’t load live reports, so only demo reports are shown.", dLoggedOut: "Logged out.",
     kindOtherPollution: "Other pollution", kindDolphin: "Dolphin", kindBird: "Seabird", kindOtherWildlife: "Other animal",
     // Get Involved page (volunteers). The numbers and activities are demo data.
@@ -394,6 +395,7 @@ const STRINGS = {
     dLoginErr: "تعذّر تسجيل الدخول الآن. يرجى المحاولة مرة أخرى.", dLoginNoApi: "يتطلب الدخول الموقع المباشر أو `vercel dev`: هذا الخادم لا يوفّر واجهة برمجية.",
     dLoginNotSet: "لم تُضبط حسابات الفرق على الخادم بعد (راجع ملف README).",
     dLive: "مباشر", dCode: "رمز المتابعة", dSaveFail: "تعذّر حفظ الحالة. يرجى المحاولة مرة أخرى.",
+    dRemove: "حذف البلاغ", dRemoveAsk: "حذف هذا البلاغ نهائياً؟ استخدم هذا للبلاغات المكررة أو المزعجة. ستُحذف صورته أيضاً.", dRemoved: "تم حذف البلاغ.", dRemoveFail: "تعذّر حذف البلاغ. يرجى المحاولة مرة أخرى.",
     dLoadFail: "تعذّر تحميل البلاغات المباشرة، لذا تظهر البلاغات التجريبية فقط.", dLoggedOut: "تم تسجيل الخروج.",
     kindOtherPollution: "تلوث آخر", kindDolphin: "دلفين", kindBird: "طائر بحري", kindOtherWildlife: "حيوان آخر",
     // صفحة شارك معنا (المتطوعون). الأرقام والأنشطة بيانات تجريبية.

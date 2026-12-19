@@ -73,6 +73,27 @@ async function updateStatus(cfg, id, sections, status) {
   return rows[0] || null;
 }
 
+// Deletes one report, only if it is of one of `sections`, and its photo.
+// Answers true when a report was deleted.
+async function deleteReport(cfg, id, sections) {
+  const q = `id=eq.${encodeURIComponent(id)}&section=in.(${sections.map(encodeURIComponent).join(",")})&select=id,photo_url`;
+  const r = await fetch(`${cfg.url}/rest/v1/reports?${q}`, {
+    method: "DELETE",
+    headers: headers(cfg, { Prefer: "return=representation" }),
+  });
+  if (!r.ok) throw new Error(`delete ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const rows = await r.json();
+  if (!rows[0]) return false;
+  const prefix = `${cfg.url}/storage/v1/object/public/${BUCKET}/`;
+  const url = rows[0].photo_url || "";
+  if (url.startsWith(prefix)) {
+    // The report is gone either way; a photo left behind is only logged.
+    const d = await fetch(`${cfg.url}/storage/v1/object/${BUCKET}/${url.slice(prefix.length)}`, { method: "DELETE", headers: headers(cfg, {}) });
+    if (!d.ok) console.error("deleteReport: photo not removed:", d.status);
+  }
+  return true;
+}
+
 // A tracking code is the first 8 hex characters of the report's id,
 // written in capitals; spaces, dashes and a "CAD" prefix are ignored.
 const codeOf = id => String(id || "").replace(/-/g, "").slice(0, 8).toUpperCase();
@@ -115,5 +136,5 @@ function toTeam(row) {
   return { ...toTracked(row), details: row.details, user_type: row.user_type };
 }
 
-module.exports = { config, uploadPhoto, insertReport, listReports, listForTeam, updateStatus,
+module.exports = { config, uploadPhoto, insertReport, listReports, listForTeam, updateStatus, deleteReport,
   findByCodes, normalizeCode, codeOf, toPublic, toTracked, toTeam };

@@ -2,6 +2,7 @@
 //   GET   -> { reports: [...] }, the latest 300 of the team's kinds
 //   PATCH { id, status } -> changes a report's status
 //         (new | in_progress | cleared); the reporter sees it when tracking.
+//   DELETE { id } -> removes a duplicate or spam report and its photo
 
 const { readBody, send } = require("./_lib/http");
 const auth = require("./_lib/auth");
@@ -47,6 +48,25 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  res.setHeader("Allow", "GET, PATCH");
+  if (req.method === "DELETE") {
+    let body;
+    try {
+      body = JSON.parse((await readBody(req, 4096)).toString("utf8"));
+    } catch (e) {
+      return send(res, 400, { error: "bad_request" });
+    }
+    const id = body && body.id;
+    if (typeof id !== "string" || !UUID.test(id)) return send(res, 400, { error: "bad_request" });
+    try {
+      // Only reports of the team's own kinds can be removed.
+      if (!(await supabase.deleteReport(db, id, team.sections))) return send(res, 404, { error: "not_found" });
+      return send(res, 200, { deleted: id });
+    } catch (e) {
+      console.error("team-reports: delete failed:", e.message);
+      return send(res, 502, { error: "delete_failed" });
+    }
+  }
+
+  res.setHeader("Allow", "GET, PATCH, DELETE");
   return send(res, 405, { error: "method_not_allowed" });
 };

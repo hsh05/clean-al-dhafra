@@ -478,6 +478,8 @@ footer{margin-top:32px}
 .sheet .x{position:absolute;top:12px;inset-inline-end:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(13,43,78,.25)}
 .sheet .acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
 .sheet .acts .btn-line{color:var(--link)}
+.sheet .acts .btn-danger{color:#c0392b;border-color:currentColor;margin-inline-end:auto}
+[data-theme=dark] .sheet .acts .btn-danger{color:#ff8a7a}
 .dash .mainbtn{white-space:nowrap}
 @media (max-width:429px){.dash .mainbtn .lbl{display:none}}
 

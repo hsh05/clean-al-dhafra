@@ -180,7 +180,9 @@ then open http://localhost:8000.
   database, so the reporter sees them when tracking), and demo sample
   reports, generated the same way on every visit and dated relative to
   today, whose added reports and status changes stay in the browser
-  (localStorage). Each team sees only its own kind of report.
+  (localStorage). Each team sees only its own kind of report. A team can
+  also remove a live report that is a duplicate or spam ("Remove report"
+  in the report's details); this deletes it and its photo for good.
 
 ## How reporting works
 
@@ -259,7 +261,8 @@ status changes and Ask AI all need the login.
   with `{ team, password }`, log out.
 - `GET /api/team-reports` - the logged-in team's live reports (latest
   300). `PATCH /api/team-reports` with `{ id, status }` changes a report's
-  status (`new`, `in_progress` or `cleared`).
+  status (`new`, `in_progress` or `cleared`). `DELETE /api/team-reports`
+  with `{ id }` removes a duplicate or spam report and its photo.
 - `POST /api/ask` - teams only. JSON body `{ question, lang, history, context }` from
   the dashboard's Ask AI. `context` is a summary of the reports the
   dashboard shows (counts by type, status, kind and place for the last 7
@@ -411,7 +414,7 @@ api/
   ask.js          POST /api/ask: dashboard questions answered by the AI
   track.js        GET /api/track: report status by tracking code
   team.js         /api/team: team login, logout and who is logged in
-  team-reports.js /api/team-reports: a team's live reports and status changes
+  team-reports.js /api/team-reports: a team's live reports, status changes, removal
   _lib/           Shared code (OpenAI, Supabase, image checks, rules,
                   team logins);
                   the underscore keeps Vercel from serving these as routes

@@ -227,7 +227,19 @@ function openReport(id) {
     <p class="desc">${esc(desc(r))}</p>
     ${r.live && r.code ? `<p class="meta">${esc(t.dCode)}: <b class="sheet-code" dir="ltr">${esc(r.code.slice(0, 4) + "-" + r.code.slice(4))}</b>${liveTag(r)}</p>` : ""}
     <form class="form" method="dialog"><label class="field"><span>${esc(t.dStatus)}</span><select name="status">${STATUSES.map(s => `<option value="${s}"${s === r.status ? " selected" : ""}>${esc(t[STATUS_KEY[s]])}</option>`).join("")}</select></label>
-    <div class="acts"><button class="btn btn-line" type="button" data-locate-report="${r.id}">${esc(t.dLocate)}</button><button class="btn btn-primary btn-sm" type="submit">${esc(t.dSave)}</button></div></form></div>`;
+    <div class="acts">${r.live ? `<button class="btn btn-line btn-danger" type="button" data-remove-report>${esc(t.dRemove)}</button>` : ""}<button class="btn btn-line" type="button" data-locate-report="${r.id}">${esc(t.dLocate)}</button><button class="btn btn-primary btn-sm" type="submit">${esc(t.dSave)}</button></div></form></div>`;
+  const remove = sheet.querySelector("[data-remove-report]");
+  if (remove) remove.addEventListener("click", async () => {
+    if (!confirm(t.dRemoveAsk)) return;
+    try {
+      const res = await fetch("/api/team-reports", { method: "DELETE", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: r.uuid }) });
+      if (res.status === 401) return lock();
+      if (!res.ok && res.status !== 404) throw new Error(res.status);
+      LIVE = LIVE.filter(x => x.id !== r.id);
+      sheet.close(); refresh(); say(t.dRemoved);
+    } catch (err) { say(t.dRemoveFail); }
+  });
   sheet.querySelector("form").addEventListener("submit", async e => {
     const s = e.target.status.value;
     if (r.live) {
